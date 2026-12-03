@@ -51,7 +51,7 @@ export function initialState(): AppState {
     v: 1,
     onboarded: false,
     profile: { goal: null, level: 'new', cue: 'my morning coffee', time: '08:00', dailyGoal: 60 },
-    settings: { theme: 'system', sound: true, haptics: true, motion: 'system' },
+    settings: { theme: 'dark', sound: true, haptics: true, motion: 'system' },
     xp: 0,
     days: {},
     completed: {},

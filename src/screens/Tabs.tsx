@@ -302,7 +302,7 @@ export function ProfileTab() {
           <div className="seg seg-wide" role="group" aria-label="Theme">
             {(['system', 'light', 'dark'] as const).map((t) => (
               <button key={t} type="button" aria-pressed={s.settings.theme === t} data-theme-opt={t} className={`seg-btn ${s.settings.theme === t ? 'seg-on' : ''}`} onClick={() => set({ theme: t })}>
-                {t[0].toUpperCase() + t.slice(1)}
+                {t === 'system' ? 'Match phone' : t[0].toUpperCase() + t.slice(1)}
               </button>
             ))}
           </div>

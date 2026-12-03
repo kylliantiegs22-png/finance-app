@@ -166,7 +166,7 @@ function UnitSection({ unit, s, open, setOpen }: { unit: (typeof course.units)[n
   const seasonStart = unit.id === 1 || course.units[unit.id - 2]?.season !== unit.season;
 
   return (
-    <section className={`unit unit-${unit.season} ${unlocked ? 'unit-open' : 'unit-locked'}`} data-testid={`unit-${unit.id}`} data-unlocked={unlocked} aria-label={`Unit ${unit.id}: ${unit.title}`}>
+    <section className={`unit unit-${unit.season} ${unlocked ? 'unit-open' : 'unit-locked'} ${passed ? 'unit-passed' : ''}`} data-testid={`unit-${unit.id}`} data-unlocked={unlocked} aria-label={`Unit ${unit.id}: ${unit.title}`}>
       {seasonStart && <div className="season">{unit.season === 'personal' ? 'Season 1 · Personal finance' : unit.season === 'investing' ? 'Season 2 · Investing' : 'Season 3 · Professional finance'}</div>}
       <div className="unit-banner">
         <Badge icon={unit.icon} tone={passed ? 'success' : unlocked ? 'brand' : 'locked'} size={56} />

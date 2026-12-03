@@ -1,0 +1,221 @@
+/* Midnight glass (dark) and Pearl light: frosted surfaces and sparing glow.
+   Layered after app.css: it only changes paint (background, border, blur, shadow), never layout.
+   Blur is limited to the few surfaces that sit over content; everything else is a cheap translucent fill. */
+
+/* The page backdrop: soft coloured light behind everything. Static, no animation. */
+html {
+  background: var(--bg);
+}
+body {
+  background: transparent;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--aurora);
+  pointer-events: none;
+}
+
+/* ---- Frosted surfaces (backdrop blur) ---- */
+.card,
+.unit-banner,
+.review-hero,
+.chip,
+.node-card,
+.term-pop,
+.banner,
+.tabbar,
+.sheet {
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.3);
+  backdrop-filter: blur(var(--blur)) saturate(1.3);
+}
+.card,
+.unit-banner,
+.review-hero,
+.chip,
+.node-card {
+  background: var(--glass);
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow-card);
+}
+.review-hero {
+  border-color: rgba(251, 191, 36, 0.55);
+}
+.tabbar {
+  background: var(--glass-strong);
+  border-top-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+.sheet {
+  background: var(--glass-strong);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-raised);
+}
+.sheet.fb-right {
+  background: linear-gradient(var(--fb-ok), var(--fb-ok)), var(--glass-strong);
+  border-top-color: rgba(52, 211, 153, 0.6);
+}
+.sheet.fb-wrong {
+  background: linear-gradient(var(--fb-bad), var(--fb-bad)), var(--glass-strong);
+  border-top-color: rgba(251, 113, 133, 0.6);
+}
+.banner,
+.term-pop {
+  background: var(--glass-strong);
+  border-color: var(--glass-border);
+}
+.banner-warn {
+  background: linear-gradient(var(--reward-tint), var(--reward-tint)), var(--glass-strong);
+}
+
+/* Blurred page behind dialogs and the leave sheet */
+.scrim {
+  background: rgba(5, 8, 22, 0.5);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+[data-theme='light'] .scrim {
+  background: rgba(30, 27, 75, 0.28);
+}
+
+/* Header frosts once content scrolls under it (solid-looking at the top so it joins the page) */
+.home-head {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  margin: calc(-1 * var(--s3)) calc(-1 * var(--pad)) 0;
+  padding: calc(var(--s3) + env(safe-area-inset-top)) var(--pad) var(--s3);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+body[data-scrolled='true'] .home-head {
+  background: var(--glass-strong);
+  border-bottom-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.3);
+  backdrop-filter: blur(var(--blur)) saturate(1.3);
+}
+
+/* ---- Cheap translucent fills (no blur) ---- */
+.opt,
+.word,
+.mcell,
+.oslot,
+.sort-row,
+.vis,
+.cmp-card,
+.tile,
+.streak-line,
+.recap,
+.mini,
+.weak-item,
+.mission,
+.choice,
+.input,
+.numin,
+.slider,
+.blank-sentence,
+.today-card .btn-secondary {
+  border-color: var(--glass-border);
+}
+[data-theme='dark'] .opt,
+[data-theme='dark'] .word,
+[data-theme='dark'] .mcell,
+[data-theme='dark'] .vis,
+[data-theme='dark'] .cmp-card,
+[data-theme='dark'] .tile,
+[data-theme='dark'] .streak-line,
+[data-theme='dark'] .recap,
+[data-theme='dark'] .mini,
+[data-theme='dark'] .weak-item,
+[data-theme='dark'] .mission,
+[data-theme='dark'] .choice,
+[data-theme='dark'] .sort-row,
+[data-theme='dark'] .blank-sentence,
+[data-theme='dark'] .slider,
+[data-theme='dark'] .numin {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+[data-theme='dark'] .opt,
+[data-theme='dark'] .word,
+[data-theme='dark'] .mcell,
+[data-theme='dark'] .choice {
+  box-shadow: 0 3px 0 rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Glow: only on the current node, the main action, earned XP and finished units ---- */
+.node-current {
+  box-shadow: 0 6px 0 var(--node-base), var(--glow-node);
+}
+.btn-primary {
+  box-shadow: 0 4px 0 var(--btn-base), var(--glow-cta);
+}
+.btn-primary:active:not(:disabled) {
+  box-shadow: 0 0 0 var(--btn-base), 0 4px 14px rgba(99, 102, 241, 0.3);
+}
+.today-card {
+  border: 1px solid rgba(165, 180, 252, 0.35);
+  box-shadow: var(--glow-brand), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.tile-xp {
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.3);
+}
+.unit-passed .unit-banner {
+  border-color: rgba(52, 211, 153, 0.5);
+  box-shadow: var(--shadow-card), 0 0 24px rgba(16, 185, 129, 0.25);
+}
+.streak-milestone {
+  box-shadow: 0 0 26px rgba(251, 191, 36, 0.35);
+}
+.opt-right {
+  box-shadow: 0 3px 0 var(--emerald), 0 0 20px rgba(52, 211, 153, 0.3);
+}
+[data-theme='light'] .opt-right {
+  box-shadow: 0 3px 0 var(--emerald);
+}
+
+/* The unit win and welcome screens keep their own night art */
+.unit-win,
+.onboard-welcome {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Reduced transparency: users who ask for it get solid surfaces */
+@media (prefers-reduced-transparency: reduce) {
+  .card,
+  .unit-banner,
+  .review-hero,
+  .chip,
+  .node-card,
+  .term-pop,
+  .banner,
+  .tabbar,
+  .sheet,
+  .scrim,
+  body[data-scrolled='true'] .home-head {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--bar-solid);
+  }
+}
+
+/* Lesson chrome lets the backdrop light show through (no solid bands) */
+.session-top {
+  background: transparent;
+}
+.session-foot {
+  background: transparent;
+  border-top-color: var(--glass-border);
+}
+.onboard .session-top {
+  background: transparent;
+}
+
+/* Small labels stay at 12px or above */
+.goal-tag,
+.tab-dot {
+  font-size: 0.75rem;
+}

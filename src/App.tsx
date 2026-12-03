@@ -25,7 +25,7 @@ function useTheme() {
     const apply = () => {
       const t = theme === 'system' ? (mq.matches ? 'dark' : 'light') : theme;
       document.documentElement.dataset.theme = t;
-      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', t === 'dark' ? '#0B1120' : '#F8FAFC'));
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', t === 'dark' ? '#090D1F' : '#F5F6FB'));
     };
     apply();
     mq.addEventListener('change', apply);
@@ -52,6 +52,16 @@ export function App() {
     if (!onboarded) document.title = 'Welcome · Tally';
     else if (!route.startsWith('/play/')) document.title = `${(TABS.find((t) => t.path === route) ?? TABS[0]).label} · Tally`;
   }, [onboarded, route]);
+
+  useEffect(() => {
+    // The top bar frosts once content scrolls under it.
+    const onScroll = () => {
+      document.body.dataset.scrolled = String(window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     reconcileToday();

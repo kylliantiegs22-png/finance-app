@@ -18,7 +18,16 @@
     {
       "name": "welcome",
       "path": "/",
-      "waitFor": "[data-testid=onboarding]"
+      "waitFor": "[data-testid=onboarding]",
+      "seed": {
+        "tally.v1": {
+          "v": 1,
+          "onboarded": false,
+          "settings": {
+            "theme": "system"
+          }
+        }
+      }
     },
     {
       "name": "home",

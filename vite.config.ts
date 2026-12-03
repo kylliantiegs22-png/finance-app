@@ -3,11 +3,12 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  define: { __BUILD_ID__: JSON.stringify(process.env.BUILD_ID ?? 'dev') },
   base: './',
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt', // we decide when a waiting update takes over (never mid-lesson), see src/main.tsx
       injectRegister: false,
       includeAssets: ['icons/*.png', 'icons/*.svg', 'sounds/*.wav'],
       manifest: {
