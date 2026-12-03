@@ -46,6 +46,13 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
         registration = r;
       },
     });
-    applyUpdate = () => void update(true);
+    applyUpdate = () => {
+          void update(true);
+          // Occasionally the browser keeps the new worker waiting even after it was told to take over; a reload
+          // releases it. Only do this if the learner is still somewhere safe (never mid-lesson).
+          window.setTimeout(() => {
+            if (getState().onboarded && !location.hash.startsWith('#/play/')) location.reload();
+          }, 3000);
+        };
   });
 }
