@@ -34,7 +34,7 @@ h1{font:800 30px/1.1 'Plus Jakarta Sans';letter-spacing:-.02em}
 .ring{width:70px;height:70px;flex:none;position:relative}
 .ring svg{display:block}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 15px 'Plus Jakarta Sans'}
 .k{font-size:12px;font-weight:600;opacity:.8}
-.tt{font:800 20px/1.15 'Plus Jakarta Sans';margin:2px 0 4px;letter-spacing:-.01em}
+.tt{font:800 22px/1.15 'Plus Jakarta Sans';margin:2px 0 4px;letter-spacing:-.01em}
 .cue{font-size:13px;display:flex;gap:6px;align-items:center;opacity:.9}
 .cta{margin-top:14px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font:800 16px 'Plus Jakarta Sans'}
 .pig{position:absolute;right:8px;top:8px;width:78px;pointer-events:none;z-index:2}
@@ -150,7 +150,7 @@ h1{font:800 30px/1.1 'Plus Jakarta Sans';letter-spacing:-.02em}
 </head>
 <body>
 <h1>Tally: three polished directions, indigo kept</h1>
-<p class="lede">Each option shows the Home screen and the answer-feedback sheet at phone size, with the piggy. Blur is real (<code>backdrop-filter</code>), glow is only on the current node, earned things and the main action. All three keep indigo as the brand colour and emerald, rose and gold with their existing meanings.</p>
+<p class="lede">Each option shows the Home screen and the answer-feedback sheet at phone size. Blur is real (<code>backdrop-filter</code>), glow is only on the current node, earned things and the main action. All three keep indigo as the brand colour and emerald, rose and gold with their existing meanings.</p>
 
 <div class="grid" id="grid"></div>
 
@@ -219,10 +219,9 @@ function home(k){
   </div>
   <div class="body">
    <div class="today ${k==='A'?'':''}">
-    <div class="pig">${PIG[k]({w:78})}</div>
     <div class="row">
       <div class="ring"><svg width="70" height="70" viewBox="0 0 70 70"><defs><linearGradient id="rg${k}"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle cx="35" cy="35" r="30" fill="none" stroke="${ringTrack}" stroke-width="8"/><circle cx="35" cy="35" r="30" fill="none" stroke="url(#rg${k})" stroke-width="8" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="72" transform="rotate(-90 35 35)" ${k==='A'||k==='B'?'style="filter:drop-shadow(0 0 6px rgba(34,211,238,.7))"':''}/></svg><b style="color:${k==='C'?'#fff':ink}">62%</b></div>
-      <div style="max-width:150px"><div class="k">Today's goal · 60 XP</div><div class="tt">Your 10 minutes</div><div class="cue">${I.clock(k==='C'?'#fff':'#cbd5e1')} After my morning coffee</div></div>
+      <div><div class="k">Today's goal · 60 XP</div><div class="tt">Your 10 minutes</div><div class="cue">${I.clock(k==='C'?'#fff':'#cbd5e1')} After my morning coffee</div></div>
     </div>
     <div class="cta">Start lesson 2.3 ${I.arrow(k==='B'?'#fff':'#4338ca')}</div>
    </div>
@@ -251,7 +250,6 @@ function feedback(k){
    <div class="opt-row"><span class="key">C</span>$1,560</div>
   </div>
   <div class="sheet">
-   <div style="position:absolute;right:16px;top:-62px">${PIG[k]({mood:'cheer',w:92})}</div>
    <div class="h"><svg width="34" height="34" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#10b981" ${k!=='C'?'style="filter:drop-shadow(0 0 10px rgba(52,211,153,.8))"':''}/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Nailed it</h3></div>
    <p>$15 × 52 = $780 a year. Seeing the yearly total makes it easier to decide if it's worth it.</p>
    <div class="btn">Continue</div>
