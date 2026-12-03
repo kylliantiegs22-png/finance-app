@@ -35,9 +35,9 @@ test('Dark / Light / Match phone: switch, save, and follow the phone', async ({ 
   await expect(page.locator('[data-theme-opt="system"]')).toHaveText('Match phone');
   await page.locator('[data-theme-opt="system"]').click();
   await page.emulateMedia({ colorScheme: 'light' });
-  expect(await theme(page)).toBe('light');
+  await expect.poll(() => theme(page)).toBe('light');
   await page.emulateMedia({ colorScheme: 'dark' });
-  expect(await theme(page)).toBe('dark');
+  await expect.poll(() => theme(page)).toBe('dark');
 });
 
 test('the top bar frosts only once content scrolls under it', async ({ page }) => {
