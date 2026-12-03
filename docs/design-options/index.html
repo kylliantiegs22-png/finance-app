@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally: three polished directions (indigo kept)</title>
+<style>
+@font-face{font-family:'Plus Jakarta Sans';font-weight:600;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2)}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:700;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2)}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:800;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:#e9ebf3;color:#0f172a;padding:40px 32px 56px}
+h1{font:800 30px/1.1 'Plus Jakarta Sans';letter-spacing:-.02em}
+.lede{color:#475569;margin:8px 0 28px;max-width:760px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,max-content);gap:44px;justify-content:center}
+.opt h2{font:800 20px 'Plus Jakarta Sans';margin-bottom:2px}
+.opt .tag{color:#475569;font-size:14px;line-height:1.45;margin-bottom:14px;max-width:352px;min-height:62px}
+.pair{display:flex;gap:16px}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(15,23,42,.28);border:8px solid #0b0d14;background:#000}
+.screen{position:absolute;inset:0;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.num,h3,.disp{font-family:'Plus Jakarta Sans',sans-serif;font-variant-numeric:tabular-nums}
+/* shared layout */
+.hd{position:absolute;top:0;left:0;right:0;height:84px;padding:34px 20px 0;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.brand{display:flex;gap:8px;align-items:center;font:800 20px 'Plus Jakarta Sans';letter-spacing:-.02em}
+.mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
+.chips{display:flex;gap:6px}
+.chip{height:36px;padding:0 10px;border-radius:99px;display:flex;align-items:center;gap:5px;font:700 14px 'Plus Jakarta Sans'}
+.body{position:absolute;top:84px;left:0;right:0;bottom:0;padding:6px 20px;overflow:hidden}
+.today{border-radius:24px;padding:18px 16px 16px;position:relative;overflow:hidden}
+.today .row{display:flex;gap:14px;align-items:center}
+.ring{width:70px;height:70px;flex:none;position:relative}
+.ring svg{display:block}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 15px 'Plus Jakarta Sans'}
+.k{font-size:12px;font-weight:600;opacity:.8}
+.tt{font:800 20px/1.15 'Plus Jakarta Sans';margin:2px 0 4px;letter-spacing:-.01em}
+.cue{font-size:13px;display:flex;gap:6px;align-items:center;opacity:.9}
+.cta{margin-top:14px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font:800 16px 'Plus Jakarta Sans'}
+.pig{position:absolute;right:8px;top:8px;width:78px;pointer-events:none;z-index:2}
+.season{font:700 11px 'Plus Jakarta Sans';text-transform:uppercase;letter-spacing:.09em;margin:20px 2px 10px;display:flex;gap:10px;align-items:center}
+.season:after{content:'';flex:1;height:1px;background:currentColor;opacity:.18}
+.unit{border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center}
+.unit .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:none}
+.unit .u{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.unit .n{font:700 17px 'Plus Jakarta Sans'}
+.unit .m{font-size:12px;opacity:.7}
+.path{position:relative;height:300px;margin-top:6px}
+.node{position:absolute;width:64px;height:64px;border-radius:50%;display:grid;place-items:center}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:78px;padding:8px 14px 14px;display:grid;grid-template-columns:repeat(4,1fr);z-index:6}
+.tab{display:grid;justify-items:center;align-content:center;gap:2px;font:600 11px Inter}
+/* feedback screen */
+.q{padding:26px 20px}
+.step{font:800 12px 'Plus Jakarta Sans';text-transform:uppercase;letter-spacing:.09em}
+.qt{font:700 21px/1.3 'Plus Jakarta Sans';margin:10px 0 18px}
+.opt-row{height:60px;border-radius:16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;padding:0 14px;font-weight:500;font-size:15px}
+.key{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:700 13px 'Plus Jakarta Sans';flex:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;padding:20px 20px 24px;border-radius:28px 28px 0 0;z-index:7}
+.sheet .h{display:flex;align-items:center;gap:12px}
+.sheet svg{overflow:visible}
+.sheet h3{font:800 24px 'Plus Jakarta Sans';flex:1}
+.sheet p{margin:10px 0 16px;font-size:15px;line-height:1.5}
+.pbar{height:12px;border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.pbar i{display:block;height:100%;width:64%;border-radius:99px}
+.spark{position:absolute;border-radius:50%;pointer-events:none}
+
+/* ===== A: Midnight glass ===== */
+.A .screen{background:#090d1f;color:#eef0ff}
+.A .aurora{position:absolute;inset:0;background:
+ radial-gradient(420px 300px at 85% -4%,rgba(99,102,241,.55),transparent 68%),
+ radial-gradient(380px 320px at -10% 38%,rgba(124,58,237,.38),transparent 70%),
+ radial-gradient(340px 260px at 110% 92%,rgba(79,70,229,.32),transparent 70%)}
+.A .glass{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.16)}
+.A .mark{background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 0 18px rgba(129,140,248,.7)}
+.A .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff}
+.A .today{background:linear-gradient(150deg,rgba(99,102,241,.55),rgba(124,58,237,.38));border:1px solid rgba(165,180,252,.35);box-shadow:0 18px 44px rgba(79,70,229,.45),inset 0 1px 0 rgba(255,255,255,.25);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.A .cta{background:#fff;color:#4338ca;box-shadow:0 8px 28px rgba(165,180,252,.55)}
+.A .season{color:#a5b4fc}
+.A .unit.glass{color:#fff}.A .ic{background:rgba(129,140,248,.2);color:#c7d2fe}
+.A .node.done{background:linear-gradient(145deg,#34d399,#10b981);color:#053b2c;box-shadow:0 0 22px rgba(52,211,153,.55)}
+.A .node.cur{background:linear-gradient(145deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 0 0 7px rgba(129,140,248,.18),0 0 34px 6px rgba(129,140,248,.75)}
+.A .node.lock{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#94a3b8}
+.A .trail{stroke:rgba(129,140,248,.5)}
+.A .tabs{background:rgba(12,16,38,.55);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border-top:1px solid rgba(255,255,255,.1);color:#94a3b8}
+.A .tab.on{color:#c7d2fe;filter:drop-shadow(0 0 8px rgba(165,180,252,.8))}
+.A .step{color:#a5b4fc}
+.A .opt-row{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12)}
+.A .opt-row.right{background:rgba(16,185,129,.16);border-color:#34d399;box-shadow:0 0 20px rgba(52,211,153,.35)}
+.A .key{background:rgba(255,255,255,.1)}.A .right .key{background:#34d399;color:#053b2c}
+.A .sheet{background:linear-gradient(180deg,rgba(6,78,59,.78),rgba(4,47,36,.92));-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border-top:1px solid rgba(110,231,183,.45);box-shadow:0 -10px 50px rgba(16,185,129,.35)}
+.A .sheet p{color:#d1fae5}
+.A .sheet .btn{height:54px;border-radius:16px;background:#10b981;color:#052e22;display:grid;place-items:center;font:800 16px 'Plus Jakarta Sans';box-shadow:0 6px 24px rgba(16,185,129,.55)}
+.A .pbar{background:rgba(255,255,255,.1)}.A .pbar i{background:linear-gradient(90deg,#10b981,#22d3ee);box-shadow:0 0 14px rgba(34,211,238,.7)}
+
+/* ===== B: Graphite + one indigo ===== */
+.B .screen{background:#0e1013;color:#eceef2}
+.B .glassbar{background:rgba(14,16,19,.72);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid #20232a}
+.B .mark{background:#6366f1}
+.B .chip{background:#171a1f;border:1px solid #23262d;color:#fff}
+.B .today{background:#15171c;border:1px solid #262a32;box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+.B .today:before{content:'';position:absolute;inset:0;background:radial-gradient(260px 140px at 100% 0,rgba(99,102,241,.28),transparent 70%)}
+.B .today>*:not(.pig){position:relative}
+.B .cta{background:#6366f1;color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 10px 26px rgba(99,102,241,.4)}
+.B .season{color:#8b93a7}
+.B .unit{background:#15171c;border:1px solid #23262d}.B .ic{background:#1d2030;color:#a5b4fc}
+.B .node.done{background:#10b981;color:#053b2c}
+.B .node.cur{background:#6366f1;color:#fff;box-shadow:0 0 0 6px rgba(99,102,241,.2),0 0 30px 2px rgba(99,102,241,.6)}
+.B .node.lock{background:#171a1f;border:1px solid #262a32;color:#6b7385}
+.B .trail{stroke:#2b2f3a}
+.B .tabs{background:rgba(14,16,19,.8);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid #20232a;color:#7c8497}
+.B .tab.on{color:#a5b4fc}
+.B .step{color:#a5b4fc}
+.B .opt-row{background:#15171c;border:1.5px solid #262a32}
+.B .opt-row.right{background:#0f2a22;border-color:#10b981}
+.B .key{background:#20232a}.B .right .key{background:#10b981;color:#053b2c}
+.B .sheet{background:rgba(10,38,30,.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-top:1px solid #10b981}
+.B .sheet p{color:#c7ece0}
+.B .sheet .btn{height:54px;border-radius:16px;background:#10b981;color:#04281d;display:grid;place-items:center;font:800 16px 'Plus Jakarta Sans'}
+.B .pbar{background:#1d2027}.B .pbar i{background:linear-gradient(90deg,#10b981,#06b6d4)}
+
+/* ===== C: Pearl light ===== */
+.C .screen{background:#f5f6fb;color:#0f172a}
+.C .wash{position:absolute;inset:0 0 auto 0;height:380px;background:radial-gradient(520px 300px at 20% -40px,rgba(99,102,241,.2),transparent 70%),radial-gradient(420px 260px at 100% 0,rgba(167,139,250,.22),transparent 70%)}
+.C .mark{background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 6px 16px rgba(79,70,229,.4)}
+.C .chip{background:rgba(255,255,255,.72);border:1px solid #e3e6f1;color:#0f172a;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.C .today{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;box-shadow:0 18px 40px rgba(79,70,229,.38)}
+.C .today:after{content:'';position:absolute;width:240px;height:240px;right:-70px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 70%)}
+.C .today>*:not(.pig){position:relative;z-index:1}
+.C .cta{background:#fff;color:#4338ca;box-shadow:0 8px 20px rgba(15,23,42,.2)}
+.C .season{color:#64748b}
+.C .unit{background:rgba(255,255,255,.8);border:1px solid #e3e6f1;box-shadow:0 8px 24px rgba(79,70,229,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.C .ic{background:#eef2ff;color:#4f46e5}
+.C .node.done{background:#10b981;color:#064e3b;box-shadow:0 6px 16px rgba(16,185,129,.4)}
+.C .node.cur{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;box-shadow:0 0 0 7px rgba(99,102,241,.16),0 10px 28px rgba(79,70,229,.55)}
+.C .node.lock{background:#eceff7;color:#94a3b8;border:1px solid #e0e4f0}
+.C .trail{stroke:#c7d2fe}
+.C .tabs{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border-top:1px solid #e3e6f1;color:#64748b}
+.C .tab.on{color:#4f46e5}
+.C .step{color:#4f46e5}
+.C .opt-row{background:#fff;border:1.5px solid #e3e6f1;box-shadow:0 4px 14px rgba(79,70,229,.06)}
+.C .opt-row.right{background:#ecfdf5;border-color:#10b981}
+.C .key{background:#eef0f8;color:#64748b}.C .right .key{background:#10b981;color:#064e3b}
+.C .sheet{background:rgba(236,253,245,.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-top:1.5px solid #6ee7b7;box-shadow:0 -12px 40px rgba(16,185,129,.2);color:#064e3b}
+.C .sheet p{color:#065f46}
+.C .sheet .btn{height:54px;border-radius:16px;background:#047857;color:#fff;display:grid;place-items:center;font:800 16px 'Plus Jakarta Sans';box-shadow:0 8px 22px rgba(4,120,87,.4)}
+.C .pbar{background:#e3e6f1}.C .pbar i{background:linear-gradient(90deg,#10b981,#06b6d4)}
+.notes{margin:40px auto 0;max-width:1180px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;font-size:14px;line-height:1.5;color:#334155}
+.notes b{display:block;font:800 15px 'Plus Jakarta Sans';color:#0f172a;margin-bottom:4px}
+</style>
+</head>
+<body>
+<h1>Tally: three polished directions, indigo kept</h1>
+<p class="lede">Each option shows the Home screen and the answer-feedback sheet at phone size, with the piggy. Blur is real (<code>backdrop-filter</code>), glow is only on the current node, earned things and the main action. All three keep indigo as the brand colour and emerald, rose and gold with their existing meanings.</p>
+
+<div class="grid" id="grid"></div>
+
+<div class="notes">
+  <div><b>A · Midnight glass</b>The most "wow". Deep navy with indigo and violet light behind frosted cards. Best for showing off blur and glow; needs the most care to keep contrast AA on the translucent surfaces.</div>
+  <div><b>B · Graphite + one indigo</b>The closest match to the gym app's move to one accent on graphite. Calm, serious, and the cheapest to keep accessible. Glow is rare, so it feels earned.</div>
+  <div><b>C · Pearl light</b>A bright, friendly light mode with a soft indigo wash and a frosted header and tab bar. Feels like a modern bank app in daylight; pairs with A or B as the dark mode.</div>
+</div>
+
+<script>
+/* ---- icons (simple hand-drawn paths, stand-ins for the Phosphor set) ---- */
+const I={
+ flame:c=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="${c}"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.5-2-1-3 3 1 5 4 5 7a7 7 0 0 1-14 0c0-6 5-8 7-13z"/></svg>`,
+ bolt:c=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="${c}"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>`,
+ snow:c=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.5 7l17 10M3.5 17l17-10"/></svg>`,
+ check:c=>`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+ star:c=>`<svg width="30" height="30" viewBox="0 0 24 24" fill="${c}"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`,
+ lock:c=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="${c}"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>`,
+ percent:c=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg>`,
+ path:c=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><path d="M6 4h8a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h10"/><circle cx="6" cy="4" r="1.5" fill="${c}"/></svg>`,
+ repeat:c=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V9a3 3 0 0 1 3-3h11l-3-3M20 13v2a3 3 0 0 1-3 3H6l3 3"/></svg>`,
+ chart:c=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>`,
+ user:c=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>`,
+ arrow:c=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+ clock:c=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`
+};
+/* ---- the piggy: an original character, drawn once, recoloured per option ---- */
+function piggy({body,shade,ear,snout,eye='#1e1b4b',coin='#fbbf24',coinShade='#f59e0b',glow='',mood='idle',w=104}){
+ const mouth = mood==='cheer' ? '<path d="M64 84q10 11 20 0" stroke="'+eye+'" stroke-width="3.4" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M66 84q8 6 16 0" stroke="'+eye+'" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ const eyes = mood==='cheer'
+  ? `<path d="M50 62q5-8 10 0M92 62q5-8 10 0" stroke="${eye}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`
+  : `<ellipse cx="55" cy="62" rx="4.6" ry="5.4" fill="${eye}"/><ellipse cx="97" cy="62" rx="4.6" ry="5.4" fill="${eye}"/><circle cx="56.6" cy="60" r="1.5" fill="#fff"/><circle cx="98.6" cy="60" r="1.5" fill="#fff"/>`;
+ return `<svg viewBox="0 0 152 138" width="${w}" style="overflow:visible;${glow}">
+  <ellipse cx="76" cy="132" rx="46" ry="5" fill="rgba(0,0,0,.22)"/>
+  <rect x="44" y="108" width="20" height="22" rx="9" fill="${shade}"/><rect x="88" y="108" width="20" height="22" rx="9" fill="${shade}"/>
+  <path d="M128 78c14-4 18 8 8 12-8 3-6-6 2-5" stroke="${shade}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M34 40l-2-24 22 12z" fill="${ear}"/><path d="M118 40l2-24-22 12z" fill="${ear}"/>
+  <ellipse cx="76" cy="78" rx="62" ry="50" fill="${body}"/>
+  <ellipse cx="76" cy="60" rx="52" ry="30" fill="rgba(255,255,255,.16)"/>
+  <rect x="58" y="36" width="36" height="7" rx="3.5" fill="${shade}"/>
+  <ellipse cx="76" cy="84" rx="23" ry="17" fill="${snout}"/>
+  <ellipse cx="68" cy="80" rx="3.4" ry="4.6" fill="${shade}"/><ellipse cx="84" cy="80" rx="3.4" ry="4.6" fill="${shade}"/>
+  ${eyes}
+  <ellipse cx="38" cy="80" rx="9" ry="6" fill="rgba(244,114,182,.35)"/><ellipse cx="114" cy="80" rx="9" ry="6" fill="rgba(244,114,182,.35)"/>
+  <g transform="translate(76 14)"><ellipse rx="15" ry="15" fill="${coin}" style="filter:drop-shadow(0 0 8px ${coin})"/><ellipse rx="10" ry="10" fill="none" stroke="${coinShade}" stroke-width="2.4"/><text y="5" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="14" fill="${coinShade}">$</text></g>
+ </svg>`;
+}
+const PIG={
+ A:(o={})=>piggy({body:'#a5a0ff',shade:'#6d6ae6',ear:'#8f8af5',snout:'#c9c6ff',eye:'#1b1a4d',glow:'filter:drop-shadow(0 0 22px rgba(129,140,248,.8))',...o}),
+ B:(o={})=>piggy({body:'#f3b8c9',shade:'#d98aa3',ear:'#e9a0b6',snout:'#f8d3de',eye:'#2a1722',glow:'filter:drop-shadow(0 0 16px rgba(244,143,177,.35))',...o}),
+ C:(o={})=>piggy({body:'#ffc2d4',shade:'#f08fae',ear:'#ffadc5',snout:'#ffdce6',eye:'#3b1530',glow:'filter:drop-shadow(0 10px 18px rgba(240,143,174,.45))',...o})
+};
+/* ---- screens ---- */
+const tab=(on,ic,l,c)=>`<div class="tab ${on?'on':''}">${ic(c)}<span>${l}</span></div>`;
+function home(k){
+ const dark=k!=='C', ink=dark?'#fff':'#0f172a';
+ const tabc=on=>on?(k==='A'?'#c7d2fe':k==='B'?'#a5b4fc':'#4f46e5'):(k==='A'?'#94a3b8':k==='B'?'#7c8497':'#64748b');
+ const hd=k==='B'?'glassbar':'';
+ const unit=k==='A'?'glass':'';
+ const ringTrack=k==='C'?'rgba(255,255,255,.28)':'rgba(255,255,255,.14)';
+ return `<div class="screen ${k}">
+  ${k==='A'?'<div class="aurora"></div>':''}${k==='C'?'<div class="wash"></div>':''}
+  <div class="hd ${hd}">
+    <div class="brand"><div class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><rect x="3" y="13" width="4" height="8" rx="2"/><rect x="9" y="9" width="4" height="12" rx="2"/><rect x="15" y="4" width="4" height="17" rx="2"/></svg></div>Tally</div>
+    <div class="chips"><div class="chip">${I.flame('#fb923c')}<span class="num">3</span></div><div class="chip">${I.snow('#38bdf8')}<span class="num">1</span></div><div class="chip">${I.bolt('#fbbf24')}<span class="num">240</span></div></div>
+  </div>
+  <div class="body">
+   <div class="today ${k==='A'?'':''}">
+    <div class="pig">${PIG[k]({w:78})}</div>
+    <div class="row">
+      <div class="ring"><svg width="70" height="70" viewBox="0 0 70 70"><defs><linearGradient id="rg${k}"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle cx="35" cy="35" r="30" fill="none" stroke="${ringTrack}" stroke-width="8"/><circle cx="35" cy="35" r="30" fill="none" stroke="url(#rg${k})" stroke-width="8" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="72" transform="rotate(-90 35 35)" ${k==='A'||k==='B'?'style="filter:drop-shadow(0 0 6px rgba(34,211,238,.7))"':''}/></svg><b style="color:${k==='C'?'#fff':ink}">62%</b></div>
+      <div style="max-width:150px"><div class="k">Today's goal · 60 XP</div><div class="tt">Your 10 minutes</div><div class="cue">${I.clock(k==='C'?'#fff':'#cbd5e1')} After my morning coffee</div></div>
+    </div>
+    <div class="cta">Start lesson 2.3 ${I.arrow(k==='B'?'#fff':'#4338ca')}</div>
+   </div>
+   <div class="season">Season 1 · Personal finance</div>
+   <div class="unit ${unit}"><div class="ic">${I.percent(k==='C'?'#4f46e5':'#c7d2fe')}</div><div><div class="u">Unit 2</div><div class="n">The maths of money</div><div class="m">2 of 8 lessons</div></div></div>
+   <div class="path">
+    <svg width="350" height="300" style="position:absolute;left:0;top:0"><path class="trail" d="M175 38 C230 70 250 110 205 140 C160 170 110 190 135 232" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14"/></svg>
+    <div class="node done" style="left:143px;top:6px">${I.check(k==='C'?'#064e3b':'#053b2c')}</div>
+    <div class="node cur" style="left:172px;top:112px">${I.star('#fff')}</div>
+    <div class="node lock" style="left:103px;top:204px">${I.lock('currentColor')}</div>
+   </div>
+  </div>
+  <div class="tabs">${tab(1,I.path,'Learn',tabc(1))}${tab(0,I.repeat,'Review',tabc(0))}${tab(0,I.chart,'Progress',tabc(0))}${tab(0,I.user,'Profile',tabc(0))}</div>
+ </div>`;
+}
+function feedback(k){
+ const ok=k==='C'?'#064e3b':'#d1fae5';
+ return `<div class="screen ${k}">
+  ${k==='A'?'<div class="aurora"></div>':''}${k==='C'?'<div class="wash"></div>':''}
+  <div style="position:absolute;top:36px;left:20px;right:20px"><div class="pbar"><i></i></div></div>
+  <div class="q" style="position:absolute;top:70px;left:0;right:0">
+   <div class="step">Practice</div>
+   <div class="qt">Priya spends $15 a week on food delivery fees. How much is that over a year?</div>
+   <div class="opt-row"><span class="key">A</span>$300</div>
+   <div class="opt-row right"><span class="key">${I.check(k==='C'?'#064e3b':'#053b2c').replace('width="30" height="30"','width="18" height="18"')}</span>$780</div>
+   <div class="opt-row"><span class="key">C</span>$1,560</div>
+  </div>
+  <div class="sheet">
+   <div style="position:absolute;right:16px;top:-62px">${PIG[k]({mood:'cheer',w:92})}</div>
+   <div class="h"><svg width="34" height="34" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#10b981" ${k!=='C'?'style="filter:drop-shadow(0 0 10px rgba(52,211,153,.8))"':''}/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Nailed it</h3></div>
+   <p>$15 × 52 = $780 a year. Seeing the yearly total makes it easier to decide if it's worth it.</p>
+   <div class="btn">Continue</div>
+  </div>
+ </div>`;
+}
+const opts=[['A','A · Midnight glass','Deep navy, indigo and violet light, frosted cards. The most dramatic.'],['B','B · Graphite + one indigo','Neutral graphite, one indigo accent, glow only where earned. The most "pro".'],['C','C · Pearl light','Bright, friendly, frosted header and tab bar, indigo glow. A premium light mode.']];
+document.getElementById('grid').innerHTML=opts.map(([k,t,d])=>`<div class="opt" id="opt${k}"><h2>${t}</h2><div class="tag">${d}</div><div class="pair"><div class="phone ${k}" id="p${k}h">${home(k)}</div><div class="phone ${k}" id="p${k}f">${feedback(k)}</div></div></div>`).join('');
+</script>
+</body>
+</html>
