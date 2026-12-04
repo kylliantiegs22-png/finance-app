@@ -1,0 +1,324 @@
+{
+ "id": "8.1",
+ "unit": 8,
+ "title": "Rent vs buy",
+ "objective": "Compare the true yearly cost of renting and owning, not just the repayment",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Buying a home",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "Housing Australia",
+   "url": "https://www.housingaustralia.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u8l1-hook",
+    "concept": "rent-vs-buy",
+    "qtype": "mcq",
+    "prompt": "Guess: Dani rents for $600 a week. A mortgage on a similar place is $600 a week too. Is owning the same cost?",
+    "options": [
+     {
+      "text": "No, owning has extra costs"
+     },
+     {
+      "text": "Yes, identical",
+      "why": "Rates, insurance and repairs come on top of repayments."
+     },
+     {
+      "text": "Owning is always cheaper",
+      "why": "Not automatically."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Repayments are only part of the cost of owning.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u8l1-try-1",
+    "concept": "opportunity-cost",
+    "qtype": "truefalse",
+    "prompt": "True or false: a deposit has no cost because it is your own money.",
+    "answer": false,
+    "explanation": "It could have earned interest or returns elsewhere. That lost earning is the [[opportunity cost]].",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Rent is simple",
+   "body": "Renting costs the rent, plus contents insurance. The landlord pays rates, building insurance and big repairs. Your savings stay yours, free to earn interest or be invested. You can move without selling.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Rent",
+     "Contents insurance",
+     "Savings keep earning",
+     "Easy to move"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Owning has layers",
+   "body": "Owning means mortgage interest, council rates, insurance and maintenance, often about 1% of the home's value a year. Your deposit also stops earning elsewhere ([[opportunity cost]]). Part of each repayment pays down the loan and builds [[equity]].",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Costs that vanish",
+      "points": [
+       "Interest, rates, insurance",
+       "Repairs",
+       "Deposit earnings lost"
+      ]
+     },
+     {
+      "title": "Builds wealth",
+      "points": [
+       "Loan paid down",
+       "[[Capital growth]]"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Compare yearly, then add growth",
+   "body": "Add up the yearly cost of owning that you never get back, then subtract any [[capital growth]]. Compare that with the rent. Growth is not guaranteed, so test a flat year too. There is no universal answer.",
+   "visual": {
+    "type": "stat",
+    "value": "Cost − growth",
+    "label": "versus rent"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Dani's numbers",
+   "body": "Rent is **$31,200** a year. Buying a **$700,000** home: interest **$32,000**, rates and insurance **$3,500**, upkeep **$7,000**, deposit earnings lost **$7,000**. Compare, assuming growth of 3%.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Owning costs: 32,000 + 3,500 + 7,000 + 7,000 = **$49,500**",
+     "Growth: 3% × $700,000 = **$21,000**",
+     "Net cost **$28,500**, vs rent **$31,200**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l1-g-1",
+    "concept": "owner-costs",
+    "qtype": "numeric",
+    "prompt": "Upkeep of 1% a year on a $650,000 home. Dollars a year?",
+    "answer": 6500.0,
+    "prefix": "$",
+    "calc": "650000 * 0.01",
+    "hint": "Multiply by 0.01.",
+    "explanation": "1% of $650,000 = $6,500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l1-g-2",
+    "concept": "opportunity-cost",
+    "qtype": "numeric",
+    "prompt": "A $100,000 deposit could earn 4% elsewhere. Yearly earnings given up?",
+    "answer": 4000.0,
+    "prefix": "$",
+    "calc": "100000 * 0.04",
+    "hint": "Deposit × rate.",
+    "explanation": "4% of $100,000 = $4,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l1-g-3",
+    "concept": "rent-vs-buy",
+    "qtype": "numeric",
+    "prompt": "Owning costs $45,000 a year and the home grows $15,000. Net yearly cost?",
+    "answer": 30000,
+    "prefix": "$",
+    "calc": "45000 - 15000",
+    "hint": "Subtract the growth.",
+    "explanation": "$45,000 − $15,000 = $30,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l1-g-4",
+    "concept": "rent-vs-buy",
+    "qtype": "truefalse",
+    "prompt": "True or false: capital growth is guaranteed, so owning always beats renting.",
+    "answer": false,
+    "hint": "Is growth promised?",
+    "explanation": "Property can stagnate or fall, so always test a flat year.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l1-i-1",
+    "concept": "rent-vs-buy",
+    "qtype": "numeric",
+    "prompt": "Rent is $28,000. Owning costs $52,000 a year with no growth. Extra cost of owning in a flat year?",
+    "answer": 24000,
+    "prefix": "$",
+    "calc": "52000 - 28000",
+    "explanation": "$52,000 − $28,000 = $24,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l1-i-2",
+    "concept": "owner-costs",
+    "qtype": "numeric",
+    "prompt": "Interest $24,000, rates and insurance $3,000, upkeep $5,000. Total holding cost?",
+    "answer": 32000,
+    "prefix": "$",
+    "calc": "24000 + 3000 + 5000",
+    "explanation": "$24,000 + $3,000 + $5,000 = $32,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l1-i-3",
+    "concept": "owner-costs",
+    "qtype": "sort",
+    "prompt": "Cost you never get back, or wealth you build?",
+    "buckets": [
+     "Never back",
+     "Builds wealth"
+    ],
+    "items": [
+     {
+      "text": "Mortgage interest",
+      "bucket": 0
+     },
+     {
+      "text": "Council rates",
+      "bucket": 0
+     },
+     {
+      "text": "Loan principal repaid",
+      "bucket": 1
+     },
+     {
+      "text": "Capital growth",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Interest and rates are gone. Principal and growth build equity.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Run your own numbers",
+   "body": "Pick a home you might buy and a similar rental. List yearly costs of both. Test a year with 0% growth.",
+   "action": "Write which is cheaper in a flat year."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Owning costs more than repayments: rates, insurance and upkeep.",
+    "A deposit has an opportunity cost.",
+    "Always test a year with no growth."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u8l1-r-1",
+   "concept": "owner-costs",
+   "qtype": "numeric",
+   "prompt": "1% upkeep on a $500,000 home. Yearly?",
+   "answer": 5000.0,
+   "prefix": "$",
+   "calc": "500000 * 0.01",
+   "explanation": "1% of $500,000 = $5,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l1-r-2",
+   "concept": "opportunity-cost",
+   "qtype": "truefalse",
+   "prompt": "True or false: a deposit has an opportunity cost.",
+   "answer": true,
+   "explanation": "It could have been earning elsewhere.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l1-r-3",
+   "concept": "rent-vs-buy",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The part of a home you own is your ___.",
+   "options": [
+    "equity",
+    "rent"
+   ],
+   "answer": 0,
+   "explanation": "Value minus what you owe.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l1-r-4",
+   "concept": "rent-vs-buy",
+   "qtype": "mcq",
+   "prompt": "Which is NOT a cost of owning?",
+   "options": [
+    {
+     "text": "Landlord's agent fees"
+    },
+    {
+     "text": "Council rates",
+     "why": "This is a cost of owning."
+    },
+    {
+     "text": "Building insurance",
+     "why": "This is a cost of owning."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Agent fees are the landlord's.",
+   "difficulty": 1
+  }
+ ]
+}

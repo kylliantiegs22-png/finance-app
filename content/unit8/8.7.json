@@ -1,0 +1,329 @@
+{
+ "id": "8.7",
+ "unit": 8,
+ "title": "Financial advice",
+ "objective": "Tell general from personal advice and check an adviser on ASIC's register",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC: Financial Advisers Register",
+   "url": "https://asic.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Choosing a financial adviser",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u8l7-hook",
+    "concept": "advice-types",
+    "qtype": "mcq",
+    "prompt": "Guess: which kind of advice takes your own goals and finances into account?",
+    "options": [
+     {
+      "text": "Personal advice"
+     },
+     {
+      "text": "General advice",
+      "why": "It does not consider your situation."
+     }
+    ],
+    "answer": 0,
+    "explanation": "[[Personal advice]] is tailored to you.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u8l7-try-1",
+    "concept": "adviser-check",
+    "qtype": "truefalse",
+    "prompt": "True or false: you can check whether an adviser is registered with ASIC.",
+    "answer": true,
+    "explanation": "ASIC runs a public Financial Advisers Register you can search.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "General versus personal",
+   "body": "[[General advice]] ignores your situation, like a bank's product tips. [[Personal advice]] looks at your goals, finances and needs, and the adviser must put your interests first. The warning on a general-advice message should say it is not personal.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "General",
+      "points": [
+       "Not tailored",
+       "Product info"
+      ]
+     },
+     {
+      "title": "Personal",
+      "points": [
+       "Tailored to you",
+       "Best interests duty"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Check before you trust",
+   "body": "Search ASIC's Financial Advisers Register for the adviser's name, then check the firm's [[AFSL]]. Look for qualifications and past disciplinary actions. Be wary of anyone who is unlicensed, pressures you, or promises returns.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Name on the register?",
+     "Firm has an AFSL?",
+     "Clean history?",
+     "No pressure or promises"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "How advice is paid",
+   "body": "Advisers charge fees, may get commissions, or both. A [[conflict of interest]] arises when the pay depends on what you buy. Ask for the fees in dollars up front and what you get for them. Advice can be worth it for big decisions.",
+   "visual": {
+    "type": "stat",
+    "value": "Ask: how are you paid?",
+    "label": "before you sign"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Aisha's adviser",
+   "body": "Aisha meets an adviser charging **$3,300** for a plan. A friend says a commission-based seller would be \"free\". What does she check?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Is the adviser on the **ASIC register**?",
+     "Does the firm hold an **AFSL**?",
+     "Compare **fees** and any commission, in dollars"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l7-g-1",
+    "concept": "advice-fees",
+    "qtype": "numeric",
+    "prompt": "An adviser charges 0.8% a year on $250,000. Yearly fee?",
+    "answer": 2000.0,
+    "prefix": "$",
+    "calc": "250000 * 0.008",
+    "hint": "Balance × percent.",
+    "explanation": "0.8% of $250,000 = $2,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l7-g-2",
+    "concept": "advice-fees",
+    "qtype": "numeric",
+    "prompt": "A flat fee of $3,300 versus 1% a year on a $200,000 portfolio for 3 years. How many dollars more does the percentage fee cost?",
+    "answer": 2700.0,
+    "prefix": "$",
+    "calc": "200000 * 0.01 * 3 - 3300",
+    "hint": "Three years of the percentage fee first.",
+    "explanation": "$6,000 − $3,300 = $2,700.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l7-g-3",
+    "concept": "adviser-check",
+    "qtype": "mcq",
+    "prompt": "Someone promises \"guaranteed 15% returns, act today\". What do you do?",
+    "options": [
+     {
+      "text": "Walk away and check the register"
+     },
+     {
+      "text": "Sign quickly",
+      "why": "Pressure and guarantees are red flags."
+     }
+    ],
+    "answer": 0,
+    "hint": "Think of red flags.",
+    "explanation": "No investment is guaranteed.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l7-g-4",
+    "concept": "advice-types",
+    "qtype": "truefalse",
+    "prompt": "True or false: general advice is tailored to your situation.",
+    "answer": false,
+    "hint": "What is missing?",
+    "explanation": "General advice is not personal.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l7-i-1",
+    "concept": "advice-fees",
+    "qtype": "numeric",
+    "prompt": "1.1% a year on $180,000. Yearly fee?",
+    "answer": 1980.0,
+    "prefix": "$",
+    "calc": "180000 * 0.011",
+    "explanation": "1.1% of $180,000 = $1,980.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l7-i-2",
+    "concept": "advice-types",
+    "qtype": "sort",
+    "prompt": "General or personal?",
+    "buckets": [
+     "General",
+     "Personal"
+    ],
+    "items": [
+     {
+      "text": "A bank's product brochure",
+      "bucket": 0
+     },
+     {
+      "text": "A plan built around your debts and goals",
+      "bucket": 1
+     },
+     {
+      "text": "A newsletter tip",
+      "bucket": 0
+     },
+     {
+      "text": "A meeting that records your circumstances",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Personal advice looks at you.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l7-i-3",
+    "concept": "adviser-check",
+    "qtype": "order",
+    "prompt": "Order of checks.",
+    "items": [
+     "Search the ASIC register",
+     "Check the firm's AFSL",
+     "Ask about fees in dollars",
+     "Decide without pressure"
+    ],
+    "explanation": "Verify, then ask, then decide.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Run a check",
+   "body": "Pick any adviser or firm you have seen advertised. Search ASIC's register for them.",
+   "action": "Write: registered or not?"
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "General advice is not about you. Personal advice is.",
+    "Check the ASIC register and AFSL.",
+    "Ask how the adviser is paid."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u8l7-r-1",
+   "concept": "advice-fees",
+   "qtype": "numeric",
+   "prompt": "0.5% a year on $100,000. Fee?",
+   "answer": 500.0,
+   "prefix": "$",
+   "calc": "100000 * 0.005",
+   "explanation": "0.5% of $100,000 = $500.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l7-r-2",
+   "concept": "adviser-check",
+   "qtype": "truefalse",
+   "prompt": "True or false: guaranteed high returns are a red flag.",
+   "answer": true,
+   "explanation": "No legitimate adviser guarantees returns.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l7-r-3",
+   "concept": "advice-types",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Advice that ignores your situation is ___ advice.",
+   "options": [
+    "general",
+    "personal"
+   ],
+   "answer": 0,
+   "explanation": "General advice ignores your situation.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l7-r-4",
+   "concept": "advice-fees",
+   "qtype": "mcq",
+   "prompt": "A conflict of interest arises when…",
+   "options": [
+    {
+     "text": "Pay depends on what you buy"
+    },
+    {
+     "text": "The adviser is licensed",
+     "why": "Not a conflict."
+    },
+    {
+     "text": "You ask questions",
+     "why": "Good practice."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Commission can bias advice.",
+   "difficulty": 1
+  }
+ ]
+}

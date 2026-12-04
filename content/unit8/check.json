@@ -1,0 +1,209 @@
+{
+ "id": "8.check",
+ "unit": 8,
+ "title": "Unit 8 check: Big life money",
+ "passPct": 80,
+ "questions": [
+  {
+   "id": "u8c-01",
+   "concept": "owner-costs",
+   "qtype": "numeric",
+   "prompt": "Upkeep of 1% a year on a $720,000 home. Dollars a year?",
+   "answer": 7200.0,
+   "prefix": "$",
+   "calc": "720000 * 0.01",
+   "explanation": "1% of $720,000 = $7,200.",
+   "difficulty": 2
+  },
+  {
+   "id": "u8c-02",
+   "concept": "opportunity-cost",
+   "qtype": "truefalse",
+   "prompt": "True or false: a deposit has an opportunity cost.",
+   "answer": true,
+   "explanation": "It could have been earning interest or returns elsewhere.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8c-03",
+   "concept": "deposit-size",
+   "qtype": "numeric",
+   "prompt": "A 20% deposit on an $850,000 home. Dollars?",
+   "answer": 170000.0,
+   "prefix": "$",
+   "calc": "850000 * 0.2",
+   "explanation": "20% of $850,000 = $170,000.",
+   "difficulty": 2
+  },
+  {
+   "id": "u8c-04",
+   "concept": "deposit-size",
+   "qtype": "numeric",
+   "prompt": "A $450,000 loan on a $500,000 home. LVR?",
+   "answer": 90.0,
+   "suffix": "%",
+   "calc": "450000 / 500000 * 100",
+   "explanation": "$450,000 ÷ $500,000 = 90%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u8c-05",
+   "concept": "lmi",
+   "qtype": "mcq",
+   "prompt": "Who does lenders mortgage insurance protect?",
+   "options": [
+    {
+     "text": "The lender"
+    },
+    {
+     "text": "You",
+     "why": "You pay for it but it protects the lender."
+    },
+    {
+     "text": "The seller",
+     "why": "Not the seller."
+    }
+   ],
+   "answer": 0,
+   "explanation": "LMI protects the lender, and you pay the premium.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8c-06",
+   "concept": "offset",
+   "qtype": "numeric",
+   "prompt": "$40,000 in an offset on a loan at 6%. Interest saved a year?",
+   "answer": 2400.0,
+   "prefix": "$",
+   "calc": "40000 * 0.06",
+   "explanation": "6% of $40,000 = $2,400.",
+   "difficulty": 2
+  },
+  {
+   "id": "u8c-07",
+   "concept": "loan-types",
+   "qtype": "match",
+   "prompt": "Match each loan feature.",
+   "pairs": [
+    [
+     "Variable",
+     "Rate can change"
+    ],
+    [
+     "Fixed",
+     "Rate locked for a term"
+    ],
+    [
+     "Offset",
+     "Reduces interest on the balance"
+    ]
+   ],
+   "explanation": "Each has a different role.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8c-08",
+   "concept": "stamp-duty",
+   "qtype": "numeric",
+   "prompt": "Queensland home concession duty on $700,000? ($10,150 + $4.50 per $100 over $540,000)",
+   "answer": 17350.0,
+   "prefix": "$",
+   "calc": "10150 + 4.5 * (700000 - 540000) / 100",
+   "explanation": "$10,150 + $4.50 × 1,600 = $17,350.",
+   "difficulty": 3
+  },
+  {
+   "id": "u8c-09",
+   "concept": "excess-tradeoff",
+   "qtype": "numeric",
+   "prompt": "A higher excess saves $120 a year in premium and costs $600 more on a claim. Years of no claims to break even?",
+   "answer": 5.0,
+   "calc": "600 / 120",
+   "explanation": "$600 ÷ $120 = 5 years.",
+   "difficulty": 2
+  },
+  {
+   "id": "u8c-10",
+   "concept": "insurance-need",
+   "qtype": "mcq",
+   "prompt": "Which loss is most worth insuring?",
+   "options": [
+    {
+     "text": "Losing your income for months"
+    },
+    {
+     "text": "A $40 phone case",
+     "why": "Self-fund small ones."
+    },
+    {
+     "text": "A small repair",
+     "why": "Self-fund small ones."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Insure large losses you could not absorb.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8c-11",
+   "concept": "super-nomination",
+   "qtype": "mcq",
+   "prompt": "Where does super usually get decided?",
+   "options": [
+    {
+     "text": "By your fund, per its rules and your nomination"
+    },
+    {
+     "text": "By your will alone",
+     "why": "Super usually sits outside the will."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Nominate with the fund.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8c-12",
+   "concept": "advice-types",
+   "qtype": "mcq",
+   "prompt": "Which advice considers your own goals and finances?",
+   "options": [
+    {
+     "text": "Personal advice"
+    },
+    {
+     "text": "General advice",
+     "why": "Not tailored."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Personal advice is tailored.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8c-13",
+   "concept": "scam-signs",
+   "qtype": "numeric",
+   "prompt": "$1,000 at 5% a week for 10 weeks, compounding. End value, nearest dollar?",
+   "answer": 1628.894627,
+   "tolerance": 2,
+   "prefix": "$",
+   "calc": "1000 * 1.05^10",
+   "explanation": "$1,000 × 1.05^10 ≈ $1,629.",
+   "difficulty": 3
+  },
+  {
+   "id": "u8c-14",
+   "concept": "scam-response",
+   "qtype": "order",
+   "prompt": "Order of actions.",
+   "items": [
+    "Call your bank",
+    "Change passwords",
+    "Report to Scamwatch"
+   ],
+   "explanation": "Stop money first, then secure, then report.",
+   "difficulty": 2
+  }
+ ]
+}

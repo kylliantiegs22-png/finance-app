@@ -1,0 +1,338 @@
+{
+ "id": "8.8",
+ "unit": 8,
+ "title": "Scams",
+ "objective": "Spot investment, crypto and impersonation scams, and know how to report them",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "Scamwatch",
+   "url": "https://www.scamwatch.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Investment scams",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u8l8-hook",
+    "concept": "scam-signs",
+    "qtype": "mcq",
+    "prompt": "Guess: an unknown \"adviser\" messages you promising 3% a week with no risk. What is it most likely?",
+    "options": [
+     {
+      "text": "A [[scam]]"
+     },
+     {
+      "text": "A bargain",
+      "why": "Too good to be true."
+     },
+     {
+      "text": "A legal fund",
+      "why": "Legal funds do not guarantee returns."
+     }
+    ],
+    "answer": 0,
+    "explanation": "High, guaranteed, fast returns are the classic sign.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u8l8-try-1",
+    "concept": "scam-signs",
+    "qtype": "truefalse",
+    "prompt": "True or false: a real bank will ask you to move money to a \"safe account\".",
+    "answer": false,
+    "explanation": "Banks never do. That is an impersonation scam.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The red flags",
+   "body": "Scams use **pressure** (\"act now\"), **secrecy**, **guaranteed returns**, unusual payment methods and contact you did not ask for. Slow down. A genuine offer survives a day of checking.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Unexpected contact",
+     "Pressure to act now",
+     "Guaranteed returns",
+     "Hard-to-reverse payment"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Common types",
+   "body": "**Investment** scams promise huge returns, often via fake trading or crypto apps. **Impersonation** scams pose as banks, police or the ATO. [[Phishing]] links steal logins. **Romance** scams build trust before asking for money.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Investment / crypto",
+      "points": [
+       "Fake apps",
+       "Guaranteed returns"
+      ]
+     },
+     {
+      "title": "Impersonation",
+      "points": [
+       "Pretend to be a bank, police or ATO"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "If it happens",
+   "body": "Contact your bank straight away using the number on your card, change your passwords, and report it to [[Scamwatch]]. Do not be embarrassed: scammers target smart people. Speed gives you the best chance of recovering money.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Call your bank",
+     "Change passwords",
+     "Report to Scamwatch",
+     "Watch for follow-up scams"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Raj's \"trading app\"",
+   "body": "Raj is promised **10% a week** on **$5,000**. If it were real, what would that become in 52 weeks, and what does that tell him?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "1.10^52 ≈ **142**",
+     "$5,000 × 142 ≈ **$710,000** from one year",
+     "Impossible, so it must be a scam"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l8-g-1",
+    "concept": "scam-signs",
+    "qtype": "numeric",
+    "prompt": "$1,000 at 5% a week for 10 weeks, compounding. End value, nearest dollar?",
+    "answer": 1628.894627,
+    "tolerance": 2,
+    "prefix": "$",
+    "calc": "1000 * 1.05^10",
+    "hint": "Multiply by 1.05 ten times.",
+    "explanation": "$1,000 × 1.05^10 ≈ $1,629.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l8-g-2",
+    "concept": "scam-signs",
+    "qtype": "numeric",
+    "prompt": "A fake fund promises 2% a week. Ignoring compounding, roughly what yearly percentage is that? (52 weeks)",
+    "answer": 104,
+    "suffix": "%",
+    "calc": "2 * 52",
+    "hint": "Weekly rate × weeks.",
+    "explanation": "2% × 52 = 104% a year.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l8-g-3",
+    "concept": "scam-response",
+    "qtype": "mcq",
+    "prompt": "You paid a scammer by bank transfer an hour ago. First step?",
+    "options": [
+     {
+      "text": "Call your bank using the number on your card"
+     },
+     {
+      "text": "Wait to see if they reply",
+      "why": "Speed matters."
+     }
+    ],
+    "answer": 0,
+    "hint": "Who can stop the payment?",
+    "explanation": "Banks can sometimes stop or recall payments.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l8-g-4",
+    "concept": "scam-signs",
+    "qtype": "truefalse",
+    "prompt": "True or false: only careless people fall for scams.",
+    "answer": false,
+    "hint": "Think about how professional scams look.",
+    "explanation": "Scammers target everyone with convincing tactics.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l8-i-1",
+    "concept": "scam-signs",
+    "qtype": "numeric",
+    "prompt": "$2,000 at 4% a week for 20 weeks. End value, nearest dollar?",
+    "answer": 4382.246286,
+    "tolerance": 3,
+    "prefix": "$",
+    "calc": "2000 * 1.04^20",
+    "explanation": "$2,000 × 1.04^20 ≈ $4,382.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l8-i-2",
+    "concept": "scam-types",
+    "qtype": "sort",
+    "prompt": "Scam or normal?",
+    "buckets": [
+     "Scam sign",
+     "Normal"
+    ],
+    "items": [
+     {
+      "text": "Guaranteed returns",
+      "bucket": 0
+     },
+     {
+      "text": "Pressure to pay today",
+      "bucket": 0
+     },
+     {
+      "text": "Prospectus and fee disclosure",
+      "bucket": 1
+     },
+     {
+      "text": "Contact via your own broker app",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Pressure and guarantees signal scams.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l8-i-3",
+    "concept": "scam-response",
+    "qtype": "order",
+    "prompt": "Order of actions.",
+    "items": [
+     "Call your bank",
+     "Change passwords",
+     "Report to Scamwatch",
+     "Watch for follow-up scams"
+    ],
+    "explanation": "Stop money first, then secure, then report.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Scam drill",
+   "body": "Write the three red flags you would check first on any unexpected offer.",
+   "action": "Save them in your notes."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Pressure, secrecy and guarantees are red flags.",
+    "Impersonation and investment scams are common.",
+    "Act fast: bank first, then report."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u8l8-r-1",
+   "concept": "scam-signs",
+   "qtype": "numeric",
+   "prompt": "1% a week for 52 weeks (no compounding). Yearly percentage?",
+   "answer": 52,
+   "suffix": "%",
+   "calc": "1 * 52",
+   "explanation": "1% × 52 = 52%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l8-r-2",
+   "concept": "scam-response",
+   "qtype": "truefalse",
+   "prompt": "True or false: you should report scams to Scamwatch.",
+   "answer": true,
+   "explanation": "Reporting helps others and investigators.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l8-r-3",
+   "concept": "scam-signs",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "A scam often adds ___ to act now.",
+   "options": [
+    "pressure",
+    "disclosure"
+   ],
+   "answer": 0,
+   "explanation": "Pressure to act now is a classic red flag.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l8-r-4",
+   "concept": "scam-types",
+   "qtype": "mcq",
+   "prompt": "Phishing is…",
+   "options": [
+    {
+     "text": "A fake message that steals logins"
+    },
+    {
+     "text": "A type of fish",
+     "why": "Not it."
+    },
+    {
+     "text": "An ETF",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "It tricks you into giving details.",
+   "difficulty": 1
+  }
+ ]
+}

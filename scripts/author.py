@@ -43,7 +43,13 @@ def _slug(s: str) -> str:
     return re.sub(r'[^a-z0-9-]+', '-', s.lower()).strip('-')
 
 
+def _expand(expr: str) -> str:
+    """Replace F["factKey"] with its numeric value from content/facts.json."""
+    return re.sub(r'F\[["\'](\w+)["\']\]', lambda m: str(F[m.group(1)]), expr)
+
+
 def _calc(expr: str) -> float:
+    expr = _expand(expr)
     v = eval(expr.replace('^', '**'), {'__builtins__': {}}, {'round': round, 'abs': abs, 'sqrt': math.sqrt, 'log': math.log})
     return round(v, 6)
 
@@ -95,11 +101,11 @@ def tf(concept, prompt, answer, explanation, d=1, hint=None, visual=None):
 
 
 def num(concept, prompt, calc, explanation, prefix=None, suffix=None, tol=0, d=2, hint=None, visual=None):
-    return _q(None, 'numeric', concept, prompt, explanation, d, hint, visual, answer=_calc(calc), tolerance=tol if tol else None, prefix=prefix, suffix=suffix, calc=calc)
+    return _q(None, 'numeric', concept, prompt, explanation, d, hint, visual, answer=_calc(calc), tolerance=tol if tol else None, prefix=prefix, suffix=suffix, calc=_expand(calc))
 
 
 def slider(concept, prompt, lo, hi, step, calc, tol, explanation, prefix=None, suffix=None, d=1, hint=None, visual=None):
-    return _q(None, 'slider', concept, prompt, explanation, d, hint, visual, min=lo, max=hi, step=step, answer=_calc(calc), tolerance=tol, prefix=prefix, suffix=suffix, calc=calc)
+    return _q(None, 'slider', concept, prompt, explanation, d, hint, visual, min=lo, max=hi, step=step, answer=_calc(calc), tolerance=tol, prefix=prefix, suffix=suffix, calc=_expand(calc))
 
 
 def blank(concept, sentence, options, answer, explanation, d=1, hint=None, visual=None, prompt='Fill the gap.'):

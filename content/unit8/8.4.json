@@ -1,0 +1,331 @@
+{
+ "id": "8.4",
+ "unit": 8,
+ "title": "Buying costs in Queensland",
+ "objective": "Work out Queensland transfer duty and list the other costs of buying",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "Queensland Revenue Office: Transfer duty rates",
+   "url": "https://qro.qld.gov.au/duties/transfer-duty/calculate/rates/"
+  },
+  {
+   "name": "QRO: Home concession rates",
+   "url": "https://qro.qld.gov.au/duties/transfer-duty/calculate/concession-rates/"
+  },
+  {
+   "name": "QRO: First home owner grant",
+   "url": "https://qro.qld.gov.au/property-concessions-grants/first-home-grant/eligibility/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u8l4-hook",
+    "concept": "stamp-duty",
+    "qtype": "mcq",
+    "prompt": "Guess: who is paid [[stamp duty]] when you buy a Queensland home?",
+    "options": [
+     {
+      "text": "The state government"
+     },
+     {
+      "text": "The seller",
+      "why": "The buyer pays it."
+     },
+     {
+      "text": "The bank",
+      "why": "It is a state tax."
+     }
+    ],
+    "answer": 0,
+    "explanation": "It is a state tax paid by the buyer.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u8l4-try-1",
+    "concept": "first-home-concession",
+    "qtype": "truefalse",
+    "prompt": "True or false: a [[first home concession]] can cut Queensland duty a lot for eligible buyers.",
+    "answer": true,
+    "explanation": "Under the current rules some buyers pay nothing on lower-priced homes.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Transfer duty",
+   "body": "Queensland charges transfer duty on a property's price. It is a banded scale: nothing up to $5,000, then rising rates. If the home is your own place to live, the **home concession** rate is lower. Investment properties pay standard rates.",
+   "visual": {
+    "type": "stat",
+    "value": "Banded scale",
+    "label": "price decides the rate"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Two sets of rates",
+   "body": "Standard: {{qldDutyBase540}} on the first $540,000, then {{qldDutyRateOver540}} above that (to $1,000,000). Home concession: {{qldHomeDutyBase540}}, then {{qldHomeDutyRateOver540}} above $540,000. These figures were read from the QRO site, but rules change. Always check the QRO estimator.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Investor",
+      "points": [
+       "Standard rates"
+      ]
+     },
+     {
+      "title": "Home to live in",
+      "points": [
+       "Home concession rates"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "First home concession",
+   "body": "Eligible first home buyers deduct a concession ({{qldFirstHomeConcession}}) from home-concession duty. The result is no duty up to {{qldFirstHomeNilTo}}, tapering to nothing saved at {{qldFirstHomeEndsAt}}. A $30,000 first home owner grant may apply to new homes. Check eligibility with QRO.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Home concession duty",
+     "Subtract the concession",
+     "Pay what remains"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Lena buys a $600,000 home",
+   "body": "Lena buys her **first home** (an established one) for **$600,000**. Duty on the home-concession rate, then the first home concession, vs an investor.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Home rate: $10,150 + $4.50 × 600 = **$12,850**",
+     "First home concession −$17,350 → **nil**",
+     "Investor: $17,325 + $2,700 = **$20,025**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l4-g-1",
+    "concept": "stamp-duty",
+    "qtype": "numeric",
+    "prompt": "Home concession duty on $650,000? ($10,150 + $4.50 per $100 over $540,000)",
+    "answer": 15100.0,
+    "prefix": "$",
+    "calc": "10150 + 4.5 * (650000 - 540000) / 100",
+    "hint": "Work out the $100 steps over $540,000.",
+    "explanation": "$10,150 + $4.50 × 1,100 = $15,100.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l4-g-2",
+    "concept": "stamp-duty",
+    "qtype": "numeric",
+    "prompt": "Standard (investor) duty on $850,000? ($17,325 + $4.50 per $100 over $540,000)",
+    "answer": 31275.0,
+    "prefix": "$",
+    "calc": "17325 + 4.5 * (850000 - 540000) / 100",
+    "hint": "Same method, standard base.",
+    "explanation": "$17,325 + $4.50 × 3,100 = $31,275.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l4-g-3",
+    "concept": "first-home-concession",
+    "qtype": "mcq",
+    "prompt": "Which is the usual order for the first home concession?",
+    "options": [
+     {
+      "text": "Work out home-concession duty, then subtract the concession"
+     },
+     {
+      "text": "Subtract first, then pick a rate",
+      "why": "The concession comes off the calculated duty."
+     }
+    ],
+    "answer": 0,
+    "hint": "What do you deduct it from?",
+    "explanation": "Method: rate first, then deduct.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l4-g-4",
+    "concept": "buying-costs",
+    "qtype": "truefalse",
+    "prompt": "True or false: stamp duty is the only cost on top of the price.",
+    "answer": false,
+    "hint": "Think of the whole process.",
+    "explanation": "Conveyancing, inspections and loan fees come on top.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l4-i-1",
+    "concept": "stamp-duty",
+    "qtype": "numeric",
+    "prompt": "Home concession duty on $750,000. ($10,150 + $4.50 per $100 over $540,000)",
+    "answer": 19600.0,
+    "prefix": "$",
+    "calc": "10150 + 4.5 * (750000 - 540000) / 100",
+    "explanation": "$10,150 + $4.50 × 2,100 = $19,600.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l4-i-2",
+    "concept": "first-home-concession",
+    "qtype": "numeric",
+    "prompt": "First home, $750,000: concession is $8,675 for this price band. Duty payable?",
+    "answer": 10925.0,
+    "prefix": "$",
+    "calc": "10150 + 4.5 * (750000 - 540000) / 100 - 8675",
+    "explanation": "$19,600 − $8,675 = $10,925.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l4-i-3",
+    "concept": "buying-costs",
+    "qtype": "sort",
+    "prompt": "Sort each cost.",
+    "buckets": [
+     "Government tax or grant matters",
+     "Other buying cost"
+    ],
+    "items": [
+     {
+      "text": "Transfer (stamp) duty",
+      "bucket": 0
+     },
+     {
+      "text": "First home owner grant",
+      "bucket": 0
+     },
+     {
+      "text": "Conveyancing",
+      "bucket": 1
+     },
+     {
+      "text": "Building and pest inspection",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Duty and grants come from the state. Conveyancing and inspections are service costs.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Estimate with QRO",
+   "body": "Open the QRO transfer duty estimator. Enter a price you might pay, owner-occupied.",
+   "action": "Write the duty and whether a concession applies."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Duty is a banded state tax and rules change.",
+    "A first home concession deducts from home-concession duty.",
+    "Budget for conveyancing and inspections too."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u8l4-r-1",
+   "concept": "stamp-duty",
+   "qtype": "numeric",
+   "prompt": "Home concession duty on $540,000? ($10,150 base)",
+   "answer": 10150,
+   "prefix": "$",
+   "calc": "10150",
+   "explanation": "At $540,000 the base is $10,150.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l4-r-2",
+   "concept": "first-home-concession",
+   "qtype": "truefalse",
+   "prompt": "True or false: first-home rules can change, so check QRO.",
+   "answer": true,
+   "explanation": "Always check the current rates.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l4-r-3",
+   "concept": "buying-costs",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "A ___ handles the legal side of buying property.",
+   "options": [
+    "conveyancer",
+    "broker"
+   ],
+   "answer": 0,
+   "explanation": "A conveyancer or solicitor.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l4-r-4",
+   "concept": "stamp-duty",
+   "qtype": "mcq",
+   "prompt": "Which pays standard duty rates?",
+   "options": [
+    {
+     "text": "An investment property"
+    },
+    {
+     "text": "A first home",
+     "why": "Uses concession rates if eligible."
+    },
+    {
+     "text": "A home you live in",
+     "why": "Uses home concession rates."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Investors do not get the home concession.",
+   "difficulty": 1
+  }
+ ]
+}

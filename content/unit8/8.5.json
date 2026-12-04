@@ -1,0 +1,328 @@
+{
+ "id": "8.5",
+ "unit": 8,
+ "title": "Insurance",
+ "objective": "Decide which covers matter for your situation and compare premium and excess",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Insurance",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "Services Australia: Medicare",
+   "url": "https://www.servicesaustralia.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u8l5-hook",
+    "concept": "insurance-basics",
+    "qtype": "mcq",
+    "prompt": "Guess: insurance is best for…",
+    "options": [
+     {
+      "text": "Losses that would wreck your finances"
+     },
+     {
+      "text": "Every small repair",
+      "why": "Pay small stuff from savings."
+     },
+     {
+      "text": "Making a profit",
+      "why": "On average it costs more than it pays."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Insure the big, unaffordable risks. Self-fund the small ones.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u8l5-try-1",
+    "concept": "excess-tradeoff",
+    "qtype": "truefalse",
+    "prompt": "True or false: a higher [[excess]] usually lowers your [[premium]].",
+    "answer": true,
+    "explanation": "You take more of the first loss, so the insurer charges less.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The big idea",
+   "body": "You pay a [[premium]] so the insurer pays a large loss you could not afford. On average insurers pay out less than they collect, so insure risks that would hurt badly and cover small ones from savings.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Premium paid regularly",
+     "Rare big loss",
+     "Insurer pays the claim"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The common covers",
+   "body": "**Health**: hospital and extras. **[[Income protection]]**: replaces income if you cannot work. **Life**: pays dependants if you die. **Home and contents**, **car**: property. Which you need depends on dependants, debts and savings.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Protects you",
+      "points": [
+       "Health",
+       "Income protection",
+       "Life"
+      ]
+     },
+     {
+      "title": "Protects things",
+      "points": [
+       "Home and contents",
+       "Car"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Excess and underinsurance",
+   "body": "A higher [[excess]] lowers the premium, but you must be able to pay it on the day. Insuring for too little ([[underinsured]]) can leave a gap after a claim. Compare the cover, not just the price.",
+   "visual": {
+    "type": "stat",
+    "value": "Cheapest ≠ best",
+    "label": "check what is covered"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Mei's car cover",
+   "body": "Mei's premium is **$900** a year with a **$600** excess. A higher excess of **$1,200** cuts the premium to **$780**. She has $2,000 saved. Is the higher excess worth it?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Saving: $900 − $780 = **$120** a year",
+     "Extra cost if she claims: $1,200 − $600 = **$600**",
+     "Break-even: $600 ÷ $120 = **5 years** with no claim"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l5-g-1",
+    "concept": "excess-tradeoff",
+    "qtype": "numeric",
+    "prompt": "Premium falls from $1,000 to $850 with a higher excess. Yearly saving?",
+    "answer": 150,
+    "prefix": "$",
+    "calc": "1000 - 850",
+    "hint": "Subtract.",
+    "explanation": "$1,000 − $850 = $150.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l5-g-2",
+    "concept": "excess-tradeoff",
+    "qtype": "numeric",
+    "prompt": "Excess rises by $500 for a $100 yearly saving. Years of no claims to break even?",
+    "answer": 5.0,
+    "calc": "500 / 100",
+    "hint": "Extra excess ÷ yearly saving.",
+    "explanation": "$500 ÷ $100 = 5 years.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l5-g-3",
+    "concept": "insurance-need",
+    "qtype": "mcq",
+    "prompt": "Who most needs income protection?",
+    "options": [
+     {
+      "text": "Someone whose bills depend on their pay"
+     },
+     {
+      "text": "Someone with a paid-off house and no costs",
+      "why": "Less need."
+     }
+    ],
+    "answer": 0,
+    "hint": "Who loses if pay stops?",
+    "explanation": "It replaces lost pay.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l5-g-4",
+    "concept": "insurance-basics",
+    "qtype": "truefalse",
+    "prompt": "True or false: the cheapest policy always gives the best value.",
+    "answer": false,
+    "hint": "Cheap can mean thin.",
+    "explanation": "It may cover less. Compare what is included.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l5-i-1",
+    "concept": "excess-tradeoff",
+    "qtype": "numeric",
+    "prompt": "Premium $1,200 vs $1,020 with a higher excess. Yearly saving?",
+    "answer": 180,
+    "prefix": "$",
+    "calc": "1200 - 1020",
+    "explanation": "$1,200 − $1,020 = $180 a year.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l5-i-2",
+    "concept": "insurance-need",
+    "qtype": "numeric",
+    "prompt": "You owe $400,000 and earn $80,000. Debt in years of income?",
+    "answer": 5.0,
+    "calc": "400000 / 80000",
+    "explanation": "$400,000 ÷ $80,000 = 5 years.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l5-i-3",
+    "concept": "insurance-need",
+    "qtype": "sort",
+    "prompt": "Insure it or self-fund it?",
+    "buckets": [
+     "Insure",
+     "Self-fund"
+    ],
+    "items": [
+     {
+      "text": "Loss of your house in a fire",
+      "bucket": 0
+     },
+     {
+      "text": "Losing your income for months",
+      "bucket": 0
+     },
+     {
+      "text": "A $60 phone case",
+      "bucket": 1
+     },
+     {
+      "text": "A small repair",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Insure big losses. Self-fund small ones.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Cover check",
+   "body": "List what you would struggle to replace or live without. Match each to a cover and check you have it.",
+   "action": "Write one gap."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Insure losses you could not afford.",
+    "Higher excess, lower premium, if you can pay it.",
+    "Compare cover, not just price."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u8l5-r-1",
+   "concept": "excess-tradeoff",
+   "qtype": "numeric",
+   "prompt": "Premium $800 to $650 with higher excess. Saving?",
+   "answer": 150,
+   "prefix": "$",
+   "calc": "800 - 650",
+   "explanation": "$800 − $650 = $150 a year.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l5-r-2",
+   "concept": "insurance-basics",
+   "qtype": "truefalse",
+   "prompt": "True or false: insure small, affordable repairs.",
+   "answer": false,
+   "explanation": "Self-fund small ones.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l5-r-3",
+   "concept": "insurance-basics",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "You pay a ___ for cover.",
+   "options": [
+    "premium",
+    "dividend"
+   ],
+   "answer": 0,
+   "explanation": "Regular payment.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l5-r-4",
+   "concept": "insurance-need",
+   "qtype": "mcq",
+   "prompt": "Income protection covers…",
+   "options": [
+    {
+     "text": "Lost income from illness or injury"
+    },
+    {
+     "text": "House repairs",
+     "why": "That is home cover."
+    },
+    {
+     "text": "Share losses",
+     "why": "Not covered."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Replaces part of income.",
+   "difficulty": 1
+  }
+ ]
+}

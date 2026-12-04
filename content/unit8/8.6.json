@@ -1,0 +1,336 @@
+{
+ "id": "8.6",
+ "unit": 8,
+ "title": "Wills and estate basics",
+ "objective": "Explain what a will, a power of attorney and a super nomination each do",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Wills and super",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "Queensland Government: Wills and estates",
+   "url": "https://www.qld.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u8l6-hook",
+    "concept": "wills",
+    "qtype": "mcq",
+    "prompt": "Guess: if someone dies without a [[will]], who decides who gets their assets?",
+    "options": [
+     {
+      "text": "State law, by a set order"
+     },
+     {
+      "text": "Their closest friend",
+      "why": "The law decides."
+     },
+     {
+      "text": "The bank",
+      "why": "Not the bank."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Without a will, state law sets who inherits.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u8l6-try-1",
+    "concept": "super-nomination",
+    "qtype": "truefalse",
+    "prompt": "True or false: your super automatically follows your will.",
+    "answer": false,
+    "explanation": "It is usually paid under your fund's rules and any nomination, not your will.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "A will",
+   "body": "A [[will]] says who gets what and who is your [[executor]]. Without one, state law decides, which may not match your wishes. Have one once you own anything or others rely on you.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Write a will",
+     "Name an executor",
+     "Sign and witness it properly",
+     "Keep it safe and update it"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Powers of attorney",
+   "body": "A [[power of attorney]] lets someone you trust handle your money or health decisions if you lose capacity. A will only acts after death, so this covers life. Choose someone reliable and talk to them first.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Will",
+      "points": [
+       "After death",
+       "Who inherits"
+      ]
+     },
+     {
+      "title": "Power of attorney",
+      "points": [
+       "While alive",
+       "Decisions if you cannot"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Super sits outside your will",
+   "body": "Super usually does not pass through your will. Your fund pays it under its rules, often to dependants. A [[binding nomination]] tells the fund who to pay, and it can expire or need renewal. Check your fund's rules.",
+   "visual": {
+    "type": "stat",
+    "value": "Super ≠ estate",
+    "label": "nominate separately"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Tom's plan",
+   "body": "Tom has a **$20,000** car and savings, a **$120,000** super balance and a partner. He wants everything to go to her. What should he check?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Will: names his partner and an executor",
+     "Super: **binding nomination** to her",
+     "Power of attorney: someone trusted"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l6-g-1",
+    "concept": "wills",
+    "qtype": "truefalse",
+    "prompt": "True or false: a will should be reviewed after a marriage, separation or child.",
+    "answer": true,
+    "hint": "Think of life events.",
+    "explanation": "Life changes can make an old will wrong.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l6-g-2",
+    "concept": "super-nomination",
+    "qtype": "mcq",
+    "prompt": "Where do you tell your fund who should get your super?",
+    "options": [
+     {
+      "text": "A nomination with the fund"
+     },
+     {
+      "text": "Only in your will",
+      "why": "Super often sits outside the will."
+     }
+    ],
+    "answer": 0,
+    "hint": "Which document does the fund read?",
+    "explanation": "Nominate with the fund.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l6-g-3",
+    "concept": "wills",
+    "qtype": "numeric",
+    "prompt": "Estate: $20,000 savings, $150,000 super (outside the will), $30,000 car. Assets passing under the will?",
+    "answer": 50000,
+    "prefix": "$",
+    "calc": "20000 + 30000",
+    "hint": "Leave out the super.",
+    "explanation": "$20,000 + $30,000 = $50,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l6-g-4",
+    "concept": "power-of-attorney",
+    "qtype": "mcq",
+    "prompt": "A power of attorney is mainly used…",
+    "options": [
+     {
+      "text": "While you are alive but cannot decide"
+     },
+     {
+      "text": "After you die",
+      "why": "That is a will."
+     }
+    ],
+    "answer": 0,
+    "hint": "Before or after death?",
+    "explanation": "It covers incapacity.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l6-i-1",
+    "concept": "wills",
+    "qtype": "numeric",
+    "prompt": "Assets: $400,000 home, $60,000 savings, $200,000 super (outside the will). Total passing under the will?",
+    "answer": 460000,
+    "prefix": "$",
+    "calc": "400000 + 60000",
+    "explanation": "$460,000 (super excluded).",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l6-i-2",
+    "concept": "wills",
+    "qtype": "match",
+    "prompt": "Match each document to its job.",
+    "pairs": [
+     [
+      "Will",
+      "Who inherits"
+     ],
+     [
+      "Executor",
+      "Carries out the will"
+     ],
+     [
+      "Power of attorney",
+      "Decisions while alive"
+     ],
+     [
+      "Binding nomination",
+      "Who gets your super"
+     ]
+    ],
+    "explanation": "Each does a different job.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l6-i-3",
+    "concept": "wills",
+    "qtype": "order",
+    "prompt": "Order of steps.",
+    "items": [
+     "Decide who gets what",
+     "Name an executor",
+     "Sign and witness the will",
+     "Review after life changes"
+    ],
+    "explanation": "Plan, appoint, sign, review.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Check your paperwork",
+   "body": "Check whether you have a will, a power of attorney and a super nomination.",
+   "action": "Write one to organise this month."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "A will decides who inherits.",
+    "A power of attorney acts while you are alive.",
+    "Super needs its own nomination."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u8l6-r-1",
+   "concept": "wills",
+   "qtype": "truefalse",
+   "prompt": "True or false: a will is only for the wealthy.",
+   "answer": false,
+   "explanation": "Anyone with assets or dependants benefits.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l6-r-2",
+   "concept": "wills",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The person who carries out a will is the ___.",
+   "options": [
+    "executor",
+    "broker"
+   ],
+   "answer": 0,
+   "explanation": "The executor carries out the will.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l6-r-3",
+   "concept": "wills",
+   "qtype": "numeric",
+   "prompt": "$80,000 savings and $40,000 car under a will. Total?",
+   "answer": 120000,
+   "prefix": "$",
+   "calc": "80000 + 40000",
+   "explanation": "$80,000 + $40,000 = $120,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l6-r-4",
+   "concept": "super-nomination",
+   "qtype": "mcq",
+   "prompt": "A binding nomination tells…",
+   "options": [
+    {
+     "text": "Your fund who to pay your super to"
+    },
+    {
+     "text": "The bank who owns the house",
+     "why": "Not related."
+    },
+    {
+     "text": "The ATO your tax rate",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "It directs your fund.",
+   "difficulty": 1
+  }
+ ]
+}

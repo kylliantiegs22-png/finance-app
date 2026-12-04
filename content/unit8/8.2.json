@@ -1,0 +1,309 @@
+{
+ "id": "8.2",
+ "unit": 8,
+ "title": "Saving a deposit",
+ "objective": "Explain deposit size, LMI and what government schemes do",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "Housing Australia",
+   "url": "https://www.housingaustralia.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Saving for a deposit",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u8l2-hook",
+    "concept": "deposit-size",
+    "qtype": "slider",
+    "prompt": "Guess: you buy a **$600,000** home with a **$60,000** deposit. What percentage is that?",
+    "min": 0,
+    "max": 50,
+    "step": 5,
+    "answer": 10.0,
+    "tolerance": 2,
+    "suffix": "%",
+    "calc": "60000 / 600000 * 100",
+    "explanation": "10%. Deposit ÷ price.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u8l2-try-1",
+    "concept": "lmi",
+    "qtype": "truefalse",
+    "prompt": "True or false: [[LMI]] protects you if you cannot repay.",
+    "answer": false,
+    "explanation": "It protects the lender, but you pay the premium.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Deposit and LVR",
+   "body": "Lenders compare the loan with the home's value: the [[LVR]]. A 20% deposit gives an 80% LVR. A smaller deposit means a higher LVR, a bigger loan, higher interest costs and a stricter lender.",
+   "visual": {
+    "type": "split",
+    "title": "$600,000 home, 20% deposit",
+    "segments": [
+     {
+      "label": "Deposit",
+      "pct": 20,
+      "amount": 120000
+     },
+     {
+      "label": "Loan",
+      "pct": 80,
+      "amount": 480000
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Lenders mortgage insurance",
+   "body": "Borrow above about 80% LVR and a lender will usually charge [[LMI]]. It is a one-off premium, sometimes added to the loan. It protects the lender, not you. It can cost thousands, so ask for a quote before you commit.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "LVR above ~80%",
+     "Lender asks for LMI",
+     "You pay the premium",
+     "Lender is covered"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Government schemes and grants",
+   "body": "Government schemes can help. The Australian Government's 5% Deposit Scheme lets eligible first home buyers buy with as little as 5% down without paying LMI. Queensland also has a [[first home owner grant]] for new homes. Eligibility, caps and prices change, so check the official sites.",
+   "visual": {
+    "type": "stat",
+    "value": "Schemes change",
+    "label": "always check the current rules"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Ari's deposit",
+   "body": "Ari wants a **$600,000** home and saves **$1,200** a month. How big is a 20% deposit, and how long to save it?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "20% deposit: $600,000 × 0.20 = **$120,000**",
+     "Months: $120,000 ÷ $1,200 = **100 months**",
+     "≈ **8.3 years** at that rate"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l2-g-1",
+    "concept": "deposit-size",
+    "qtype": "numeric",
+    "prompt": "A 10% deposit on an $800,000 home. Dollars?",
+    "answer": 80000.0,
+    "prefix": "$",
+    "calc": "800000 * 0.1",
+    "hint": "Price × 0.10.",
+    "explanation": "10% of $800,000 = $80,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l2-g-2",
+    "concept": "deposit-size",
+    "qtype": "numeric",
+    "prompt": "Loan of $540,000 on a $600,000 home. LVR?",
+    "answer": 90.0,
+    "suffix": "%",
+    "calc": "540000 / 600000 * 100",
+    "hint": "Loan ÷ value.",
+    "explanation": "$540,000 ÷ $600,000 = 90%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l2-g-3",
+    "concept": "deposit-size",
+    "qtype": "numeric",
+    "prompt": "You save $800 a month toward a $64,000 deposit. Months?",
+    "answer": 80.0,
+    "calc": "64000 / 800",
+    "hint": "Target ÷ monthly saving.",
+    "explanation": "$64,000 ÷ $800 = 80 months.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l2-g-4",
+    "concept": "lmi",
+    "qtype": "mcq",
+    "prompt": "You borrow at 90% LVR. What will lenders usually ask for?",
+    "options": [
+     {
+      "text": "Lenders mortgage insurance"
+     },
+     {
+      "text": "A franking credit",
+      "why": "Not relevant."
+     },
+     {
+      "text": "A refund",
+      "why": "Not a thing."
+     }
+    ],
+    "answer": 0,
+    "hint": "Think about an LVR over 80%.",
+    "explanation": "Above about 80% LVR, LMI is likely.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l2-i-1",
+    "concept": "deposit-size",
+    "qtype": "numeric",
+    "prompt": "A 20% deposit on a $750,000 home. Dollars?",
+    "answer": 150000.0,
+    "prefix": "$",
+    "calc": "750000 * 0.2",
+    "explanation": "20% of $750,000 = $150,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l2-i-2",
+    "concept": "deposit-size",
+    "qtype": "numeric",
+    "prompt": "Deposit $90,000 on a $900,000 home. LVR?",
+    "answer": 90.0,
+    "suffix": "%",
+    "calc": "(900000 - 90000) / 900000 * 100",
+    "explanation": "Loan $810,000 ÷ $900,000 = 90%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l2-i-3",
+    "concept": "home-schemes",
+    "qtype": "blank",
+    "prompt": "Fill the gap.",
+    "sentence": "Queensland's grant for new homes is the first home owner ___.",
+    "options": [
+     "grant",
+     "premium"
+    ],
+    "answer": 0,
+    "explanation": "It is a one-off grant for eligible buyers of a new home.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Set a target",
+   "body": "Pick a home price and a deposit percentage. Work out the deposit and the months to save it at your savings rate.",
+   "action": "Write the months."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Deposit ÷ price shows your percentage.",
+    "LMI usually applies above 80% LVR and protects the lender.",
+    "Schemes exist, but rules change: check official sites."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u8l2-r-1",
+   "concept": "deposit-size",
+   "qtype": "numeric",
+   "prompt": "5% deposit on a $500,000 home. Dollars?",
+   "answer": 25000.0,
+   "prefix": "$",
+   "calc": "500000 * 0.05",
+   "explanation": "5% of $500,000 = $25,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l2-r-2",
+   "concept": "lmi",
+   "qtype": "truefalse",
+   "prompt": "True or false: LMI is usually charged above about 80% LVR.",
+   "answer": true,
+   "explanation": "That is the usual trigger.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l2-r-3",
+   "concept": "deposit-size",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The loan as a percentage of the home's value is the ___.",
+   "options": [
+    "LVR",
+    "MER"
+   ],
+   "answer": 0,
+   "explanation": "LVR is loan-to-value ratio.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l2-r-4",
+   "concept": "home-schemes",
+   "qtype": "mcq",
+   "prompt": "Before relying on a scheme you should…",
+   "options": [
+    {
+     "text": "Check the current official rules"
+    },
+    {
+     "text": "Assume last year's caps",
+     "why": "They change."
+    },
+    {
+     "text": "Ask a friend",
+     "why": "Not an authority."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Caps and eligibility change.",
+   "difficulty": 1
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "id": "8.3",
+ "unit": 8,
+ "title": "Mortgages",
+ "objective": "Compare variable, fixed, split, offset and redraw by what each costs and allows",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Home loans",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "RBA: Housing and mortgage rates",
+   "url": "https://www.rba.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u8l3-hook",
+    "concept": "loan-types",
+    "qtype": "mcq",
+    "prompt": "Guess: which type of home loan lets the lender change your rate whenever it likes?",
+    "options": [
+     {
+      "text": "Variable"
+     },
+     {
+      "text": "Fixed",
+      "why": "It is locked for the fixed term."
+     }
+    ],
+    "answer": 0,
+    "explanation": "A [[variable rate]] can move, usually with the RBA cash rate.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u8l3-try-1",
+    "concept": "loan-types",
+    "qtype": "truefalse",
+    "prompt": "True or false: a [[fixed rate]] stays the same for the whole loan.",
+    "answer": false,
+    "explanation": "It is fixed for a set term only, then reverts or you refix.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Variable versus fixed",
+   "body": "A [[variable rate]] moves with the market and often allows extra repayments and offset accounts. A [[fixed rate]] locks your repayment for a set term, which is certain but may limit extra repayments and cost you if you break it early.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Variable",
+      "points": [
+       "Rate can move",
+       "Flexible"
+      ]
+     },
+     {
+      "title": "Fixed",
+      "points": [
+       "Rate locked",
+       "Less flexible"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Split and flexible loans",
+   "body": "A **split loan** puts part at a fixed rate and part at a variable rate. You get some certainty and some flexibility. There is no best choice: it depends on how much a rate rise would hurt you and how much you want to pay off early.",
+   "visual": {
+    "type": "split",
+    "title": "Example split",
+    "segments": [
+     {
+      "label": "Fixed part",
+      "pct": 60
+     },
+     {
+      "label": "Variable part",
+      "pct": 40
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Offset and redraw",
+   "body": "An [[offset account]] reduces the balance you pay interest on, while your money stays accessible. [[Redraw]] lets you take extra repayments back out. Both cut interest. Check fees, and note that the details differ by lender.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Loan $500,000",
+     "Offset balance $50,000",
+     "Interest charged on $450,000"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Priya's offset",
+   "body": "Priya owes **$500,000** at **6%** a year. She keeps **$50,000** in her offset. How much interest does she save each year?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Without offset: $500,000 × 6% = **$30,000**",
+     "With offset: $450,000 × 6% = **$27,000**",
+     "Saves **$3,000** a year"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l3-g-1",
+    "concept": "repayment",
+    "qtype": "numeric",
+    "prompt": "A $400,000 loan at 5.5%: interest for a year, ignoring repayments?",
+    "answer": 22000.0,
+    "prefix": "$",
+    "calc": "400000 * 0.055",
+    "hint": "Balance × rate.",
+    "explanation": "5.5% of $400,000 = $22,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l3-g-2",
+    "concept": "offset",
+    "qtype": "numeric",
+    "prompt": "$30,000 in an offset on a $400,000 loan at 5.5%. Interest saved a year?",
+    "answer": 1650.0,
+    "prefix": "$",
+    "calc": "30000 * 0.055",
+    "hint": "Interest on the offset balance.",
+    "explanation": "5.5% of $30,000 = $1,650.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l3-g-3",
+    "concept": "loan-types",
+    "qtype": "mcq",
+    "prompt": "You want to pay extra without limits and may sell soon. A better fit?",
+    "options": [
+     {
+      "text": "Variable"
+     },
+     {
+      "text": "Long fixed rate",
+      "why": "Fixed loans often limit extra repayments and break costs apply."
+     }
+    ],
+    "answer": 0,
+    "hint": "Which is more flexible?",
+    "explanation": "Variable keeps options open.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u8l3-g-4",
+    "concept": "offset",
+    "qtype": "truefalse",
+    "prompt": "True or false: money in an offset account is locked away.",
+    "answer": false,
+    "hint": "Think of your everyday account.",
+    "explanation": "It stays accessible, like a normal account.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l3-i-1",
+    "concept": "repayment",
+    "qtype": "numeric",
+    "prompt": "A $600,000 loan at 6.2%. Interest for a year, ignoring repayments?",
+    "answer": 37200.0,
+    "prefix": "$",
+    "calc": "600000 * 0.062",
+    "explanation": "6.2% of $600,000 = $37,200.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l3-i-2",
+    "concept": "offset",
+    "qtype": "numeric",
+    "prompt": "$80,000 in an offset on a loan at 5.8%. Interest saved a year?",
+    "answer": 4640.0,
+    "prefix": "$",
+    "calc": "80000 * 0.058",
+    "explanation": "5.8% of $80,000 = $4,640.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u8l3-i-3",
+    "concept": "loan-types",
+    "qtype": "match",
+    "prompt": "Match each to its feature.",
+    "pairs": [
+     [
+      "Variable",
+      "Rate can change"
+     ],
+     [
+      "Fixed",
+      "Rate locked for a term"
+     ],
+     [
+      "Offset",
+      "Reduces interest on the balance"
+     ],
+     [
+      "Redraw",
+      "Take extra repayments back out"
+     ]
+    ],
+    "explanation": "Each has a distinct role.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Compare two loans",
+   "body": "Look at two lenders' variable rates and fees. Work out one year of interest on **$500,000** at each.",
+   "action": "Write the dollar gap."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Variable moves; fixed locks for a term.",
+    "Offset reduces interest while keeping cash accessible.",
+    "Compare fees, not just the rate."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u8l3-r-1",
+   "concept": "repayment",
+   "qtype": "numeric",
+   "prompt": "$300,000 at 5%. Interest for a year?",
+   "answer": 15000.0,
+   "prefix": "$",
+   "calc": "300000 * 0.05",
+   "explanation": "5% of $300,000 = $15,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l3-r-2",
+   "concept": "loan-types",
+   "qtype": "truefalse",
+   "prompt": "True or false: a split loan has part fixed and part variable.",
+   "answer": true,
+   "explanation": "That is the definition.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l3-r-3",
+   "concept": "offset",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "An ___ account reduces the balance interest is charged on.",
+   "options": [
+    "offset",
+    "franking"
+   ],
+   "answer": 0,
+   "explanation": "It sits against the loan.",
+   "difficulty": 1
+  },
+  {
+   "id": "u8l3-r-4",
+   "concept": "loan-types",
+   "qtype": "mcq",
+   "prompt": "A fixed rate means…",
+   "options": [
+    {
+     "text": "Your rate is locked for a term"
+    },
+    {
+     "text": "The RBA cannot move rates",
+     "why": "It does not."
+    },
+    {
+     "text": "No fees ever",
+     "why": "Fees can apply."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Locked for the term.",
+   "difficulty": 1
+  }
+ ]
+}
