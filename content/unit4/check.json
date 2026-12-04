@@ -12,7 +12,7 @@
    "answer": 4020.0,
    "prefix": "$",
    "calc": "(45000 - 18200) * 15 / 100",
-   "explanation": "($45,000 − $18,200) × 15% = $4,020.",
+   "explanation": "($45,000 − {{taxFreeThreshold}}) × 15% = $4,020.",
    "difficulty": 2
   },
   {

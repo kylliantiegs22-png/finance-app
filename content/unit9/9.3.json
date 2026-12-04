@@ -99,12 +99,12 @@
    "kind": "teach",
    "step": "example",
    "title": "Worked example: Nina's savings",
-   "body": "Nina has **$20,000** earning **3.5%** while inflation is **3.9%**. What is her approximate real return, and what does she lose in buying power over a year?",
+   "body": "Nina has **$20,000** earning **3.5%** while inflation is **4%**. What is her approximate real return, and what does she lose in buying power over a year?",
    "visual": {
     "type": "steps",
     "lines": [
-     "Real return ≈ 3.5% − 3.9% = **−0.4%**",
-     "Loss ≈ 0.4% × $20,000 = **$80**",
+     "Real return ≈ 3.5% − 4% = **−0.5%**",
+     "Loss ≈ 0.5% × $20,000 = **$100**",
      "She earns interest but buys slightly less"
     ]
    }
@@ -194,12 +194,12 @@
     "id": "u9l3-i-2",
     "concept": "real-vs-nominal",
     "qtype": "numeric",
-    "prompt": "Savings rate 2.5%, inflation 3.9%. Approximate real return?",
-    "answer": -1.4,
+    "prompt": "Savings rate 2.5%, inflation 4%. Approximate real return?",
+    "answer": -1.5,
     "tolerance": 0.05,
     "suffix": "%",
-    "calc": "2.5 - 3.9",
-    "explanation": "2.5% − 3.9% = −1.4%.",
+    "calc": "2.5 - 4",
+    "explanation": "2.5% − 4% = −1.5%.",
     "difficulty": 2
    }
   },

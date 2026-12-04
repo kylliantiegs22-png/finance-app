@@ -30,7 +30,7 @@
     "tolerance": 200,
     "prefix": "$",
     "calc": "5000 - 802",
-    "explanation": "About $4,198. Tax of around $802 is taken out first. What reaches the bank is [[take-home pay]].",
+    "explanation": "About $4,198. Tax of around {{payslip60kTaxMonthly}} is taken out first. What reaches the bank is [[take-home pay]].",
     "difficulty": 1
    }
   },
@@ -56,7 +56,7 @@
     "type": "steps",
     "lines": [
      "Gross pay: **$5,000**",
-     "Tax withheld: **− $802**",
+     "Tax withheld: **− {{payslip60kTaxMonthly}}**",
      "Net pay: **$4,198**",
      "Super: $600, paid on top to your fund"
     ]
@@ -164,12 +164,12 @@
     "id": "u4l2-g-2",
     "concept": "payslip-lines",
     "qtype": "numeric",
-    "prompt": "Gross pay $5,000, tax withheld $802. What is net pay?",
+    "prompt": "Gross pay $5,000, tax withheld {{payslip60kTaxMonthly}}. What is net pay?",
     "answer": 4198,
     "prefix": "$",
     "calc": "5000 - 802",
     "hint": "Gross minus tax.",
-    "explanation": "$5,000 − $802 = $4,198.",
+    "explanation": "$5,000 − {{payslip60kTaxMonthly}} = $4,198.",
     "difficulty": 2
    }
   },
@@ -238,11 +238,11 @@
     "id": "u4l2-i-2",
     "concept": "payg-withholding",
     "qtype": "numeric",
-    "prompt": "Tax of $802 a month over a year (12 months) comes to about how much?",
+    "prompt": "Tax of {{payslip60kTaxMonthly}} a month over a year (12 months) comes to about how much?",
     "answer": 9624,
     "prefix": "$",
     "calc": "802 * 12",
-    "explanation": "$802 × 12 = $9,624, close to the $9,620 a year worked out from the tax rates.",
+    "explanation": "{{payslip60kTaxMonthly}} × 12 = $9,624, close to the $9,620 a year worked out from the tax rates.",
     "difficulty": 2
    }
   },

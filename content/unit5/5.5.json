@@ -110,7 +110,7 @@
     "lines": [
      "Employer super: $100,000 × 12% = **$12,000**",
      "Cap: **{{concessionalCap}}**",
-     "Room: $32,500 − $12,000 = **$20,500**"
+     "Room: {{concessionalCap}} − $12,000 = **$20,500**"
     ]
    }
   },
@@ -126,7 +126,7 @@
     "prefix": "$",
     "calc": "32500 - 12000",
     "hint": "Cap minus employer super.",
-    "explanation": "$32,500 − $12,000 = $20,500.",
+    "explanation": "{{concessionalCap}} − $12,000 = $20,500.",
     "difficulty": 2
    }
   },
@@ -233,7 +233,7 @@
     "answer": 25300.0,
     "prefix": "$",
     "calc": "32500 - 60000 * 12 / 100",
-    "explanation": "$32,500 − $7,200 = $25,300.",
+    "explanation": "{{concessionalCap}} − $7,200 = $25,300.",
     "difficulty": 2
    }
   },
@@ -248,7 +248,7 @@
     "answer": 85000,
     "prefix": "$",
     "calc": "130000 - 45000",
-    "explanation": "$130,000 − $45,000 = $85,000.",
+    "explanation": "{{nonConcessionalCap}} − $45,000 = $85,000.",
     "difficulty": 2
    }
   },
@@ -263,7 +263,7 @@
     "answer": 4500,
     "prefix": "$",
     "calc": "12000 + 25000 - 32500",
-    "explanation": "$37,000 − $32,500 = $4,500 over the cap.",
+    "explanation": "$37,000 − {{concessionalCap}} = $4,500 over the cap.",
     "difficulty": 3
    }
   },
@@ -289,11 +289,11 @@
    "id": "u5l5-r-1",
    "concept": "cap-room",
    "qtype": "numeric",
-   "prompt": "Cap $32,500, employer super $9,000. Room?",
+   "prompt": "Cap {{concessionalCap}}, employer super $9,000. Room?",
    "answer": 23500,
    "prefix": "$",
    "calc": "32500 - 9000",
-   "explanation": "$32,500 − $9,000 = $23,500.",
+   "explanation": "{{concessionalCap}} − $9,000 = $23,500.",
    "difficulty": 1
   },
   {

@@ -9,7 +9,7 @@ register_terms({'abn': 'Australian Business Number: an 11-digit number that iden
 L = Lesson('4.8', 'Side income, ABN and GST', 'Know when you need an ABN, when GST registration applies, and how side income is taxed',
            sources=[('ATO: Starting a business', 'https://www.ato.gov.au/'), ('ASIC Moneysmart: Side hustles and tax', 'https://moneysmart.gov.au/')])
 L.hook(mcq('side-income-tax', 'You earn $3,000 over the year walking dogs for cash on weekends. What is true?',
-           ['It is income and goes in your tax return', ('Cash payments are tax-free', 'Cash is still income.'), ('It only counts above $18,200', 'The tax-free threshold applies to your total income, so you still declare it.')], 0,
+           ['It is income and goes in your tax return', ('Cash payments are tax-free', 'Cash is still income.'), ('It only counts above {{taxFreeThreshold}}', 'The tax-free threshold applies to your total income, so you still declare it.')], 0,
            'Money you earn counts, however it is paid. Declare it, and the ATO works out the tax with your other income.'))
 L.tryit(tf('gst-basics', 'True or false: an [[ABN]] is free to apply for, and having one means you must charge [[GST]].', False,
            'An ABN is free, but GST registration is separate. Most small businesses only need to register once they pass a turnover threshold.'))

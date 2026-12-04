@@ -97,6 +97,10 @@ export function Home() {
   const todayXp = s.days[d]?.xp ?? 0;
   const goal = s.profile.dailyGoal;
   const action = nextAction(s);
+  const everyLessonWritten = course.units.every((u) => u.lessons.every((l) => lessons[l.id]));
+  const doneMsg = everyLessonWritten
+    ? 'You\'ve finished every lesson in Tally. Reviews keep what you learned fresh, and you can replay any lesson from the path.'
+    : 'You\'ve done every lesson that\'s ready. More units are being written; until then, reviews keep what you learned fresh.';
   const st = streakStatus(s.streak, d);
   const [open, setOpen] = useState<string | null>(null);
 
@@ -134,7 +138,7 @@ export function Home() {
         )}
         {action && 'finished' in action && action.finished && (
           <p className="today-repair" data-testid="all-done">
-            <Icon name="SealCheck" size={18} weight="duotone" /> You've done every lesson that's ready. More units are being written; until then, reviews keep what you learned fresh.
+            <Icon name="SealCheck" size={18} weight="duotone" /> {doneMsg}
           </p>
         )}
         {action ? (
@@ -142,7 +146,7 @@ export function Home() {
             {action.label} <Icon name="ArrowRight" size={20} weight="bold" />
           </Button>
         ) : (
-          <p className="today-repair" data-testid="all-done">You've done every lesson that's ready. More units are being written.</p>
+          <p className="today-repair" data-testid="all-done">{doneMsg}</p>
         )}
       </section>
 

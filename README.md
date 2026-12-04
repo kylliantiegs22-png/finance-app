@@ -29,16 +29,16 @@ That runs, in order:
 | Type check | `npm run typecheck` | TypeScript, strict |
 | Unit tests | `npm test` | Streak (freezes, 24 h repair), Leitner scheduling (1/3/7/16/35/90 days, cap 8, interleaving, sure/guess), unlocks and the 80 % gate, .ics, validator — all with a faked clock |
 | Build | `npm run build` | Static output + Workbox service worker + manifest |
-| End to end | `npm run e2e` | Playwright at 390×844: onboarding, every Unit 1 lesson, review node, a failed then passed unit check, Unit 2 unlocks, reload persistence, next-day review on a faked clock, offline reload, manifest, axe WCAG 2 AA scans. Screenshots go to `screenshots/` |
+| End to end | `npm run e2e` | Playwright at 390×844: onboarding, every Unit 1 lesson, review node, a failed then passed unit check, reload persistence, next-day review on a faked clock, offline reload, manifest, axe WCAG 2 AA scans; `course.spec.ts` plays all 12 units (96 lessons, 12 reviews, 12 checks) in prerequisite order, asserts the exact unlock state after each unit, then reloads and reopens a late lesson offline. Screenshots go to `screenshots/` |
 | Webapp sweep | `npm run sweep` | Python Playwright (the `webapp-testing` skill) drives every screen of the built app and fails on any console error, page error or failed request |
 
 Resilience and accessibility suites (`tests/e2e/resilience.spec.ts`, `a11y.spec.ts`, `usability.spec.ts`) cover corrupt, older and missing saved data, a full quota, private mode, offline reload mid-lesson, two tabs, keyboard and screen-reader flows. Findings and fixes are logged in `docs/validation-report.md`.
 
 Playwright uses the Chromium at `/opt/pw-browsers/chromium`; set `CHROMIUM_PATH` to use another.
 
-## Adding Units 2–12 (content only)
+## Adding or editing lessons (content only)
 
-Units, lessons and their order already live in `content/course.json`. To add a lesson:
+All 12 units (96 lessons, 12 reviews and 12 unit checks) are written. Units, lessons and their order live in `content/course.json`. To add or rewrite a lesson:
 
 1. Create `content/unitN/N.M.json` following the schema in `src/content/schema.ts` (copy a Unit 1 lesson as a template). The app picks it up automatically: no component changes.
 2. Steps must run in order: `hook` → `try` → `core` → `example` → `guided` → `independent` → `apply` → `recap`.

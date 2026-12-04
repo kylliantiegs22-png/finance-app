@@ -7,7 +7,7 @@ qs = [
  num('gdp', 'A $2,200 billion economy grows 2%. Billions added?', '2200 * 0.02', '2% of $2,200b = $44b.', prefix='$', suffix='b'),
  order('business-cycle', 'Order the cycle.', ['Expansion', 'Peak', 'Contraction', 'Trough'], 'Up, top, down, bottom.'),
  num('cpi', 'A $80 bill rises 5%. New amount?', '80 * 1.05', '$80 × 1.05 = $84.', prefix='$'),
- num('real-vs-nominal', 'Savings rate 3%, inflation 3.9%. Approximate real return?', '3 - 3.9', '3% − 3.9% = −0.9%.', suffix='%', tol=0.05),
+ num('real-vs-nominal', 'Savings rate 3%, inflation 4%. Approximate real return?', '3 - 4', '3% − 4% = −1%.', suffix='%', tol=0.05),
  mcq('cash-rate', 'Inflation is well above target. The RBA would tend to…', ['Raise the cash rate', ('Cut the cash rate', 'That would add to inflation.')], 0, 'Higher rates cool demand.'),
  num('rate-pass-through', 'A $500,000 variable loan, rate up 0.25 points. Extra interest a year?', '500000 * 0.0025', '0.25% of $500,000 = $1,250.', prefix='$'),
  tf('fiscal-vs-monetary', 'True or false: tax and spending decisions are fiscal policy.', True, 'Fiscal covers tax and spending.'),

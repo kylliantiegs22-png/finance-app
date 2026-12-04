@@ -1,4 +1,8 @@
-"""Play the whole of Unit 1 as a persona, from cleared storage, on a faked clock.
+"""Play Unit 1, then the persona's own route through the course, from cleared storage, on a faked clock.
+
+Each persona has a "route" in personas.json (unit ids in prerequisite order). Unit 1 is played on the
+persona's own day pattern; each later unit follows on consecutive days (reviews first, then lessons,
+then the unit review and an 80% unit check that is failed once on purpose).
 
   python3 .claude/skills/webapp-testing/scripts/with_server.py \
       --server "npm run preview" --port 4173 -- \
@@ -19,7 +23,8 @@ URL = os.environ.get('URL', 'http://localhost:4173/')
 CHROME = os.environ.get('CHROMIUM_PATH', '/opt/pw-browsers/chromium')
 PERSONAS = json.loads((ROOT / 'scripts' / 'personas.json').read_text())
 COURSE = json.loads((ROOT / 'content' / 'course.json').read_text())
-LESSONS = [l['id'] for l in COURSE['units'][0]['lessons']]
+UNITS = {u['id']: u for u in COURSE['units']}
+LESSONS = [l['id'] for l in UNITS[1]['lessons']]
 
 Q = {}
 for f in (ROOT / 'content').glob('unit*/*.json'):
@@ -263,6 +268,7 @@ class Run:
         pg.wait_for_timeout(300)
         self.facts['unit2_unlocked'] = pg.locator('[data-testid="unit-2"]').get_attribute('data-unlocked')
         self.facts['unit2_text'] = self.text('[data-testid="unit-2"]').replace('\n', ' / ')
+        self.facts['unlocked'] = {u: pg.locator(f'[data-testid="unit-{u}"]').get_attribute('data-unlocked') for u in UNITS}
         self.facts['today_card'] = self.text('.today-card').replace('\n', ' / ')
         self.say('HOME END: ' + self.text('.home').replace('\n', ' / ')[:1200])
         self.facts['xp'] = pg.get_by_test_id('xp').first.inner_text()
@@ -347,35 +353,58 @@ def run_persona(pw, pid, rnd):
                 nid = lessons_left.pop(0)
                 r.node(nid); r.play(f'lesson {nid}'); r.complete(f'lesson {nid}')
 
-    # unit review + unit check (fail, then pass) on the next day after the last one used
-    r.set_day(last_off + 1, hour=int(p['time'].split(':')[0]))
-    r.review_if_due()
-    r.node('1.review'); r.play('unit review'); r.complete('unit review')
-    r.node('1.check')
-    attempt = 1
-    r.play('unit check (attempt 1)', forced_wrong=4)
-    while True:
-        r.where = 'check result'
-        page.wait_for_timeout(700)
-        result = r.text('[data-testid="check-retry"]') or r.text('[data-testid="unit-win"]')
-        r.say(f'\n### UNIT CHECK RESULT (attempt {attempt})\n' + result)
-        if page.locator('[data-testid="check-retry"]').count() == 0:
-            break
-        if attempt == 1:
-            r.shot('check-retry')
-        attempt += 1
-        r.err_scale = 2 * (attempt - 1)
-        if attempt > 4:
-            raise RuntimeError('unit check not passed in 4 attempts')
-        page.click('[data-testid="check-again"]')
-        r.play(f'unit check (attempt {attempt})')
-    r.facts['check_attempts'] = attempt
-    page.wait_for_selector('[data-testid="unit-win"]')
-    page.wait_for_timeout(1400)
-    r.say('\n### UNIT WIN\n' + r.text('[data-testid="unit-win"]'))
-    r.shot('unit-win')
-    page.click('[data-testid="win-continue"]')
-    page.reload(); page.wait_for_load_state('networkidle'); page.wait_for_selector('[data-testid="path"]')
+    route = p.get('route', [1])
+    day = last_off + 1
+    passed_units = []
+    for ui, uid in enumerate(route):
+        r.set_day(day, hour=int(p['time'].split(':')[0]))
+        r.review_if_due()
+        if uid != 1:
+            r.say(f'\n\n# UNIT {uid}: {UNITS[uid]["title"]}')
+            todo = [l['id'] for l in UNITS[uid]['lessons']]
+            n = 0
+            while todo:
+                nid = todo.pop(0)
+                r.node(nid); r.play(f'lesson {nid}'); r.complete(f'lesson {nid}')
+                n += 1
+                if todo and n % p['per_day'] == 0:
+                    day += 1
+                    r.set_day(day, hour=int(p['time'].split(':')[0]))
+                    r.review_if_due()
+            day += 1
+            r.set_day(day, hour=int(p['time'].split(':')[0]))
+        r.node(f'{uid}.review'); r.play(f'unit {uid} review'); r.complete(f'unit {uid} review')
+        r.node(f'{uid}.check')
+        attempt = 1
+        r.err_scale = 1
+        r.play(f'unit {uid} check (attempt 1)', forced_wrong=4)
+        while True:
+            r.where = f'unit {uid} check result'
+            page.wait_for_timeout(700)
+            result = r.text('[data-testid="check-retry"]') or r.text('[data-testid="unit-win"]')
+            r.say(f'\n### UNIT {uid} CHECK RESULT (attempt {attempt})\n' + result)
+            if page.locator('[data-testid="check-retry"]').count() == 0:
+                break
+            if attempt == 1:
+                r.shot(f'check-retry-u{uid}')
+            attempt += 1
+            r.err_scale = 2 * (attempt - 1)
+            if attempt > 4:
+                raise RuntimeError(f'unit {uid} check not passed in 4 attempts')
+            page.click('[data-testid="check-again"]')
+            r.play(f'unit {uid} check (attempt {attempt})')
+        r.facts.setdefault('check_attempts_by_unit', {})[uid] = attempt
+        if uid == 1:
+            r.facts['check_attempts'] = attempt
+        page.wait_for_selector('[data-testid="unit-win"]')
+        page.wait_for_timeout(1400)
+        r.say(f'\n### UNIT {uid} WIN\n' + r.text('[data-testid="unit-win"]'))
+        r.shot(f'unit-win-u{uid}')
+        page.click('[data-testid="win-continue"]')
+        passed_units.append(uid)
+        page.reload(); page.wait_for_load_state('networkidle'); page.wait_for_selector('[data-testid="path"]')
+        day += 1
+    r.facts['units_passed'] = passed_units
     r.finish_state()
     r.facts['screen_change_ms_median'] = round(statistics.median(r.latency)) if r.latency else None
     r.facts['screen_change_ms_p95'] = round(sorted(r.latency)[int(len(r.latency) * .95) - 1]) if r.latency else None
@@ -400,7 +429,7 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         for pid in a.persona:
             f = run_persona(pw, pid, a.round)
-            print(f'{pid}: xp {f["xp"]} streak {f["streak"]} unit2 {f["unit2_unlocked"]} cold {f["cold_first_screen_ms"]}ms '
+            print(f'{pid}: xp {f["xp"]} streak {f["streak"]} units passed {f["units_passed"]} cold {f["cold_first_screen_ms"]}ms '
                   f'screen median {f["screen_change_ms_median"]}ms problems {len(f["console_problems"])} confusions {f["confusions"]}')
             bad += len(f['console_problems'])
     sys.exit(1 if bad else 0)

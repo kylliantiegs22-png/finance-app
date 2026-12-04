@@ -2,7 +2,7 @@ import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(
 from author import *
 T0, T2 = F['taxFreeThreshold'], F['taxTop2']; R2, R3, ML = F['taxRate2'], F['taxRate3'], F['medicareLevy']
 qs = [
- num('marginal-rate', 'Tax on $45,000 of income, before the Medicare levy and offsets?', f'({T2} - {T0}) * {R2} / 100', '($45,000 − $18,200) × 15% = $4,020.', prefix='$', d=2),
+ num('marginal-rate', 'Tax on $45,000 of income, before the Medicare levy and offsets?', f'({T2} - {T0}) * {R2} / 100', '($45,000 − {{taxFreeThreshold}}) × 15% = $4,020.', prefix='$', d=2),
  tf('marginal-rate', 'True or false: a pay rise can leave you with less take-home pay because it pushes you into a higher bracket.', False, 'Only the extra dollars are taxed at the higher rate, so you always keep more.'),
  num('average-tax-rate', 'Tax of $8,520 on $60,000. Average tax rate, to one decimal?', '8520 / 60000 * 100', '$8,520 ÷ $60,000 = 14.2%.', suffix='%', tol=0.1, d=2),
  num('payslip-lines', 'Gross pay $2,400 a fortnight, tax withheld $380. Net pay?', '2400 - 380', '$2,400 − $380 = $2,020.', prefix='$'),

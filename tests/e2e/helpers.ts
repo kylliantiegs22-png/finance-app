@@ -36,6 +36,8 @@ export async function answer(page: Page, q: Q, opts: { wrong?: boolean } = {}) {
       break;
     case 'slider': {
       const v = wrong ? (q.answer - q.min > q.max - q.answer ? q.min : q.max) : q.answer;
+      // the slider must be moved before it can be checked: step away first in case the answer is where it starts
+      await page.getByTestId('slider-input').fill(String(v === q.min ? q.max : q.min));
       await page.getByTestId('slider-input').fill(String(v));
       break;
     }

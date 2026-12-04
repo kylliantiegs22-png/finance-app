@@ -105,8 +105,8 @@
    "visual": {
     "type": "steps",
     "lines": [
-     "$18,200 × 0% = **$0**",
-     "($45,000 − $18,200) × 15% = **$4,020**",
+     "{{taxFreeThreshold}} × 0% = **$0**",
+     "($45,000 − {{taxFreeThreshold}}) × 15% = **$4,020**",
      "($60,000 − $45,000) × 30% = **$4,500**",
      "Total **$8,520**, average 14.2%"
     ]
@@ -119,12 +119,12 @@
     "id": "u4l1-g-1",
     "concept": "marginal-rate",
     "qtype": "numeric",
-    "prompt": "Tax on $30,000? The first $18,200 is tax-free and the rest is taxed at the second-bracket rate.",
+    "prompt": "Tax on $30,000? The first {{taxFreeThreshold}} is tax-free and the rest is taxed at the second-bracket rate.",
     "answer": 1770.0,
     "prefix": "$",
     "calc": "(30000 - 18200) * 15 / 100",
-    "hint": "Taxable part: $30,000 − $18,200.",
-    "explanation": "($30,000 − $18,200) × 15% = $1,770.",
+    "hint": "Taxable part: $30,000 − {{taxFreeThreshold}}.",
+    "explanation": "($30,000 − {{taxFreeThreshold}}) × 15% = $1,770.",
     "difficulty": 2
    }
   },
@@ -140,7 +140,7 @@
     "prefix": "$",
     "calc": "(45000 - 18200) * 15 / 100",
     "hint": "Tax on the middle slice only.",
-    "explanation": "($45,000 − $18,200) × 15% = $4,020.",
+    "explanation": "($45,000 − {{taxFreeThreshold}}) × 15% = $4,020.",
     "difficulty": 2
    }
   },
@@ -158,7 +158,7 @@
      },
      {
       "text": "15% of $16,000",
-      "why": "The first $18,200 is taxed at 0%."
+      "why": "The first {{taxFreeThreshold}} is taxed at 0%."
      },
      {
       "text": "30% of $16,000",
@@ -276,7 +276,7 @@
    "answer": 18200,
    "prefix": "$",
    "calc": "18200",
-   "explanation": "The first $18,200 is taxed at 0%.",
+   "explanation": "The first {{taxFreeThreshold}} is taxed at 0%.",
    "difficulty": 1
   },
   {

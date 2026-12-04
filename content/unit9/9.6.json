@@ -101,12 +101,12 @@
    "kind": "teach",
    "step": "example",
    "title": "Worked example: Sam's raise",
-   "body": "Sam earns **$70,000** and gets a **3%** raise, while prices rise **3.9%**. What is the dollar raise, and the approximate real change?",
+   "body": "Sam earns **$70,000** and gets a **3%** raise, while prices rise **4%**. What is the dollar raise, and the approximate real change?",
    "visual": {
     "type": "steps",
     "lines": [
      "Raise: $70,000 × 3% = **$2,100**",
-     "Real: 3% − 3.9% = **−0.9%**",
+     "Real: 3% − 4% = **−1%**",
      "Pay rose, but buying power fell"
     ]
    }

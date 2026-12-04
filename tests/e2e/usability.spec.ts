@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { answer, failOnErrors, Q } from './helpers';
 
@@ -114,14 +116,15 @@ test('apply screen promises only what the app does', async ({ page }) => {
   await expect(cta).not.toContainText(/we'll ask/i);
 });
 
-test('when every ready lesson is done, Home says so and what to do next', async ({ page }) => {
+test('when every lesson in the course is done, Home says so and what to do next', async ({ page }) => {
+  const course = JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', 'content', 'course.json'), 'utf8')) as { units: { id: number; lessons: { id: string }[] }[] };
   const nodes: Record<string, unknown> = {};
-  for (const id of ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '1.8', '1.review', '1.check']) nodes[id] = { at: '2026-11-20T08:00:00.000Z', score: 90, best: 90, runs: 1 };
-  await page.addInitScript((s) => localStorage.setItem('tally.v1', s), JSON.stringify({ v: 1, onboarded: true, xp: 600, completed: nodes, passedUnits: [1] }));
+  for (const u of course.units) for (const id of [...u.lessons.map((l) => l.id), `${u.id}.review`, `${u.id}.check`]) nodes[id] = { at: '2026-11-20T08:00:00.000Z', score: 90, best: 90, runs: 1 };
+  await page.addInitScript((s) => localStorage.setItem('tally.v1', s), JSON.stringify({ v: 1, onboarded: true, xp: 600, completed: nodes, passedUnits: course.units.map((u) => u.id) }));
   await page.goto('/');
   const note = page.getByTestId('all-done');
   await expect(note).toBeVisible();
-  await expect(note).toContainText(/more units are being written/i);
+  await expect(note).toContainText(/finished every lesson/i);
 });
 
 test('the pay-cycle question teaches weekly pay x 52 / 12, not x 4', async () => {

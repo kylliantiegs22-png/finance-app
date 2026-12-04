@@ -105,7 +105,7 @@ test('complete all of Unit 1 + unit check, unlock Unit 2, survive reload, offlin
   await page.getByTestId('win-continue').click();
 
   await expect(page.getByTestId('unit-2')).toHaveAttribute('data-unlocked', 'true');
-  await expect(page.getByTestId('unit-2-status')).toContainText('Unlocked');
+  await expect(page.getByTestId('unit-2')).toContainText('0 of 8 lessons');
   await expect(page.getByTestId('unit-3')).toHaveAttribute('data-unlocked', 'false');
   const xpEnd = await readNum(page, 'xp');
 

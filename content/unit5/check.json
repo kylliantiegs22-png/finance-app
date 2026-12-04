@@ -124,11 +124,11 @@
    "id": "u5c-08",
    "concept": "cap-room",
    "qtype": "numeric",
-   "prompt": "Cap $32,500, employer super $9,600. Room?",
+   "prompt": "Cap {{concessionalCap}}, employer super $9,600. Room?",
    "answer": 22900,
    "prefix": "$",
    "calc": "32500 - 9600",
-   "explanation": "$32,500 − $9,600 = $22,900.",
+   "explanation": "{{concessionalCap}} − $9,600 = $22,900.",
    "difficulty": 2
   },
   {

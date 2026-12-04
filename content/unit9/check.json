@@ -82,12 +82,12 @@
    "id": "u9c-07",
    "concept": "real-vs-nominal",
    "qtype": "numeric",
-   "prompt": "Savings rate 3%, inflation 3.9%. Approximate real return?",
-   "answer": -0.9,
+   "prompt": "Savings rate 3%, inflation 4%. Approximate real return?",
+   "answer": -1,
    "tolerance": 0.05,
    "suffix": "%",
-   "calc": "3 - 3.9",
-   "explanation": "3% − 3.9% = −0.9%.",
+   "calc": "3 - 4",
+   "explanation": "3% − 4% = −1%.",
    "difficulty": 2
   },
   {

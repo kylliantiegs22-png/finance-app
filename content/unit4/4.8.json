@@ -32,7 +32,7 @@
       "why": "Cash is still income."
      },
      {
-      "text": "It only counts above $18,200",
+      "text": "It only counts above {{taxFreeThreshold}}",
       "why": "The tax-free threshold applies to your total income, so you still declare it."
      }
     ],
