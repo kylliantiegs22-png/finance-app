@@ -1,0 +1,315 @@
+{
+ "id": "2.2",
+ "unit": 2,
+ "title": "Simple vs compound interest",
+ "objective": "Compute both for the same deposit and explain why the gap grows",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "Khan Academy: Interest and debt",
+   "url": "https://www.khanacademy.org/economics-finance-domain/core-finance"
+  },
+  {
+   "name": "MIT OpenCourseWare 15.401 Finance Theory I",
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u2l2-hook",
+    "concept": "compound-interest",
+    "qtype": "slider",
+    "prompt": "Guess: **$1,000** earns 5% a year, with the interest added back in each year. What is it worth after **30 years**?",
+    "min": 1000,
+    "max": 8000,
+    "step": 250,
+    "answer": 4321.942375,
+    "tolerance": 500,
+    "prefix": "$",
+    "calc": "1000 * 1.05^30",
+    "explanation": "About $4,322. Simple interest would only reach $2,500. The extra $1,822 is interest earning interest.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u2l2-try-1",
+    "concept": "simple-interest",
+    "qtype": "truefalse",
+    "prompt": "True or false: simple interest is only ever worked out on the amount you first put in.",
+    "answer": true,
+    "explanation": "Simple interest uses the original [[principal]] every year, so it adds the same dollar amount each time.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Simple interest: same dollars each year",
+   "body": "Simple interest is **principal × rate × years**. It never builds on itself. $1,000 at 5% earns $50 in year one, and $50 in year ten. Some short loans and term deposits work this way.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "$1,000 × 5% = **$50** a year",
+     "After 10 years: $1,000 + $500 = **$1,500**"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Compound interest: interest on interest",
+   "body": "Each year the interest joins the balance, and next year's interest is worked out on the bigger total. Multiply by **(1 + rate)** once for every year. This is the [[compounding]] engine behind savings, super and many debts.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Year 1: $1,000 × 1.05 = **$1,050**",
+     "Year 2: $1,050 × 1.05 = **$1,102.50**",
+     "Balance = $1,000 × 1.05^years"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The gap keeps widening",
+   "body": "Early on, the two look almost the same. Later the gap explodes, because compound growth speeds up while simple growth stays flat. Time does the heavy lifting, which is why starting early matters more than the exact rate.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "10 years",
+      "points": [
+       "Simple: $1,500",
+       "Compound: $1,629"
+      ]
+     },
+     {
+      "title": "30 years",
+      "points": [
+       "Simple: $2,500",
+       "Compound: $4,322"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Tom's apprentice savings",
+   "body": "Tom, an apprentice electrician, parks **$5,000** for 10 years at 4%. Compare how the two methods treat the same money.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Simple: $5,000 × 4% × 10 = $2,000 interest, so **$7,000**",
+     "Compound: $5,000 × 1.04^10 = **$7,401**",
+     "Compounding adds **$401** extra"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l2-g-1",
+    "concept": "simple-interest",
+    "qtype": "numeric",
+    "prompt": "How much simple interest does $2,000 earn at 3% a year over 5 years?",
+    "answer": 300.0,
+    "prefix": "$",
+    "calc": "2000 * 0.03 * 5",
+    "hint": "Work out one year's interest, then multiply by 5.",
+    "explanation": "$2,000 × 3% = $60 a year, and 5 years is $300.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l2-g-2",
+    "concept": "compound-interest",
+    "qtype": "numeric",
+    "prompt": "What is $2,000 worth after 2 years at 3% compounding annually?",
+    "answer": 2121.8,
+    "tolerance": 0.05,
+    "prefix": "$",
+    "calc": "2000 * 1.03^2",
+    "hint": "Multiply by 1.03 twice.",
+    "explanation": "$2,000 × 1.03 = $2,060, then × 1.03 = $2,121.80.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l2-g-3",
+    "concept": "compound-gap",
+    "qtype": "mcq",
+    "prompt": "Why does the compound balance pull ahead of the simple one?",
+    "options": [
+     {
+      "text": "Interest is added to the balance, so it earns interest too"
+     },
+     {
+      "text": "The bank pays a higher rate on compound accounts",
+      "why": "Same rate in both cases. The method differs."
+     },
+     {
+      "text": "Compound deposits get a bonus",
+      "why": "There is no bonus. It is the maths of reinvesting interest."
+     }
+    ],
+    "answer": 0,
+    "hint": "Same rate, same deposit. What is different about year 2?",
+    "explanation": "The only difference is that compound interest is reinvested, so next year's interest is on a bigger base.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l2-g-4",
+    "concept": "compound-interest",
+    "qtype": "order",
+    "prompt": "Put the steps for a 3-year compound balance in order.",
+    "items": [
+     "Start with the deposit",
+     "Multiply by 1 + the rate",
+     "Repeat for each extra year",
+     "Read off the final balance"
+    ],
+    "hint": "Start with what you have, then grow it year by year.",
+    "explanation": "You grow the balance one year at a time, each time on the new total.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l2-i-1",
+    "concept": "simple-interest",
+    "qtype": "numeric",
+    "prompt": "Jess puts $10,000 in a 20-year product paying 5% simple interest. How much interest in total?",
+    "answer": 10000.0,
+    "prefix": "$",
+    "calc": "10000 * 0.05 * 20",
+    "explanation": "$10,000 × 5% = $500 a year, over 20 years is $10,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l2-i-2",
+    "concept": "compound-interest",
+    "qtype": "numeric",
+    "prompt": "Same $10,000 at 5% compounding for 20 years. What is it worth, to the nearest dollar?",
+    "answer": 26532.977051,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "10000 * 1.05^20",
+    "explanation": "$10,000 × 1.05^20 ≈ $26,533, so $16,533 of it is interest.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l2-i-3",
+    "concept": "compound-gap",
+    "qtype": "numeric",
+    "prompt": "How much more interest does compounding earn than simple interest in that 20-year case?",
+    "answer": 6532.977051,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "10000 * 1.05^20 - 10000 * (1 + 0.05 * 20)",
+    "explanation": "Compound interest ≈ $16,533 versus $10,000 simple, a difference of about $6,533.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Spot the method",
+   "body": "Next time you see \"interest\" on a savings account, loan or product disclosure, look for whether it is **added back** to the balance and how often.",
+   "action": "Find one product and note if it compounds."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Simple interest: principal × rate × years, flat each year.",
+    "Compound interest adds interest to the balance, so it earns interest.",
+    "The gap between them widens the longer the money stays."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u2l2-r-1",
+   "concept": "simple-interest",
+   "qtype": "numeric",
+   "prompt": "How much simple interest does $4,000 earn at 2.5% a year over 4 years?",
+   "answer": 400.0,
+   "prefix": "$",
+   "calc": "4000 * 0.025 * 4",
+   "explanation": "$4,000 × 2.5% = $100 a year, so $400 over 4 years.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2l2-r-2",
+   "concept": "compound-interest",
+   "qtype": "numeric",
+   "prompt": "$500 earns 10% compounding yearly. What is it worth after 2 years?",
+   "answer": 605.0,
+   "tolerance": 0.05,
+   "prefix": "$",
+   "calc": "500 * 1.1^2",
+   "explanation": "$500 × 1.1 = $550, then × 1.1 = $605.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2l2-r-3",
+   "concept": "compound-gap",
+   "qtype": "truefalse",
+   "prompt": "True or false: the longer money stays invested, the bigger the gap between compound and simple interest.",
+   "answer": true,
+   "explanation": "Compound growth accelerates while simple growth stays flat, so the gap widens.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2l2-r-4",
+   "concept": "compound-interest",
+   "qtype": "mcq",
+   "prompt": "In compound interest, the interest is worked out on…",
+   "options": [
+    {
+     "text": "The balance including past interest"
+    },
+    {
+     "text": "Only the original deposit",
+     "why": "That describes simple interest."
+    },
+    {
+     "text": "Only the latest year's deposit",
+     "why": "Past balances all count."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Each year's interest is calculated on the growing balance.",
+   "difficulty": 1
+  }
+ ]
+}

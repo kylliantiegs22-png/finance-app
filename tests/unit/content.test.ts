@@ -15,6 +15,9 @@ describe('text helpers', () => {
   it('evaluates arithmetic safely', () => {
     expect(evalArithmetic('4,200 - 3150')).toBe(1050);
     expect(evalArithmetic('(2 + 3) * 4 / 2')).toBe(10);
+    expect(evalArithmetic('1000 * 1.05^2')).toBeCloseTo(1102.5);
+    expect(evalArithmetic('2^3^2')).toBe(512);
+    expect(evalArithmetic('2 * 3^2')).toBe(18);
     expect(() => evalArithmetic('alert(1)')).toThrow();
   });
   it('parses typed numbers', () => {

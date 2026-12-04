@@ -1,0 +1,311 @@
+{
+ "id": "2.3",
+ "unit": 2,
+ "title": "The Rule of 72",
+ "objective": "Estimate doubling time for any rate",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "Khan Academy: Interest and debt",
+   "url": "https://www.khanacademy.org/economics-finance-domain/core-finance"
+  },
+  {
+   "name": "MIT OpenCourseWare 15.401 Finance Theory I",
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u2l3-hook",
+    "concept": "rule-of-72",
+    "qtype": "slider",
+    "prompt": "Money earns **6%** a year with interest added back in. Guess: about how many years until it **doubles**?",
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "answer": 12.0,
+    "tolerance": 2,
+    "suffix": " years",
+    "calc": "72 / 6",
+    "explanation": "About 12 years. The Rule of 72 says divide 72 by the rate: 72 ÷ 6 = 12. The exact answer is 11.9 years.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u2l3-try-1",
+    "concept": "rule-of-72",
+    "qtype": "mcq",
+    "prompt": "Using 72 ÷ rate, roughly how long does money take to double at 9% a year?",
+    "options": [
+     {
+      "text": "About 8 years"
+     },
+     {
+      "text": "About 6 years",
+      "why": "72 ÷ 9 is 8, not 6."
+     },
+     {
+      "text": "About 12 years",
+      "why": "That is the answer for 6%."
+     }
+    ],
+    "answer": 0,
+    "explanation": "72 ÷ 9 = 8 years.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The shortcut",
+   "body": "Divide **72** by the yearly rate (as a plain number) to estimate the years to double. At 8%, 72 ÷ 8 = **9 years**. It is a mental shortcut for [[compounding]], so you can judge a return in seconds without a calculator.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Years to double ≈ **72 ÷ rate**",
+     "4% → 18 years",
+     "8% → 9 years",
+     "12% → 6 years"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Run it backwards",
+   "body": "Need your money to double in a set time? Divide 72 by the years to find the rate it takes. Doubling in 6 years needs about **12%** a year. That is a high bar, which tells you whether a goal is realistic before you chase it.",
+   "visual": {
+    "type": "stat",
+    "value": "72 ÷ years = rate",
+    "label": "Double in 6 years → about 12% a year"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "It works on debt too",
+   "body": "The same maths grows what you **owe**. A credit card at 24% a year doubles an unpaid balance in about 3 years. Compounding is a friend to savers and an enemy to borrowers, and the rule shows both sides.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Savings 6%",
+      "points": [
+       "Doubles in ~12 years"
+      ]
+     },
+     {
+      "title": "Card debt 24%",
+      "points": [
+       "Doubles in ~3 years"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Aisha's super",
+   "body": "Aisha, a 27-year-old nurse, has **$40,000** in [[super]]. Assume it earns about 7% a year. How does it grow if she leaves it alone?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "72 ÷ 7 ≈ **10 years** to double",
+     "$40,000 → $80,000 by age 37",
+     "→ $160,000 by 47 → $320,000 by 57"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l3-g-1",
+    "concept": "rule-of-72",
+    "qtype": "numeric",
+    "prompt": "Estimate the years to double at 8% a year.",
+    "answer": 9.0,
+    "suffix": " years",
+    "calc": "72 / 8",
+    "hint": "Divide 72 by the rate.",
+    "explanation": "72 ÷ 8 = 9 years.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l3-g-2",
+    "concept": "rule-of-72-rate",
+    "qtype": "numeric",
+    "prompt": "About what yearly rate doubles your money in 6 years?",
+    "answer": 12.0,
+    "suffix": "%",
+    "calc": "72 / 6",
+    "hint": "Divide 72 by the years this time.",
+    "explanation": "72 ÷ 6 = 12% a year.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l3-g-3",
+    "concept": "rule-of-72",
+    "qtype": "blank",
+    "prompt": "Fill the gap.",
+    "sentence": "The Rule of 72 estimates years to double by dividing 72 by the ___.",
+    "options": [
+     "yearly rate",
+     "starting balance"
+    ],
+    "answer": 0,
+    "hint": "Does the starting amount change the time to double?",
+    "explanation": "Only the rate matters. Starting with more money doesn't change how long it takes to double.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l3-g-4",
+    "concept": "rule-of-72",
+    "qtype": "mcq",
+    "prompt": "Which doubles money faster?",
+    "options": [
+     {
+      "text": "6% a year"
+     },
+     {
+      "text": "3% a year",
+      "why": "72 ÷ 3 = 24 years, twice as long as 6%."
+     },
+     {
+      "text": "They take the same time",
+      "why": "A higher rate shortens the doubling time."
+     }
+    ],
+    "answer": 0,
+    "hint": "Divide 72 by each rate and compare.",
+    "explanation": "6% doubles in about 12 years; 3% takes about 24.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l3-i-1",
+    "concept": "rule-of-72",
+    "qtype": "numeric",
+    "prompt": "At 4% a year, about how many years until money doubles?",
+    "answer": 18.0,
+    "suffix": " years",
+    "calc": "72 / 4",
+    "explanation": "72 ÷ 4 = 18 years.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l3-i-2",
+    "concept": "rule-of-72",
+    "qtype": "numeric",
+    "prompt": "Using the rule, about what is $10,000 worth after 24 years at 6% a year?",
+    "answer": 40000.0,
+    "tolerance": 1000,
+    "prefix": "$",
+    "calc": "10000 * 2^(24 / (72 / 6))",
+    "explanation": "Doubling takes 12 years, so 24 years is two doublings: $10,000 → $20,000 → $40,000.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l3-i-3",
+    "concept": "rule-of-72-debt",
+    "qtype": "numeric",
+    "prompt": "An unpaid card balance grows at 24% a year. About how many years until it doubles?",
+    "answer": 3.0,
+    "suffix": " years",
+    "calc": "72 / 24",
+    "explanation": "72 ÷ 24 = 3 years. Debt compounds just like savings.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Run the rule on your life",
+   "body": "Pick any rate you know: a savings account, a card, or the return on your super. Divide 72 by it.",
+   "action": "Write down the years it takes to **double**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Years to double ≈ 72 ÷ the yearly rate.",
+    "Divide 72 by the years to find the rate needed.",
+    "It works on debt as well as savings."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u2l3-r-1",
+   "concept": "rule-of-72",
+   "qtype": "numeric",
+   "prompt": "About how many years to double at 12% a year?",
+   "answer": 6.0,
+   "suffix": " years",
+   "calc": "72 / 12",
+   "explanation": "72 ÷ 12 = 6 years.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2l3-r-2",
+   "concept": "rule-of-72-rate",
+   "qtype": "numeric",
+   "prompt": "About what rate doubles money in 9 years?",
+   "answer": 8.0,
+   "suffix": "%",
+   "calc": "72 / 9",
+   "explanation": "72 ÷ 9 = 8% a year.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2l3-r-3",
+   "concept": "rule-of-72-debt",
+   "qtype": "numeric",
+   "prompt": "A loan at 18% unpaid doubles in about how many years?",
+   "answer": 4.0,
+   "suffix": " years",
+   "calc": "72 / 18",
+   "explanation": "72 ÷ 18 = 4 years.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2l3-r-4",
+   "concept": "rule-of-72",
+   "qtype": "truefalse",
+   "prompt": "True or false: starting with more money makes it double sooner at the same rate.",
+   "answer": false,
+   "explanation": "The time to double depends only on the rate, not the size of the balance.",
+   "difficulty": 2
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "id": "2.7",
+ "unit": 2,
+ "title": "Present value",
+ "objective": "Discount a future amount to today and explain the time value of money",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "MIT OpenCourseWare 15.401 Finance Theory I",
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/"
+  },
+  {
+   "name": "Khan Academy: Interest and debt",
+   "url": "https://www.khanacademy.org/economics-finance-domain/core-finance"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u2l7-hook",
+    "concept": "present-value",
+    "qtype": "slider",
+    "prompt": "Guess: how much do you need to invest **today** at 5% a year to have **$10,000** in 10 years?",
+    "min": 4000,
+    "max": 10000,
+    "step": 250,
+    "answer": 6139.132535,
+    "tolerance": 500,
+    "prefix": "$",
+    "calc": "10000 / 1.05^10",
+    "explanation": "About $6,139. Because money grows, you don't need all $10,000 up front. That working-backwards idea is [[present value]].",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u2l7-try-1",
+    "concept": "time-value",
+    "qtype": "truefalse",
+    "prompt": "True or false: $1,000 today is worth more than $1,000 promised in a year.",
+    "answer": true,
+    "explanation": "Today's $1,000 can earn interest or be spent now, and prices may rise. That edge is the time value of money.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Why now beats later",
+   "body": "A dollar today is worth more than a dollar later, for three reasons: you can invest it, inflation shrinks later dollars, and a promise might not be kept. This is the **time value of money**, one of the biggest ideas in finance.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Today",
+      "points": [
+       "Can earn interest",
+       "Can be spent now"
+      ]
+     },
+     {
+      "title": "Later",
+      "points": [
+       "Prices may rise",
+       "Promise could fail"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Discounting: future value backwards",
+   "body": "**Present value = future amount ÷ (1 + rate)^years.** Dividing by the growth factor shrinks a future sum to its value today. The rate used is the [[discount rate]]. A higher rate means a lower present value.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "PV = FV ÷ (1 + r)^n",
+     "$10,000 ÷ 1.05^10",
+     "≈ **$6,139** today"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Comparing money across time",
+   "body": "To choose between $X now and $Y later, bring both to the same date. Convert the later amount to today's dollars and compare. This turns a gut feel into a number, and it is how loans, offers and investments are judged.",
+   "visual": {
+    "type": "stat",
+    "value": "Same date, then compare",
+    "label": "Discount the later amount to today"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Zoe's offer",
+   "body": "Zoe, a young professional, is offered **$5,000 now** or **$5,800 in 3 years**. She could earn 5% elsewhere. Which is worth more today?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "$5,800 ÷ 1.05^3 = **$5,010** today",
+     "vs $5,000 now: almost a tie",
+     "Slight edge to waiting, if the promise is safe"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l7-g-1",
+    "concept": "present-value",
+    "qtype": "numeric",
+    "prompt": "What is $2,000 in 2 years worth today at a 4% discount rate?",
+    "answer": 1849.112426,
+    "tolerance": 0.5,
+    "prefix": "$",
+    "calc": "2000 / 1.04^2",
+    "hint": "Divide $2,000 by 1.04 twice.",
+    "explanation": "$2,000 ÷ 1.04^2 ≈ $1,849.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l7-g-2",
+    "concept": "present-value",
+    "qtype": "numeric",
+    "prompt": "What is $10,000 in 5 years worth today at 6%?",
+    "answer": 7472.581729,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "10000 / 1.06^5",
+    "hint": "1.06^5 is about 1.338.",
+    "explanation": "$10,000 ÷ 1.06^5 ≈ $7,473.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l7-g-3",
+    "concept": "discount-rate",
+    "qtype": "mcq",
+    "prompt": "What happens to present value when the discount rate goes up?",
+    "options": [
+     {
+      "text": "It falls"
+     },
+     {
+      "text": "It rises",
+      "why": "A higher rate shrinks the future amount more."
+     },
+     {
+      "text": "It stays the same",
+      "why": "The rate drives the whole calculation."
+     }
+    ],
+    "answer": 0,
+    "hint": "A bigger number under the line makes the answer…?",
+    "explanation": "A bigger divisor gives a smaller present value.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l7-g-4",
+    "concept": "time-value",
+    "qtype": "match",
+    "prompt": "Match each term to its meaning.",
+    "pairs": [
+     [
+      "Present value",
+      "Worth today"
+     ],
+     [
+      "Future value",
+      "Worth later"
+     ],
+     [
+      "Discount rate",
+      "Rate used to shrink later money"
+     ]
+    ],
+    "hint": "Which way is the money moving through time?",
+    "explanation": "Future value grows money forward. Present value discounts it back. The discount rate does the shrinking.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l7-i-1",
+    "concept": "present-value",
+    "qtype": "numeric",
+    "prompt": "Present value of $15,000 in 3 years at 5%, to the nearest dollar?",
+    "answer": 12957.563978,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "15000 / 1.05^3",
+    "explanation": "$15,000 ÷ 1.05^3 ≈ $12,958.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l7-i-2",
+    "concept": "time-value",
+    "qtype": "numeric",
+    "prompt": "Ravi can take $9,000 now or $10,000 in 2 years, with a 5% discount rate. How many dollars is the later offer worth **above** $9,000, in today's money?",
+    "answer": 70.294785,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "10000 / 1.05^2 - 9000",
+    "explanation": "$10,000 ÷ 1.05^2 ≈ $9,070, so the later offer is worth about $70 more today.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l7-i-3",
+    "concept": "present-value",
+    "qtype": "numeric",
+    "prompt": "What is $1,000 in 7 years worth today at a 10% discount rate, to the nearest dollar?",
+    "answer": 513.158118,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "1000 / 1.1^7",
+    "explanation": "$1,000 ÷ 1.1^7 ≈ $513.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Name your discount rate",
+   "body": "Think of a guaranteed rate you could earn on spare cash. That is a fair starting discount rate for any \"pay me later\" offer you meet.",
+   "action": "Use it to compare one **now vs later** offer."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Money today is worth more than the same money later.",
+    "Present value = future amount ÷ (1 + rate)^years.",
+    "A higher discount rate means a lower present value."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u2l7-r-1",
+   "concept": "present-value",
+   "qtype": "numeric",
+   "prompt": "PV of $1,100 in 1 year at 10%?",
+   "answer": 1000.0,
+   "tolerance": 0.5,
+   "prefix": "$",
+   "calc": "1100 / 1.1",
+   "explanation": "$1,100 ÷ 1.1 = $1,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2l7-r-2",
+   "concept": "time-value",
+   "qtype": "mcq",
+   "prompt": "Which is not a reason money now beats money later?",
+   "options": [
+    {
+     "text": "The later amount is always bigger"
+    },
+    {
+     "text": "You can invest it",
+     "why": "That is a reason money now beats later."
+    },
+    {
+     "text": "Inflation shrinks later dollars",
+     "why": "That is a reason too."
+    }
+   ],
+   "answer": 0,
+   "explanation": "The time value of money is about earning, inflation and risk, not the size of the later amount.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2l7-r-3",
+   "concept": "present-value",
+   "qtype": "numeric",
+   "prompt": "PV of $5,000 in 4 years at 5%, to the nearest dollar?",
+   "answer": 4113.512374,
+   "tolerance": 1,
+   "prefix": "$",
+   "calc": "5000 / 1.05^4",
+   "explanation": "$5,000 ÷ 1.05^4 ≈ $4,114.",
+   "difficulty": 3
+  },
+  {
+   "id": "u2l7-r-4",
+   "concept": "discount-rate",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Higher discount rate means ___ present value.",
+   "options": [
+    "lower",
+    "higher"
+   ],
+   "answer": 0,
+   "explanation": "You divide by a bigger number, so the answer shrinks.",
+   "difficulty": 1
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "id": "2.1",
+ "unit": 2,
+ "title": "Percentages that matter",
+ "objective": "Calculate percentage change, percentage points and returns without a calculator mistake",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "Khan Academy: Finance and capital markets",
+   "url": "https://www.khanacademy.org/economics-finance-domain/core-finance"
+  },
+  {
+   "name": "ASIC Moneysmart",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u2l1-hook",
+    "concept": "loss-recovery",
+    "qtype": "slider",
+    "prompt": "A share you own falls **50%**. Guess: what % gain does it then need just to get back to where it started?",
+    "min": 0,
+    "max": 200,
+    "step": 10,
+    "answer": 100.0,
+    "tolerance": 10,
+    "suffix": "%",
+    "calc": "(1/0.5-1)*100",
+    "explanation": "It needs a **100%** gain. Halved, it must double: $100 became $50, and $50 has to grow by $50, which is 100% of $50.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u2l1-try-1",
+    "concept": "percentage-points",
+    "qtype": "mcq",
+    "prompt": "A savings rate goes from 4% to 5%. Which statement is exactly right?",
+    "options": [
+     {
+      "text": "It rose by 1 percentage point"
+     },
+     {
+      "text": "It rose by 1%",
+      "why": "A 1% rise on 4% would only reach 4.04%."
+     },
+     {
+      "text": "It rose by 5%",
+      "why": "Five is the new rate, not the size of the change."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Going from 4% to 5% is +1 [[percentage points|percentage points]]. It is also a 25% relative rise, which sounds bigger but is the same move.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Percentage change in one line",
+   "body": "Change ÷ starting value × 100. The **starting** value always sits underneath, not the new one. That one habit prevents most percentage mistakes in pay, prices and returns.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "**(new − old) ÷ old × 100**",
+     "Rent $450 → $495 a week",
+     "$45 ÷ $450 = **10%** rise"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Percent vs percentage points",
+   "body": "Rates are already percentages, so a change in a rate can be said two ways. A loan rate moving from 4% to 6% is up **2 percentage points**, or up **50%** in relative terms. Banks and headlines mix these up, so check which one is being used.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Points",
+      "points": [
+       "6% − 4% = 2 points",
+       "Plain subtraction"
+      ]
+     },
+     {
+      "title": "Percent",
+      "points": [
+       "2 ÷ 4 = 50%",
+       "Relative to the start"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Losses need a bigger gain",
+   "body": "Because the starting value shifts after a fall, a 50% loss needs a **100%** gain to recover. Smaller falls are gentler, but the gain needed is always bigger than the fall. That is why avoiding big losses matters so much.",
+   "visual": {
+    "type": "stat",
+    "value": "−50% needs +100%",
+    "label": "$100 → $50 → $100. The gain is measured from $50, a smaller base."
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Priya's pay rise",
+   "body": "Priya, a uni student, earns $28 an hour at her cafe job. It rises to $30. Her boss calls it \"about 7%\". Is that right?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Change: $30 − $28 = **$2**",
+     "Divide by the old rate: $2 ÷ $28 = 0.0714",
+     "Times 100: **7.1%** rise. Her boss is right."
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l1-g-1",
+    "concept": "pct-change",
+    "qtype": "numeric",
+    "prompt": "Sam's rent goes from $450 to $495 a week. What is the percentage rise?",
+    "answer": 10.0,
+    "suffix": "%",
+    "calc": "(495-450)/450*100",
+    "hint": "Subtract first, then divide by the **old** rent.",
+    "explanation": "The rise is $45, and $45 ÷ $450 = 10%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l1-g-2",
+    "concept": "percentage-points",
+    "qtype": "blank",
+    "prompt": "Fill the gap.",
+    "sentence": "A rate moving from 4% to 6% is a rise of 2 ___.",
+    "options": [
+     "percentage points",
+     "percent"
+    ],
+    "answer": 0,
+    "hint": "Subtracting one rate from another gives a difference in what unit?",
+    "explanation": "Plain subtraction of two rates gives percentage points. Relative to 4%, it is a 50% rise.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l1-g-3",
+    "concept": "pct-change",
+    "qtype": "numeric",
+    "prompt": "A share drops from $20 to $15. By what percentage did it fall?",
+    "answer": 25.0,
+    "suffix": "%",
+    "calc": "(20-15)/20*100",
+    "hint": "Divide the $5 fall by the **starting** price.",
+    "explanation": "The fall is $5. $5 ÷ $20 = 25%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l1-g-4",
+    "concept": "loss-recovery",
+    "qtype": "mcq",
+    "prompt": "That share is now $15. What gain gets it back to $20?",
+    "options": [
+     {
+      "text": "About 33%"
+     },
+     {
+      "text": "25%",
+      "why": "That is the fall measured from $20. The gain is measured from $15."
+     },
+     {
+      "text": "20%",
+      "why": "Try $5 ÷ $15."
+     }
+    ],
+    "answer": 0,
+    "hint": "The base is now $15, not $20.",
+    "explanation": "Gain needed = $5 ÷ $15 = 33.3%. It is larger than the 25% fall.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l1-i-1",
+    "concept": "pct-change",
+    "qtype": "numeric",
+    "prompt": "Dani's super balance grows from $8,000 to $8,600 in a year. What is the percentage growth?",
+    "answer": 7.5,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "(8600-8000)/8000*100",
+    "explanation": "Growth is $600, and $600 ÷ $8,000 = 7.5%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l1-i-2",
+    "concept": "loss-recovery",
+    "qtype": "numeric",
+    "prompt": "A fund loses 40%. What percentage gain does it need to break even? (Round to the nearest whole number.)",
+    "answer": 66.666667,
+    "tolerance": 1,
+    "suffix": "%",
+    "calc": "(1/0.6-1)*100",
+    "explanation": "$100 falls to $60. To return to $100 it must grow $40 on a base of $60, which is 66.7%.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l1-i-3",
+    "concept": "loss-recovery",
+    "qtype": "truefalse",
+    "prompt": "True or false: a 10% rise followed by a 10% fall leaves you back where you started.",
+    "answer": false,
+    "explanation": "$100 × 1.10 = $110, then × 0.90 = $99. The fall is measured from a bigger base, so you finish 1% short.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Try it on your life",
+   "body": "Find one real change: a rent rise, a pay rise, or a price you have seen go up. Write down the old and new number.",
+   "action": "Work out its **percentage change** using the old number as the base."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Percentage change = change ÷ starting value × 100.",
+    "Rates differ in points; relative change is a percentage.",
+    "A fall of X% needs a bigger gain to recover."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u2l1-r-1",
+   "concept": "pct-change",
+   "qtype": "numeric",
+   "prompt": "A phone plan goes from $40 to $46 a month. What is the percentage rise?",
+   "answer": 15.0,
+   "suffix": "%",
+   "calc": "(46-40)/40*100",
+   "explanation": "$6 ÷ $40 = 15%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2l1-r-2",
+   "concept": "percentage-points",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The cash rate moving from 3% to 3.5% is a rise of 0.5 ___.",
+   "options": [
+    "percentage points",
+    "percent"
+   ],
+   "answer": 0,
+   "explanation": "Subtracting rates gives points. Relative to 3%, it is about a 16.7% rise.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2l1-r-3",
+   "concept": "loss-recovery",
+   "qtype": "numeric",
+   "prompt": "An investment falls 20%. What gain is needed to recover? (Nearest whole number.)",
+   "answer": 25.0,
+   "tolerance": 1,
+   "suffix": "%",
+   "calc": "(1/0.8-1)*100",
+   "explanation": "$100 → $80 needs +$20 on $80, which is 25%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2l1-r-4",
+   "concept": "pct-change",
+   "qtype": "mcq",
+   "prompt": "Which is the base when you work out a percentage change?",
+   "options": [
+    {
+     "text": "The starting value"
+    },
+    {
+     "text": "The new value",
+     "why": "That would shrink the change for rises."
+    },
+    {
+     "text": "The difference",
+     "why": "The difference is the top of the fraction."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Always divide by the starting value.",
+   "difficulty": 1
+  }
+ ]
+}

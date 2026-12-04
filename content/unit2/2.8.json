@@ -1,0 +1,353 @@
+{
+ "id": "2.8",
+ "unit": 2,
+ "title": "Risk and return, first look",
+ "objective": "Explain why higher expected return comes with higher risk, using savings vs shares",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "APRA: Financial Claims Scheme",
+   "url": "https://www.apra.gov.au/financial-claims-scheme-banks-building-societies-and-credit-unions"
+  },
+  {
+   "name": "ASIC Moneysmart: Investment risk",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u2l8-hook",
+    "concept": "risk-return",
+    "qtype": "mcq",
+    "prompt": "Over many years, which has usually paid the **higher** average return: a bank savings account or a spread of company shares?",
+    "options": [
+     {
+      "text": "Shares, but with big ups and downs on the way"
+     },
+     {
+      "text": "Savings accounts, because they are safer",
+      "why": "Safety is the reason savings pay less."
+     },
+     {
+      "text": "They pay about the same",
+      "why": "If so, nobody would take the extra risk."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Shares have usually paid more over long periods, as payment for putting up with the swings. That trade is the heart of investing.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u2l8-try-1",
+    "concept": "risk-return",
+    "qtype": "truefalse",
+    "prompt": "True or false: investments that offer higher expected returns usually come with a bigger chance of losing money.",
+    "answer": true,
+    "explanation": "Nobody pays extra for safe money. Higher expected return is the reward for accepting more [[risk]].",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Risk is a range, not a bad word",
+   "body": "[[Risk]] means your result could land above or below what you hoped. An [[expected return]] is only an average. A savings account gives a narrow range of results. Shares give a wide one: sometimes much higher, sometimes a loss.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Savings account",
+      "points": [
+       "Narrow range",
+       "Small, steady return"
+      ]
+     },
+     {
+      "title": "Shares",
+      "points": [
+       "Wide range",
+       "Higher average, big swings"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Why savings feel safe",
+   "body": "Savings in an Australian bank, building society or credit union are protected by the Financial Claims Scheme, up to {{fcsLimit}} per account holder per institution. That backing is why savings pay less: you give up return for certainty. Shares have no such guarantee.",
+   "visual": {
+    "type": "stat",
+    "value": "{{fcsLimit}}",
+    "label": "protected per account holder, per bank, building society or credit union"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Time horizon changes the answer",
+   "body": "How soon you need the money matters. A bad year in shares can take years to recover. Money needed in six months belongs somewhere stable. Money untouched for 30 years can ride the swings.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Need it in under 2 years → keep it **stable**",
+     "Need it in 10+ years → can accept **swings**"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Hannah's two goals",
+   "body": "Hannah, a nurse, has two goals: a **holiday in 6 months** and **retirement in 35 years**. Same person, different risk.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Holiday, 6 months",
+      "points": [
+       "Can't wait out a crash",
+       "Savings account"
+      ]
+     },
+     {
+      "title": "Retirement, 35 years",
+      "points": [
+       "Time to recover",
+       "Can hold growth assets"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l8-g-1",
+    "concept": "risk-return",
+    "qtype": "sort",
+    "prompt": "Sort each into lower or higher risk of losing money.",
+    "buckets": [
+     "Lower risk",
+     "Higher risk"
+    ],
+    "items": [
+     {
+      "text": "Savings account",
+      "bucket": 0
+     },
+     {
+      "text": "Term deposit",
+      "bucket": 0
+     },
+     {
+      "text": "Everyday bank account",
+      "bucket": 0
+     },
+     {
+      "text": "Shares in one company",
+      "bucket": 1
+     },
+     {
+      "text": "Share-market fund",
+      "bucket": 1
+     }
+    ],
+    "hint": "Which ones have a guarantee and fixed interest?",
+    "explanation": "Bank deposits have small, predictable results and the guarantee. Shares and share funds can fall sharply in a year.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l8-g-2",
+    "concept": "risk-time-horizon",
+    "qtype": "mcq",
+    "prompt": "Dev needs $8,000 for a car in 6 months. What suits that money best?",
+    "options": [
+     {
+      "text": "A savings account"
+     },
+     {
+      "text": "A share fund",
+      "why": "A fall in the next 6 months could leave him short."
+     },
+     {
+      "text": "One company's shares",
+      "why": "Even riskier, and he can't wait out a drop."
+     }
+    ],
+    "answer": 0,
+    "hint": "Could he afford a 20% drop right before he buys?",
+    "explanation": "Short time horizon means avoiding swings, so cash is the sensible home.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l8-g-3",
+    "concept": "expected-return",
+    "qtype": "truefalse",
+    "prompt": "True or false: an expected return of 7% means you will earn 7% every year.",
+    "answer": false,
+    "hint": "Think of an average, not a promise.",
+    "explanation": "Expected return is an average over time. Individual years can be far above or below it, including negative.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l8-g-4",
+    "concept": "risk-return",
+    "qtype": "blank",
+    "prompt": "Fill the gap.",
+    "sentence": "Higher expected return usually comes with higher ___.",
+    "options": [
+     "risk",
+     "guarantees"
+    ],
+    "answer": 0,
+    "hint": "What do investors accept to earn more?",
+    "explanation": "Risk is the price of a higher expected return.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l8-i-1",
+    "concept": "risk-return",
+    "qtype": "numeric",
+    "prompt": "Priya has $300,000 in one bank in her own name. The guarantee is {{fcsLimit}} per account holder per bank. How many dollars are protected?",
+    "answer": 250000,
+    "prefix": "$",
+    "calc": "250000",
+    "explanation": "The scheme covers up to $250,000, so $50,000 of her $300,000 sits above it.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l8-i-2",
+    "concept": "expected-return",
+    "qtype": "numeric",
+    "prompt": "A fund returns +12% in year 1 then −8% in year 2. What is $10,000 worth after the two years?",
+    "answer": 10304.0,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "10000 * 1.12 * 0.92",
+    "explanation": "$10,000 × 1.12 = $11,200, then × 0.92 = $10,304.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l8-i-3",
+    "concept": "risk-time-horizon",
+    "qtype": "numeric",
+    "prompt": "Suppose shares average 7% and savings pay 3.5%. $10,000 for 20 years: how many dollars more could shares be worth, if they hit their average? (Nearest dollar. These rates are only for illustration.)",
+    "answer": 18798.95599,
+    "tolerance": 5,
+    "prefix": "$",
+    "calc": "10000 * 1.07^20 - 10000 * 1.035^20",
+    "explanation": "About $38,697 versus $19,898. The gap is around $18,799, but shares are not guaranteed to reach it.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Match money to time",
+   "body": "List your next three money goals and the date you need each one. Short-term goals should avoid swings.",
+   "action": "Mark each as **under 2 years** or **10+ years**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Higher expected return is the pay for taking more risk.",
+    "Savings are protected by the FCS but pay less; shares can swing.",
+    "The sooner you need money, the less risk suits it."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u2l8-r-1",
+   "concept": "risk-return",
+   "qtype": "truefalse",
+   "prompt": "True or false: risk only means the chance of losing money.",
+   "answer": false,
+   "explanation": "Risk is how far results can differ from expectations, in either direction. Loss is the part that hurts.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2l8-r-2",
+   "concept": "risk-time-horizon",
+   "qtype": "mcq",
+   "prompt": "Money you need in 6 months should mostly be…",
+   "options": [
+    {
+     "text": "Stable and easy to get"
+    },
+    {
+     "text": "In one company's shares",
+     "why": "Too exposed to short-term falls."
+    },
+    {
+     "text": "Locked away for 10 years",
+     "why": "You couldn't reach it."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Short horizons need stability.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2l8-r-3",
+   "concept": "expected-return",
+   "qtype": "numeric",
+   "prompt": "A fund returns +10% then −10%. What is $1,000 worth after two years?",
+   "answer": 990.0,
+   "tolerance": 0.5,
+   "prefix": "$",
+   "calc": "1000 * 1.1 * 0.9",
+   "explanation": "$1,000 × 1.1 × 0.9 = $990. Equal ups and downs still leave you behind.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2l8-r-4",
+   "concept": "risk-return",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Savings accounts pay less than shares because they carry less ___.",
+   "options": [
+    "risk",
+    "tax"
+   ],
+   "answer": 0,
+   "explanation": "Lower risk, lower expected return.",
+   "difficulty": 1
+  }
+ ]
+}

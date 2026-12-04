@@ -80,11 +80,20 @@ export function evalArithmetic(expr: string): number {
     i += m[0].length;
     return parseFloat(m[0]);
   }
+  // Powers bind tighter than * and /, and chain to the right: 2^3^2 = 2^9.
+  function pow(): number {
+    const base = num();
+    if (peek() === '^') {
+      i++;
+      return Math.pow(base, pow());
+    }
+    return base;
+  }
   function mul(): number {
-    let v = num();
+    let v = pow();
     while (peek() === '*' || peek() === '/') {
       const op = s[i++];
-      const r = num();
+      const r = pow();
       v = op === '*' ? v * r : v / r;
     }
     return v;

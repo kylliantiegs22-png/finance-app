@@ -1,0 +1,167 @@
+{
+ "id": "2.check",
+ "unit": 2,
+ "title": "Unit 2 check: The maths of money",
+ "passPct": 80,
+ "questions": [
+  {
+   "id": "u2c-01",
+   "concept": "pct-change",
+   "qtype": "numeric",
+   "prompt": "A weekly grocery shop rises from $180 to $198. What is the percentage rise?",
+   "answer": 10.0,
+   "suffix": "%",
+   "calc": "(198-180)/180*100",
+   "explanation": "$18 ÷ $180 = 10%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2c-02",
+   "concept": "percentage-points",
+   "qtype": "mcq",
+   "prompt": "A loan rate moves from 5% to 6%. Which is the exact description?",
+   "options": [
+    {
+     "text": "Up 1 percentage point"
+    },
+    {
+     "text": "Up 1%",
+     "why": "A 1% rise on 5% is only 5.05%."
+    },
+    {
+     "text": "Up 6%",
+     "why": "Six is the new rate."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Going from 5% to 6% is +1 percentage point.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2c-03",
+   "concept": "loss-recovery",
+   "qtype": "numeric",
+   "prompt": "An investment falls 25%. What gain does it need to break even? (Nearest whole number.)",
+   "answer": 33.333333,
+   "tolerance": 1,
+   "suffix": "%",
+   "calc": "(1/0.75-1)*100",
+   "explanation": "$100 → $75 needs +$25 on $75, about 33%.",
+   "difficulty": 3
+  },
+  {
+   "id": "u2c-04",
+   "concept": "compound-interest",
+   "qtype": "numeric",
+   "prompt": "$3,000 at 4% compounding yearly for 3 years. Value to the nearest dollar?",
+   "answer": 3374.592,
+   "tolerance": 1,
+   "prefix": "$",
+   "calc": "3000 * 1.04^3",
+   "explanation": "$3,000 × 1.04^3 ≈ $3,375.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2c-05",
+   "concept": "simple-interest",
+   "qtype": "truefalse",
+   "prompt": "True or false: simple interest is worked out on interest already earned.",
+   "answer": false,
+   "explanation": "Simple interest uses only the original amount each year.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2c-06",
+   "concept": "rule-of-72",
+   "qtype": "numeric",
+   "prompt": "About how many years does money take to double at 6% a year?",
+   "answer": 12.0,
+   "suffix": " years",
+   "calc": "72 / 6",
+   "explanation": "72 ÷ 6 = 12 years.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2c-07",
+   "concept": "real-return",
+   "qtype": "numeric",
+   "prompt": "Quick estimate: 6% nominal, 2.5% inflation. Real return?",
+   "answer": 3.5,
+   "suffix": "%",
+   "calc": "6 - 2.5",
+   "explanation": "About 3.5% a year.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2c-08",
+   "concept": "comparison-rate",
+   "qtype": "mcq",
+   "prompt": "Which rate best compares two loans with different fees?",
+   "options": [
+    {
+     "text": "The comparison rate"
+    },
+    {
+     "text": "The headline rate",
+     "why": "It leaves fees out."
+    },
+    {
+     "text": "The effective annual rate",
+     "why": "That counts compounding, not fees."
+    }
+   ],
+   "answer": 0,
+   "explanation": "The comparison rate includes most fees.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2c-09",
+   "concept": "present-value",
+   "qtype": "numeric",
+   "prompt": "What is $20,000 in 4 years worth today at a 5% discount rate, to the nearest dollar?",
+   "answer": 16454.049496,
+   "tolerance": 1,
+   "prefix": "$",
+   "calc": "20000 / 1.05^4",
+   "explanation": "$20,000 ÷ 1.05^4 ≈ $16,454.",
+   "difficulty": 3
+  },
+  {
+   "id": "u2c-10",
+   "concept": "risk-return",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Higher expected return usually comes with higher ___.",
+   "options": [
+    "risk",
+    "fees"
+   ],
+   "answer": 0,
+   "explanation": "Risk is the price of a higher expected return.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2c-11",
+   "concept": "budget-50-30-20",
+   "qtype": "numeric",
+   "prompt": "Take-home pay is $3,000 a month. Under 50/30/20, how much goes to savings and extra debt?",
+   "answer": 600.0,
+   "prefix": "$",
+   "calc": "3000 * 0.2",
+   "explanation": "20% of $3,000 = $600.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2c-12",
+   "concept": "pay-cycles",
+   "qtype": "numeric",
+   "prompt": "Maya takes home $500 a week. What is that per month to budget with?",
+   "answer": 2166.666667,
+   "tolerance": 1,
+   "prefix": "$",
+   "calc": "500 * 52 / 12",
+   "explanation": "$500 × 52 ÷ 12 ≈ $2,167.",
+   "difficulty": 2
+  }
+ ]
+}

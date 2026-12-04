@@ -1,0 +1,321 @@
+{
+ "id": "2.6",
+ "unit": 2,
+ "title": "Future value",
+ "objective": "Project the future value of a lump sum and of regular deposits",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "MIT OpenCourseWare 15.401 Finance Theory I",
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/"
+  },
+  {
+   "name": "ASIC Moneysmart: Savings goals calculator",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u2l6-hook",
+    "concept": "future-value-regular",
+    "qtype": "slider",
+    "prompt": "Guess: you save **$100 a month** for 10 years in an account earning 5% a year, added monthly. What is it worth? You will have put in $12,000.",
+    "min": 10000,
+    "max": 20000,
+    "step": 500,
+    "answer": 15528.227945,
+    "tolerance": 1000,
+    "prefix": "$",
+    "calc": "100 * ((1 + 0.05 / 12)^120 - 1) / (0.05 / 12)",
+    "explanation": "About $15,528. Your $12,000 of deposits earned over $3,500 in interest on top.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u2l6-try-1",
+    "concept": "future-value-lump",
+    "qtype": "mcq",
+    "prompt": "Which formula gives the [[future value]] of a single deposit?",
+    "options": [
+     {
+      "text": "Deposit × (1 + rate)^years"
+     },
+     {
+      "text": "Deposit × rate × years",
+      "why": "That is simple interest and misses interest on interest."
+     },
+     {
+      "text": "Deposit ÷ (1 + rate)^years",
+      "why": "That works backwards, and is for next lesson."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Each year multiplies the balance by (1 + rate), so n years multiplies by (1 + rate)^n.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "A lump sum, projected",
+   "body": "Put in one amount today and leave it. **Future value = amount × (1 + rate)^years.** $2,000 at 5% for 40 years is $2,000 × 1.05^40, about **$14,080**. It is [[compounding]] with the time dial turned up.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "FV = amount × (1 + r)^n",
+     "$2,000 × 1.05^40",
+     "≈ **$14,080**"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Regular deposits",
+   "body": "Most people save a little each month, not once. Every deposit grows from the day it goes in, so early deposits grow longest. The total is many lump sums, each growing for its own time.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Monthly rate = yearly rate ÷ 12",
+     "FV = deposit × ((1 + r)^n − 1) ÷ r",
+     "r = monthly rate, n = number of deposits"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Time beats size",
+   "body": "Doubling the time often beats doubling the deposit. $100 a month for 20 years at 5% is worth about **$41,100**, versus **$15,500** for 10 years. Twice the years gave more than twice the money, because the early deposits compound the longest.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "10 years",
+      "points": [
+       "$12,000 put in",
+       "≈ $15,528"
+      ]
+     },
+     {
+      "title": "20 years",
+      "points": [
+       "$24,000 put in",
+       "≈ $41,103"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Jordan starts at 18",
+   "body": "Jordan, 18, has $2,000 of birthday money and also saves **$50 a month**. Assume 5% a year for 40 years.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Lump sum: $2,000 → **$14,080**",
+     "Regular: $50 a month → **$76,301** ($24,000 put in)",
+     "Together: about **$90,000** by age 58"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l6-g-1",
+    "concept": "future-value-lump",
+    "qtype": "numeric",
+    "prompt": "What is $5,000 worth after 3 years at 4% a year?",
+    "answer": 5624.32,
+    "tolerance": 0.5,
+    "prefix": "$",
+    "calc": "5000 * 1.04^3",
+    "hint": "Multiply $5,000 by 1.04 three times.",
+    "explanation": "$5,000 × 1.04^3 = $5,624.32.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l6-g-2",
+    "concept": "future-value-lump",
+    "qtype": "numeric",
+    "prompt": "Nina invests $8,000 at 6% for 5 years. What is it worth, to the nearest dollar?",
+    "answer": 10705.804621,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "8000 * 1.06^5",
+    "hint": "1.06^5 is about 1.338.",
+    "explanation": "$8,000 × 1.06^5 ≈ $10,706.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l6-g-3",
+    "concept": "time-in-market",
+    "qtype": "mcq",
+    "prompt": "Which usually helps a regular saver grow more?",
+    "options": [
+     {
+      "text": "Starting earlier, even with a smaller amount"
+     },
+     {
+      "text": "Waiting until you can save a big amount",
+      "why": "Waiting gives the early deposits no time to compound."
+     },
+     {
+      "text": "Neither makes a difference",
+      "why": "Time is the biggest driver of compound growth."
+     }
+    ],
+    "answer": 0,
+    "hint": "Which deposits get the most compounding?",
+    "explanation": "Early deposits compound for the most years, so starting early beats waiting for a bigger amount.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l6-g-4",
+    "concept": "future-value-regular",
+    "qtype": "blank",
+    "prompt": "Fill the gap.",
+    "sentence": "For regular deposits, the yearly rate is split into a ___ rate.",
+    "options": [
+     "monthly",
+     "tax"
+    ],
+    "answer": 0,
+    "hint": "Rate and deposits must use the same time period.",
+    "explanation": "For monthly deposits we divide the yearly rate by 12 to get the monthly rate.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l6-i-1",
+    "concept": "future-value-regular",
+    "qtype": "numeric",
+    "prompt": "Kai saves $200 a month for 5 years at 5% added monthly. Future value, to the nearest dollar?",
+    "answer": 13601.216568,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "200 * ((1 + 0.05 / 12)^60 - 1) / (0.05 / 12)",
+    "explanation": "About $13,601, of which $12,000 was his own money.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l6-i-2",
+    "concept": "future-value-regular",
+    "qtype": "numeric",
+    "prompt": "How much interest did Kai earn on top of his deposits?",
+    "answer": 1601.216568,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "200 * ((1 + 0.05 / 12)^60 - 1) / (0.05 / 12) - 200 * 60",
+    "explanation": "$13,601 − $12,000 ≈ $1,601 of interest.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l6-i-3",
+    "concept": "time-in-market",
+    "qtype": "truefalse",
+    "prompt": "True or false: $100 a month for 20 years grows to more than double what $100 a month for 10 years does, at the same rate.",
+    "answer": true,
+    "explanation": "$41,103 is about 2.6 times $15,528. The extra decade compounds the early deposits further.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Project a goal",
+   "body": "Pick something you are saving for. Use a free calculator such as Moneysmart's savings goals tool to try a different monthly amount.",
+   "action": "Note the **future value** after 5 and 10 years."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Lump sum: amount × (1 + rate)^years.",
+    "Regular deposits each grow for their own length of time.",
+    "Starting early beats saving more later."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u2l6-r-1",
+   "concept": "future-value-lump",
+   "qtype": "numeric",
+   "prompt": "$1,000 at 10% for 2 years. What is it worth?",
+   "answer": 1210.0,
+   "tolerance": 0.5,
+   "prefix": "$",
+   "calc": "1000 * 1.1^2",
+   "explanation": "$1,000 × 1.1 × 1.1 = $1,210.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2l6-r-2",
+   "concept": "future-value-regular",
+   "qtype": "numeric",
+   "prompt": "Rough check: $100 a month for 10 years is $12,000 of deposits. Interest earned in the 5% example is about?",
+   "answer": 3528.227945,
+   "tolerance": 10,
+   "prefix": "$",
+   "calc": "100 * ((1 + 0.05 / 12)^120 - 1) / (0.05 / 12) - 12000",
+   "explanation": "About $3,528 of interest on top of $12,000.",
+   "difficulty": 3
+  },
+  {
+   "id": "u2l6-r-3",
+   "concept": "time-in-market",
+   "qtype": "truefalse",
+   "prompt": "True or false: early deposits grow for more years than later ones.",
+   "answer": true,
+   "explanation": "A deposit made at the start compounds for the whole period.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2l6-r-4",
+   "concept": "future-value-lump",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Future value = amount × (1 + rate)^___.",
+   "options": [
+    "years",
+    "tax"
+   ],
+   "answer": 0,
+   "explanation": "The exponent is the number of years the money stays invested.",
+   "difficulty": 1
+  }
+ ]
+}

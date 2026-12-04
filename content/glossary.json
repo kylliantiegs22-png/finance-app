@@ -10,5 +10,17 @@
   "buy now pay later": "A way to split a purchase into instalments. It's a form of credit, regulated in Australia, and late fees can apply.",
   "emergency fund": "Cash kept aside only for unexpected, necessary costs like job loss or urgent repairs.",
   "financial claims scheme": "An Australian Government guarantee on deposits at authorised banks, building societies and credit unions, up to a limit per person per institution.",
-  "offset account": "A transaction account linked to a home loan. Its balance is subtracted from the loan balance before interest is worked out."
+  "offset account": "A transaction account linked to a home loan. Its balance is subtracted from the loan balance before interest is worked out.",
+  "percentage points": "The plain difference between two percentages. Going from 4% to 5% is a rise of 1 percentage point.",
+  "principal": "The amount you start with, before any interest is added.",
+  "cpi": "Consumer Price Index: the ABS measure of how the price of a typical household basket of goods and services changes over time.",
+  "inflation": "A general rise in prices over time, which means each dollar buys less than it used to.",
+  "nominal rate": "The headline interest rate a product advertises, before the effect of how often interest is added is counted.",
+  "effective annual rate": "The rate you actually earn or pay over a year once compounding is counted. It is at least the nominal rate.",
+  "comparison rate": "A single rate on a loan that folds in most fees and charges as well as interest, so loans can be compared fairly.",
+  "future value": "What money today will be worth at a later date, if it grows at a given rate.",
+  "present value": "What an amount promised in the future is worth today, once you discount it for the time you have to wait.",
+  "discount rate": "The yearly rate used to shrink a future amount back to today. It reflects what you could earn elsewhere, plus risk.",
+  "risk": "The chance that what actually happens differs from what you expected, including the chance of losing money.",
+  "expected return": "The average return you might reasonably hope for over time. It is not a promise."
 }

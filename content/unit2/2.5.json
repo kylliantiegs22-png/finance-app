@@ -1,0 +1,351 @@
+{
+ "id": "2.5",
+ "unit": 2,
+ "title": "Interest rate labels",
+ "objective": "Tell apart nominal, effective annual and comparison rates, and compounding frequency",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Comparison rates",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "Khan Academy: Interest and debt",
+   "url": "https://www.khanacademy.org/economics-finance-domain/core-finance"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u2l5-hook",
+    "concept": "nominal-vs-effective",
+    "qtype": "slider",
+    "prompt": "A rate of **6%** a year is added **monthly** (0.5% each month). Guess: what does it really grow by over the year?",
+    "min": 5.5,
+    "max": 7,
+    "step": 0.1,
+    "answer": 6.167781,
+    "tolerance": 0.15,
+    "suffix": "%",
+    "calc": "(1 + 0.06 / 12)^12 * 100 - 100",
+    "explanation": "About 6.17%. Each month's interest earns interest the next month, so the real yearly rate beats the 6% headline.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u2l5-try-1",
+    "concept": "compounding-frequency",
+    "qtype": "mcq",
+    "prompt": "Two accounts both quote 5% a year. One adds interest daily, one adds it yearly. Which grows more?",
+    "options": [
+     {
+      "text": "The daily one"
+     },
+     {
+      "text": "The yearly one",
+      "why": "Waiting a year means no interest on interest during it."
+     },
+     {
+      "text": "They are identical",
+      "why": "More frequent adding means a higher effective rate."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Daily adding gives interest more chances to earn interest, so the effective rate is a little higher.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Nominal rate and frequency",
+   "body": "The [[nominal rate]] is the headline number. **How often** interest is added to the balance (yearly, monthly, daily) is the compounding frequency. Same headline, more frequent adding, slightly more money. It matters most on debts, which often compound daily or monthly.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "6% a year",
+      "points": [
+       "Added once: 6.00%"
+      ]
+     },
+     {
+      "title": "6% monthly",
+      "points": [
+       "Added 12 times: 6.17%"
+      ]
+     },
+     {
+      "title": "6% daily",
+      "points": [
+       "Added 365 times: 6.18%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Effective annual rate",
+   "body": "The [[effective annual rate]] is what you truly earn or pay over one year. Formula: **(1 + rate ÷ n)^n − 1**, where n is how many times a year interest is added. It lets you compare accounts that compound on different schedules.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "6% added monthly, so n = 12",
+     "(1 + 0.06 ÷ 12)^12 − 1",
+     "= 1.005^12 − 1 = **6.17%**"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Comparison rates on loans",
+   "body": "A loan's interest rate leaves out fees. The [[comparison rate]] adds most of them in, so one number covers the real cost. Lenders must show it. A low headline rate with high fees can lose to a slightly higher rate with none. It doesn't cover every possible cost, so still read the fine print.",
+   "visual": {
+    "type": "stat",
+    "value": "Compare loans by comparison rate",
+    "label": "not the headline rate alone"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Leo's car loan",
+   "body": "Leo, a 22-year-old, is offered two loans. These rates are only examples. Which is really cheaper?",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Loan A",
+      "points": [
+       "Rate 7.5% + $395 fees",
+       "Comparison rate 8.1%"
+      ]
+     },
+     {
+      "title": "Loan B",
+      "points": [
+       "Rate 7.9%, no fees",
+       "Comparison rate 7.9%"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l5-g-1",
+    "concept": "nominal-vs-effective",
+    "qtype": "numeric",
+    "prompt": "A card charges 12% a year added monthly. What is the effective annual rate, to one decimal?",
+    "answer": 12.682503,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "(1 + 0.12 / 12)^12 * 100 - 100",
+    "hint": "Use (1 + 0.12 ÷ 12)^12 − 1. Monthly rate 1%.",
+    "explanation": "1.01^12 = 1.1268, so about 12.7%.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l5-g-2",
+    "concept": "comparison-rate",
+    "qtype": "mcq",
+    "prompt": "Which single number is best for comparing two loans that have different fees?",
+    "options": [
+     {
+      "text": "The comparison rate"
+     },
+     {
+      "text": "The headline interest rate",
+      "why": "It ignores fees, so it can mislead."
+     },
+     {
+      "text": "The loan amount",
+      "why": "Both loans can be the same size."
+     }
+    ],
+    "answer": 0,
+    "hint": "Which rate includes fees?",
+    "explanation": "The comparison rate folds most fees into one figure, so loans can be compared fairly.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l5-g-3",
+    "concept": "nominal-vs-effective",
+    "qtype": "match",
+    "prompt": "Match each label to what it tells you.",
+    "pairs": [
+     [
+      "Nominal rate",
+      "The advertised headline"
+     ],
+     [
+      "Effective annual rate",
+      "What you really get in a year"
+     ],
+     [
+      "Comparison rate",
+      "Interest plus most fees"
+     ]
+    ],
+    "hint": "Think: headline, after compounding, after fees.",
+    "explanation": "Each label answers a different question: what is advertised, what it really grows, and what a loan really costs.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u2l5-g-4",
+    "concept": "compounding-frequency",
+    "qtype": "truefalse",
+    "prompt": "True or false: a card quoting 20% added daily costs you more than 20% over a year.",
+    "answer": true,
+    "hint": "More frequent adding raises the effective rate.",
+    "explanation": "Daily adding gives an effective rate of about 22%. The headline understates the cost.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l5-i-1",
+    "concept": "nominal-vs-effective",
+    "qtype": "numeric",
+    "prompt": "A savings account pays 8% a year, added quarterly (n = 4). Effective annual rate to one decimal?",
+    "answer": 8.243216,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "(1 + 0.08 / 4)^4 * 100 - 100",
+    "explanation": "1.02^4 = 1.0824, so about 8.2%.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l5-i-2",
+    "concept": "compounding-frequency",
+    "qtype": "numeric",
+    "prompt": "Sam deposits $5,000 at 6% a year added monthly. What is the balance after one year, to the nearest dollar?",
+    "answer": 5308.389059,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "5000 * (1 + 0.06 / 12)^12",
+    "explanation": "$5,000 × 1.005^12 ≈ $5,308.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u2l5-i-3",
+    "concept": "compounding-frequency",
+    "qtype": "numeric",
+    "prompt": "How much more does monthly adding earn Sam in that year than adding the 6% once at year-end?",
+    "answer": 8.389059,
+    "tolerance": 0.5,
+    "prefix": "$",
+    "calc": "5000 * (1 + 0.06 / 12)^12 - 5000 * 1.06",
+    "explanation": "$5,308.39 versus $5,300: monthly adding earns about $8 more.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Read the labels",
+   "body": "Next time you see a rate on a card, loan or savings account, find three things: the headline rate, how often interest is added, and any comparison rate.",
+   "action": "Note **all three** for one product."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Nominal rate is the headline; effective rate counts compounding.",
+    "More frequent adding means a higher effective rate.",
+    "Use comparison rates to compare loans, because they include most fees."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u2l5-r-1",
+   "concept": "nominal-vs-effective",
+   "qtype": "numeric",
+   "prompt": "A product quotes 10% added half-yearly. Effective annual rate?",
+   "answer": 10.25,
+   "tolerance": 0.05,
+   "suffix": "%",
+   "calc": "(1 + 0.1 / 2)^2 * 100 - 100",
+   "explanation": "1.05^2 = 1.1025, so 10.25%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u2l5-r-2",
+   "concept": "comparison-rate",
+   "qtype": "mcq",
+   "prompt": "What does a comparison rate add to the interest rate?",
+   "options": [
+    {
+     "text": "Most fees and charges"
+    },
+    {
+     "text": "Inflation",
+     "why": "Inflation is not part of loan pricing here."
+    },
+    {
+     "text": "Tax",
+     "why": "Tax is not included."
+    }
+   ],
+   "answer": 0,
+   "explanation": "It folds most fees into one comparable rate.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2l5-r-3",
+   "concept": "compounding-frequency",
+   "qtype": "truefalse",
+   "prompt": "True or false: effective annual rate is never lower than the nominal rate.",
+   "answer": true,
+   "explanation": "Counting interest on interest can only raise the rate, or leave it equal when added yearly.",
+   "difficulty": 1
+  },
+  {
+   "id": "u2l5-r-4",
+   "concept": "nominal-vs-effective",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The rate that includes compounding is the ___ annual rate.",
+   "options": [
+    "effective",
+    "nominal"
+   ],
+   "answer": 0,
+   "explanation": "Effective annual rate counts how often interest is added.",
+   "difficulty": 1
+  }
+ ]
+}
