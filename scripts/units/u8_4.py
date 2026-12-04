@@ -13,7 +13,7 @@ L.core('Transfer duty', 'Queensland charges transfer duty on a property\'s price
        v_stat('Banded scale', 'price decides the rate'))
 L.core('Two sets of rates', 'Standard: {{qldDutyBase540}} on the first $540,000, then {{qldDutyRateOver540}} above that (to $1,000,000). Home concession: {{qldHomeDutyBase540}}, then {{qldHomeDutyRateOver540}} above $540,000. These figures were read from the QRO site, but rules change. Always check the QRO estimator.',
        v_compare(('Investor', ['Standard rates']), ('Home to live in', ['Home concession rates'])))
-L.core('First home concession', 'Eligible first home buyers deduct a concession ({{qldFirstHomeConcession}}) from home-concession duty. The result is no duty up to {{qldFirstHomeNilTo}}, tapering to nothing saved at {{qldFirstHomeEndsAt}}. A $30,000 first home owner grant may apply to new homes. Check eligibility with QRO.',
+L.core('First home concession', 'Eligible first home buyers deduct a concession ({{qldFirstHomeConcession}}) from home-concession duty. The result is no duty up to {{qldFirstHomeNilTo}}. The concession then shrinks, and is nil from {{qldFirstHomeEndsAt}}. A $30,000 first home owner grant may apply to new homes. Check eligibility with QRO.',
        v_steps('Home concession duty', 'Subtract the concession', 'Pay what remains'))
 L.example('Worked example: Lena buys a $600,000 home', 'Lena buys her **first home** (an established one) for **$600,000**. Duty on the home-concession rate, then the first home concession, vs an investor.',
           v_steps('Home rate: $10,150 + $4.50 × 600 = **$12,850**', 'First home concession −$17,350 → **nil**', 'Investor: $17,325 + $2,700 = **$20,025**'))

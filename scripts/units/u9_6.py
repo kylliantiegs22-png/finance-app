@@ -15,7 +15,7 @@ L.core('Tight versus slack', 'When unemployment is low, workers have more bargai
        v_compare(('Tight labour market', ['Low unemployment', 'Faster wage growth']), ('Slack labour market', ['High unemployment', 'Slower wage growth'])))
 L.core('Wages versus prices', 'A pay rise matters after prices. [[Real wages]] ≈ wage growth minus inflation. If your pay rises 3% and prices rise {{cpiAnnual}}, you can buy less than before. Negotiate with inflation in mind.',
        v_steps('Pay rise %', 'Minus inflation %', '= Real pay change'))
-L.example('Worked example: Sam\'s raise', 'Sam earns **$70,000** and gets a **3%** raise, while prices rise **4%**. What is the dollar raise, and the approximate real change?',
+L.example('Worked example: Sam\'s raise', 'Sam, a graduate nurse, earns **$70,000** and gets a **3%** raise, while prices rise **4%**. What is the dollar raise, and the approximate real change?',
           v_steps('Raise: $70,000 × 3% = **$2,100**', 'Real: 3% − 4% = **−1%**', 'Pay rose, but buying power fell'))
 L.guided(num('unemployment', '40 people are unemployed in a labour force of 800. Rate?', '40 / 800 * 100', '40 ÷ 800 = 5%.', suffix='%', hint='Unemployed ÷ labour force.'))
 L.guided(num('wage-growth', 'A $60,000 salary gets a 4% raise. Dollar raise?', '60000 * 0.04', '4% of $60,000 = $2,400.', prefix='$', hint='Salary × rate.'))

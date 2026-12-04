@@ -3,6 +3,7 @@ import courseJson from '../../content/course.json';
 import factsJson from '../../content/facts.json';
 import glossaryJson from '../../content/glossary.json';
 import conceptsJson from '../../content/concepts.json';
+import { resolveFacts } from '../content/text';
 import type { Course, Facts, Lesson, Question, UnitCheck } from '../content/schema';
 
 export const course = courseJson as Course;
@@ -17,8 +18,14 @@ for (const l of Object.values(lessonFiles)) lessons[l.id] = withDefaults(l);
 export const checks: Record<number, UnitCheck> = {};
 for (const c of Object.values(checkFiles)) checks[c.unit] = { ...c, questions: c.questions.map(qDefaults) };
 
+/** Choice texts are shown as plain text, so yearly figures ({{fact}}) in them are resolved here. */
+const rf = (t: string) => resolveFacts(t, facts);
 function qDefaults(q: Question): Question {
   if (q.qtype === 'numeric' && q.tolerance === undefined) return { ...q, tolerance: 0 };
+  if (q.qtype === 'match') return { ...q, pairs: q.pairs.map(([a, b]) => [rf(a), rf(b)] as [string, string]) };
+  if (q.qtype === 'order') return { ...q, items: q.items.map(rf) };
+  if (q.qtype === 'sort') return { ...q, buckets: q.buckets.map(rf) as typeof q.buckets, items: q.items.map((i) => ({ ...i, text: rf(i.text) })) };
+  if (q.qtype === 'blank') return { ...q, options: q.options.map(rf) };
   return q;
 }
 function withDefaults(l: Lesson): Lesson {

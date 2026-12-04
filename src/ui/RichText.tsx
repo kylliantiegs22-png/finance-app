@@ -1,19 +1,19 @@
 import { useState } from 'react';
-import { tokenize } from '../content/text';
+import { tokenize, type Token } from '../content/text';
 import { facts, glossary } from '../lib/content';
 
 /** Renders lesson markup: **bold**, [[glossary term]] (tap to define), {{fact}}. */
 export function RichText({ text, className }: { text: string; className?: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const toks = tokenize(text, facts);
-  return (
-    <span className={className}>
-      {toks.map((t, i) =>
-        t.t === 'text' ? (
-          <span key={i}>{t.v}</span>
-        ) : t.t === 'bold' ? (
-          <strong key={i}>{t.v}</strong>
-        ) : (
+  const render = (list: Token[], pre: string) =>
+    list.map((t, k) => {
+      const i = `${pre}${k}`;
+      return t.t === 'text' ? (
+        <span key={i}>{t.v}</span>
+      ) : t.t === 'bold' ? (
+        <strong key={i}>{render(t.kids, `${i}.`)}</strong>
+      ) : (
           <span key={i} className="term-wrap">
             <button
               type="button"
@@ -32,8 +32,7 @@ export function RichText({ text, className }: { text: string; className?: string
               </span>
             )}
           </span>
-        ),
-      )}
-    </span>
-  );
+        );
+    });
+  return <span className={className}>{render(toks, '')}</span>;
 }

@@ -16,7 +16,7 @@ L.core('Market and limit orders', 'A **market order** buys now at the best avail
        v_compare(('Market order', ['Fills straight away', 'Price not guaranteed']), ('Limit order', ['You set the price', 'May not fill'])))
 L.core('Fees and settlement', 'Each trade has [[brokerage]]. A $10 fee on a $200 trade costs 5% before the share moves, so small trades hurt. After a trade, [[settlement]] takes {{asxSettlementDays}}. Until then the trade is agreed but not final.',
        v_stat('Fee ÷ trade size', 'small trades lose more to fees'))
-L.example('Worked example: Mia\'s first trade', 'Mia buys **$1,000** of shares. Her broker charges **$10** brokerage. What share of her money goes to the fee, and how much is actually invested?',
+L.example('Worked example: Mia\'s first trade', 'Mia, a uni student, buys **$1,000** of shares. Her broker charges **$10** brokerage. What share of her money goes to the fee, and how much is actually invested?',
           v_steps('Fee share: $10 ÷ $1,000 = **1%**', 'Invested: $1,000 − $10 = **$990**', 'She needs the price to rise 1% just to break even'))
 L.guided(num('broker-brokerage', 'A $10 fee on a $500 trade: what percentage is the fee?', '10 / 500 * 100', '$10 ÷ $500 = 2%.', suffix='%', hint='Fee divided by trade size.'))
 L.guided(num('asx-basics', 'You buy 150 shares at $4.20 each. Cost before brokerage?', '150 * 4.2', '150 × $4.20 = $630.', prefix='$', d=2, hint='Shares × price.'))

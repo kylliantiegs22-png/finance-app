@@ -99,7 +99,7 @@
    "kind": "teach",
    "step": "example",
    "title": "Worked example: Ari's deposit",
-   "body": "Ari wants a **$600,000** home and saves **$1,200** a month. How big is a 20% deposit, and how long to save it?",
+   "body": "Ari, a nurse on rotating shifts, wants a **$600,000** home and saves **$1,200** a month. How big is a 20% deposit, and how long to save it?",
    "visual": {
     "type": "steps",
     "lines": [

@@ -40,18 +40,21 @@ export function termKeys(text: string): string[] {
 
 export type Token =
   | { t: 'text'; v: string }
-  | { t: 'bold'; v: string }
+  | { t: 'bold'; v: string; kids: Token[] }
   | { t: 'term'; v: string; key: string };
 
-/** Tokenise for rendering (facts are resolved first). */
+/** Tokenise for rendering (facts are resolved first). A glossary term may sit inside bold. */
 export function tokenize(text: string, facts: Facts['facts']): Token[] {
-  const src = resolveFacts(text, facts);
+  return tokenizeResolved(resolveFacts(text, facts));
+}
+
+function tokenizeResolved(src: string): Token[] {
   const out: Token[] = [];
-  const re = /\*\*([^*]+)\*\*|\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+  const re = /\*\*(.+?)\*\*|\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
   let last = 0;
   for (const m of src.matchAll(re)) {
     if (m.index! > last) out.push({ t: 'text', v: src.slice(last, m.index) });
-    if (m[1] !== undefined) out.push({ t: 'bold', v: m[1] });
+    if (m[1] !== undefined) out.push({ t: 'bold', v: m[1], kids: tokenizeResolved(m[1]) });
     else out.push({ t: 'term', v: m[2], key: (m[3] ?? m[2]).toLowerCase() });
     last = m.index! + m[0].length;
   }

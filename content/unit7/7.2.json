@@ -109,7 +109,7 @@
    "kind": "teach",
    "step": "example",
    "title": "Worked example: Mia's first trade",
-   "body": "Mia buys **$1,000** of shares. Her broker charges **$10** brokerage. What share of her money goes to the fee, and how much is actually invested?",
+   "body": "Mia, a uni student, buys **$1,000** of shares. Her broker charges **$10** brokerage. What share of her money goes to the fee, and how much is actually invested?",
    "visual": {
     "type": "steps",
     "lines": [

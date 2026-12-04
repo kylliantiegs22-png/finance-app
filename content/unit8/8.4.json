@@ -96,7 +96,7 @@
    "kind": "teach",
    "step": "core",
    "title": "First home concession",
-   "body": "Eligible first home buyers deduct a concession ({{qldFirstHomeConcession}}) from home-concession duty. The result is no duty up to {{qldFirstHomeNilTo}}, tapering to nothing saved at {{qldFirstHomeEndsAt}}. A $30,000 first home owner grant may apply to new homes. Check eligibility with QRO.",
+   "body": "Eligible first home buyers deduct a concession ({{qldFirstHomeConcession}}) from home-concession duty. The result is no duty up to {{qldFirstHomeNilTo}}. The concession then shrinks, and is nil from {{qldFirstHomeEndsAt}}. A $30,000 first home owner grant may apply to new homes. Check eligibility with QRO.",
    "visual": {
     "type": "steps",
     "lines": [

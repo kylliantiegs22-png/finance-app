@@ -101,7 +101,7 @@
    "kind": "teach",
    "step": "example",
    "title": "Worked example: Sam's raise",
-   "body": "Sam earns **$70,000** and gets a **3%** raise, while prices rise **4%**. What is the dollar raise, and the approximate real change?",
+   "body": "Sam, a graduate nurse, earns **$70,000** and gets a **3%** raise, while prices rise **4%**. What is the dollar raise, and the approximate real change?",
    "visual": {
     "type": "steps",
     "lines": [

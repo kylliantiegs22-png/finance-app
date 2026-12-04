@@ -16,7 +16,7 @@ L.core('The common covers', '**Health**: hospital and extras. **[[Income protect
        v_compare(('Protects you', ['Health', 'Income protection', 'Life']), ('Protects things', ['Home and contents', 'Car'])))
 L.core('Excess and underinsurance', 'A higher [[excess]] lowers the premium, but you must be able to pay it on the day. Insuring for too little ([[underinsured]]) can leave a gap after a claim. Compare the cover, not just the price.',
        v_stat('Cheapest ≠ best', 'check what is covered'))
-L.example('Worked example: Mei\'s car cover', 'Mei\'s premium is **$900** a year with a **$600** excess. A higher excess of **$1,200** cuts the premium to **$780**. She has $2,000 saved. Is the higher excess worth it?',
+L.example('Worked example: Mei\'s car cover', 'Mei, a single parent of two, pays **$900** a year with a **$600** excess. A higher excess of **$1,200** cuts the premium to **$780**. Is the higher excess worth it?',
           v_steps('Saving: $900 − $780 = **$120** a year', 'Extra cost if she claims: $1,200 − $600 = **$600**', 'Break-even: $600 ÷ $120 = **5 years** with no claim'))
 L.guided(num('excess-tradeoff', 'Premium falls from $1,000 to $850 with a higher excess. Yearly saving?', '1000 - 850', '$1,000 − $850 = $150.', prefix='$', hint='Subtract.'))
 L.guided(num('excess-tradeoff', 'Excess rises by $500 for a $100 yearly saving. Years of no claims to break even?', '500 / 100', '$500 ÷ $100 = 5 years.', hint='Extra excess ÷ yearly saving.'))

@@ -15,7 +15,7 @@ L.core('Lenders mortgage insurance', 'Borrow above about 80% LVR and a lender wi
        v_steps('LVR above ~80%', 'Lender asks for LMI', 'You pay the premium', 'Lender is covered'))
 L.core('Government schemes and grants', 'Government schemes can help. The Australian Government\'s 5% Deposit Scheme lets eligible first home buyers buy with as little as 5% down without paying LMI. Queensland also has a [[first home owner grant]] for new homes. Eligibility, caps and prices change, so check the official sites.',
        v_stat('Schemes change', 'always check the current rules'))
-L.example('Worked example: Ari\'s deposit', 'Ari wants a **$600,000** home and saves **$1,200** a month. How big is a 20% deposit, and how long to save it?',
+L.example('Worked example: Ari\'s deposit', 'Ari, a nurse on rotating shifts, wants a **$600,000** home and saves **$1,200** a month. How big is a 20% deposit, and how long to save it?',
           v_steps('20% deposit: $600,000 × 0.20 = **$120,000**', 'Months: $120,000 ÷ $1,200 = **100 months**', '≈ **8.3 years** at that rate'))
 L.guided(num('deposit-size', 'A 10% deposit on an $800,000 home. Dollars?', '800000 * 0.1', '10% of $800,000 = $80,000.', prefix='$', hint='Price × 0.10.'))
 L.guided(num('deposit-size', 'Loan of $540,000 on a $600,000 home. LVR?', '540000 / 600000 * 100', '$540,000 ÷ $600,000 = 90%.', suffix='%', hint='Loan ÷ value.'))
