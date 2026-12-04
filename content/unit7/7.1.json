@@ -1,0 +1,307 @@
+{
+ "id": "7.1",
+ "unit": 7,
+ "title": "What a share is",
+ "objective": "Explain ownership, voting and how share prices are set",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASX: Learn about shares",
+   "url": "https://www.asx.com.au/investors/learn-about-our-investment-solutions"
+  },
+  {
+   "name": "ASIC Moneysmart: Shares",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u7l1-hook",
+    "concept": "market-cap",
+    "qtype": "slider",
+    "prompt": "Guess: a company has **2 million shares** trading at **$5** each. What is the whole company worth on the market?",
+    "min": 0,
+    "max": 20000000,
+    "step": 1000000,
+    "answer": 10000000,
+    "tolerance": 1500000,
+    "prefix": "$",
+    "calc": "2000000 * 5",
+    "explanation": "$10 million. Price × number of shares gives the [[market capitalisation]], what the market says the whole company is worth.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u7l1-try-1",
+    "concept": "share-ownership",
+    "qtype": "truefalse",
+    "prompt": "True or false: owning a [[share]] makes you a part-owner of the company.",
+    "answer": true,
+    "explanation": "A share is a slice of ownership. A small one, but real: it can carry a vote and a claim on a share of profits.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "A slice of a business",
+   "body": "A [[share]] is a small piece of ownership. You may receive a [[dividend]] if the company pays one, vote on things like electing directors, and gain if its value grows. Lenders are paid first, so you carry more risk.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Ownership slice",
+     "Possible dividends",
+     "A vote at meetings",
+     "Paid after lenders"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Prices come from buyers and sellers",
+   "body": "No one sets a share price. It is whatever buyers and sellers agree on right now. News and expectations about profits move it: if more people want to buy than sell, the price rises. Prices can swing a lot in a day, even if the business has not changed.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "More buyers",
+      "points": [
+       "Price rises"
+      ]
+     },
+     {
+      "title": "More sellers",
+      "points": [
+       "Price falls"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Price is not value",
+   "body": "A $5 share is not \"cheaper\" than a $50 share, since what matters is the whole company's value. Compare [[market capitalisation]], earnings and growth, not the price tag. Part of this course (Unit 12) is about telling price from value.",
+   "visual": {
+    "type": "stat",
+    "value": "Price × shares = market value",
+    "label": "a $5 share can be worth more than a $50 one"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Leo's slice",
+   "body": "Leo owns **200 shares** of a company with **2,000,000** shares on issue, trading at **$5**. What share of the company does he own, and what are his shares worth?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Ownership: 200 ÷ 2,000,000 = **0.01%**",
+     "Value: 200 × $5 = **$1,000**",
+     "Company value: 2,000,000 × $5 = **$10 million**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l1-g-1",
+    "concept": "market-cap",
+    "qtype": "numeric",
+    "prompt": "A company has 3,000,000 shares at $4. Market value?",
+    "answer": 12000000,
+    "prefix": "$",
+    "calc": "3000000 * 4",
+    "hint": "Shares × price.",
+    "explanation": "3,000,000 × $4 = $12,000,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l1-g-2",
+    "concept": "share-ownership",
+    "qtype": "numeric",
+    "prompt": "Leo owns 200 of 2,000,000 shares. What percentage of the company?",
+    "answer": 0.01,
+    "tolerance": 0.001,
+    "suffix": "%",
+    "calc": "200 / 2000000 * 100",
+    "hint": "Divide his shares by all shares, then × 100.",
+    "explanation": "200 ÷ 2,000,000 = 0.01%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l1-g-3",
+    "concept": "price-setting",
+    "qtype": "mcq",
+    "prompt": "What sets a share's price from moment to moment?",
+    "options": [
+     {
+      "text": "Buyers and sellers agreeing a price"
+     },
+     {
+      "text": "The company's CEO",
+      "why": "Companies do not set trading prices."
+     },
+     {
+      "text": "The government",
+      "why": "Not directly."
+     }
+    ],
+    "answer": 0,
+    "hint": "Who is trading?",
+    "explanation": "Supply and demand in the market sets the price.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l1-g-4",
+    "concept": "price-setting",
+    "qtype": "truefalse",
+    "prompt": "True or false: a share priced at $5 is always cheaper, in value terms, than one priced at $50.",
+    "answer": false,
+    "hint": "Think market capitalisation.",
+    "explanation": "The company's total value and earnings matter, not the price tag.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l1-i-1",
+    "concept": "market-cap",
+    "qtype": "numeric",
+    "prompt": "A company has 10,000,000 shares at $2.50. Market value?",
+    "answer": 25000000.0,
+    "prefix": "$",
+    "calc": "10000000 * 2.5",
+    "explanation": "10,000,000 × $2.50 = $25,000,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l1-i-2",
+    "concept": "share-ownership",
+    "qtype": "numeric",
+    "prompt": "Priya owns 500 shares at $8. What is her holding worth?",
+    "answer": 4000,
+    "prefix": "$",
+    "calc": "500 * 8",
+    "explanation": "500 × $8 = $4,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l1-i-3",
+    "concept": "price-setting",
+    "qtype": "numeric",
+    "prompt": "A share rises from $4.00 to $4.40. What is the percentage rise?",
+    "answer": 10.0,
+    "suffix": "%",
+    "calc": "(4.4 - 4) / 4 * 100",
+    "explanation": "$0.40 ÷ $4.00 = 10%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Look one up",
+   "body": "Pick a company you know. Find its share price and number of shares on issue (on the ASX website or your broker's app). Multiply them.",
+   "action": "Write its **market value**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "A share is a slice of ownership in a company.",
+    "Buyers and sellers set the price.",
+    "Price is not the same as value."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u7l1-r-1",
+   "concept": "market-cap",
+   "qtype": "numeric",
+   "prompt": "1,000,000 shares at $6. Market value?",
+   "answer": 6000000,
+   "prefix": "$",
+   "calc": "1000000 * 6",
+   "explanation": "1,000,000 × $6 = $6,000,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l1-r-2",
+   "concept": "share-ownership",
+   "qtype": "truefalse",
+   "prompt": "True or false: shareholders are paid before the company's lenders.",
+   "answer": false,
+   "explanation": "Lenders come first, so shareholders carry more risk.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l1-r-3",
+   "concept": "price-setting",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Share prices move with buyers and ___.",
+   "options": [
+    "sellers",
+    "regulators"
+   ],
+   "answer": 0,
+   "explanation": "Supply and demand set prices.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l1-r-4",
+   "concept": "share-ownership",
+   "qtype": "mcq",
+   "prompt": "A dividend is…",
+   "options": [
+    {
+     "text": "A payment from profits to shareholders"
+    },
+    {
+     "text": "A fee",
+     "why": "It is paid to you."
+    },
+    {
+     "text": "A tax",
+     "why": "Not a tax."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Dividends are not guaranteed.",
+   "difficulty": 1
+  }
+ ]
+}

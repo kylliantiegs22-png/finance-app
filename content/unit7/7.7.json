@@ -1,0 +1,330 @@
+{
+ "id": "7.7",
+ "unit": 7,
+ "title": "Property and REITs",
+ "objective": "Work out rental yield and compare owning a property with a listed REIT",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Property investing",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "ASX: A-REITs",
+   "url": "https://www.asx.com.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u7l7-hook",
+    "concept": "rental-yield",
+    "qtype": "slider",
+    "prompt": "Guess: a $500,000 flat rents for **$25,000** a year. What is the gross [[rental yield]]?",
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "answer": 5.0,
+    "tolerance": 1,
+    "suffix": "%",
+    "calc": "25000 / 500000 * 100",
+    "explanation": "5%. Gross yield = yearly rent ÷ property value.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u7l7-try-1",
+    "concept": "reit",
+    "qtype": "truefalse",
+    "prompt": "True or false: you can invest in property through a [[REIT]] on the ASX without buying a whole building.",
+    "answer": true,
+    "explanation": "You buy units, so you can start small.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Owning a property",
+   "body": "Property can earn rent and grow in value. But it is one big, hard-to-sell asset, and it costs money to hold: rates, insurance, repairs, agent fees. Borrowing to buy ([[leverage]]) magnifies gains and losses.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Direct property",
+      "points": [
+       "One big asset",
+       "Costs to hold",
+       "Slow to sell"
+      ]
+     },
+     {
+      "title": "REIT",
+      "points": [
+       "Small amounts",
+       "Trades on the ASX",
+       "Quick to sell"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Yield: gross versus net",
+   "body": "Gross [[rental yield]] is yearly rent ÷ price. Net yield subtracts the costs of owning it first. Net is the real number. A property with high rent but heavy costs can be worse than it looks.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Gross = rent ÷ price",
+     "Net = (rent − costs) ÷ price",
+     "Net is the honest one"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "REITs",
+   "body": "A [[REIT]] pools money to own many properties and pays out most of the rent. It trades like a share, so its price can swing even when the buildings do not. You get property exposure without a deposit, a loan or a tenant to chase.",
+   "visual": {
+    "type": "stat",
+    "value": "Property, in small units",
+    "label": "priced like shares"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Kai's rental",
+   "body": "Kai's unit is worth **$400,000** and rents for **$22,000** a year. Costs (rates, insurance, repairs, agent) are **$6,000**. Gross and net yield?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Gross: $22,000 ÷ $400,000 = **5.5%**",
+     "Net rent: $22,000 − $6,000 = **$16,000**",
+     "Net: $16,000 ÷ $400,000 = **4%**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l7-g-1",
+    "concept": "rental-yield",
+    "qtype": "numeric",
+    "prompt": "Rent $18,000 a year on a $300,000 property. Gross yield?",
+    "answer": 6.0,
+    "suffix": "%",
+    "calc": "18000 / 300000 * 100",
+    "hint": "Rent ÷ price × 100.",
+    "explanation": "$18,000 ÷ $300,000 = 6%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l7-g-2",
+    "concept": "rental-yield",
+    "qtype": "numeric",
+    "prompt": "Rent $18,000, costs $5,400, property $300,000. Net yield?",
+    "answer": 4.2,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "(18000 - 5400) / 300000 * 100",
+    "hint": "Subtract costs first.",
+    "explanation": "$12,600 ÷ $300,000 = 4.2%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l7-g-3",
+    "concept": "property-costs",
+    "qtype": "mcq",
+    "prompt": "Which is a holding cost of a rental property?",
+    "options": [
+     {
+      "text": "Council rates and insurance"
+     },
+     {
+      "text": "Dividend franking",
+      "why": "That is a shares thing."
+     },
+     {
+      "text": "Brokerage on units",
+      "why": "That is for REITs."
+     }
+    ],
+    "answer": 0,
+    "hint": "Think of ongoing bills.",
+    "explanation": "Rates and insurance come regardless of rent.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l7-g-4",
+    "concept": "property-costs",
+    "qtype": "truefalse",
+    "prompt": "True or false: borrowing to buy property can magnify losses as well as gains.",
+    "answer": true,
+    "hint": "Think leverage.",
+    "explanation": "Leverage works both ways.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l7-i-1",
+    "concept": "rental-yield",
+    "qtype": "numeric",
+    "prompt": "Rent $26,000 on a $520,000 property. Gross yield?",
+    "answer": 5.0,
+    "suffix": "%",
+    "calc": "26000 / 520000 * 100",
+    "explanation": "$26,000 ÷ $520,000 = 5%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l7-i-2",
+    "concept": "rental-yield",
+    "qtype": "numeric",
+    "prompt": "Rent $26,000, costs $7,800, property $520,000. Net yield?",
+    "answer": 3.5,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "(26000 - 7800) / 520000 * 100",
+    "explanation": "$18,200 ÷ $520,000 = 3.5%.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l7-i-3",
+    "concept": "reit",
+    "qtype": "sort",
+    "prompt": "Which fits better?",
+    "buckets": [
+     "REIT",
+     "Direct property"
+    ],
+    "items": [
+     {
+      "text": "Buy $500 of units",
+      "bucket": 0
+     },
+     {
+      "text": "Needs a deposit and loan",
+      "bucket": 1
+     },
+     {
+      "text": "Sell in a day",
+      "bucket": 0
+     },
+     {
+      "text": "You deal with tenants",
+      "bucket": 1
+     }
+    ],
+    "explanation": "REITs are small and liquid. Direct property is big and slow.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Net it out",
+   "body": "Take any rental listing, estimate its yearly rent, then guess yearly costs honestly.",
+   "action": "Write the **net yield**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Gross yield is rent ÷ price. Net subtracts costs.",
+    "A REIT gives property exposure in small, tradable units.",
+    "Borrowing magnifies gains and losses."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u7l7-r-1",
+   "concept": "rental-yield",
+   "qtype": "numeric",
+   "prompt": "Rent $12,000 on a $200,000 property. Gross yield?",
+   "answer": 6.0,
+   "suffix": "%",
+   "calc": "12000 / 200000 * 100",
+   "explanation": "$12,000 ÷ $200,000 = 6%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l7-r-2",
+   "concept": "reit",
+   "qtype": "truefalse",
+   "prompt": "True or false: a REIT trades like a share.",
+   "answer": true,
+   "explanation": "Units trade on the ASX.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l7-r-3",
+   "concept": "property-costs",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Using borrowed money to invest is called ___.",
+   "options": [
+    "leverage",
+    "franking"
+   ],
+   "answer": 0,
+   "explanation": "It magnifies results.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l7-r-4",
+   "concept": "rental-yield",
+   "qtype": "mcq",
+   "prompt": "Net yield is…",
+   "options": [
+    {
+     "text": "(Rent − costs) ÷ price"
+    },
+    {
+     "text": "Rent ÷ price",
+     "why": "That is gross."
+    },
+    {
+     "text": "Price ÷ rent",
+     "why": "Backwards."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Costs come off first.",
+   "difficulty": 1
+  }
+ ]
+}

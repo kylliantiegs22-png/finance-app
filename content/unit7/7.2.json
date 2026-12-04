@@ -1,0 +1,315 @@
+{
+ "id": "7.2",
+ "unit": 7,
+ "title": "How the ASX works",
+ "objective": "Place a trade in your head: broker, order, brokerage and settlement",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASX: Learn about shares",
+   "url": "https://www.asx.com.au/investors/learn-about-our-investment-solutions"
+  },
+  {
+   "name": "ASIC Moneysmart: Shares",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u7l2-hook",
+    "concept": "asx-basics",
+    "qtype": "mcq",
+    "prompt": "Guess: how do you buy a share on the [[ASX]]?",
+    "options": [
+     {
+      "text": "Through a [[broker]] that places the order for you"
+     },
+     {
+      "text": "Directly from the ASX website",
+      "why": "Individuals trade through brokers."
+     },
+     {
+      "text": "At a bank branch only",
+      "why": "Brokers are separate firms or apps."
+     }
+    ],
+    "answer": 0,
+    "explanation": "You need a broker (a licensed firm or app) to reach the market.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u7l2-try-1",
+    "concept": "broker-brokerage",
+    "qtype": "truefalse",
+    "prompt": "True or false: a broker usually charges [[brokerage]] on each trade.",
+    "answer": true,
+    "explanation": "Most brokers charge a fee per trade, either flat or a percentage.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The market and the middleman",
+   "body": "The [[ASX]] is the exchange where shares trade. You cannot trade on it yourself. You open an account with a [[broker]], then place orders through their app. Pick a licensed broker, and check how they hold your shares.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "You → broker app",
+     "Broker → ASX market",
+     "Matched with a seller",
+     "Shares land in your account"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Market and limit orders",
+   "body": "A **market order** buys now at the best available price. A **limit order** sets the most you will pay, and only fills if the price reaches it. Limit orders protect you from nasty surprises on thinly traded shares.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Market order",
+      "points": [
+       "Fills straight away",
+       "Price not guaranteed"
+      ]
+     },
+     {
+      "title": "Limit order",
+      "points": [
+       "You set the price",
+       "May not fill"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Fees and settlement",
+   "body": "Each trade has [[brokerage]]. A $10 fee on a $200 trade costs 5% before the share moves, so small trades hurt. After a trade, [[settlement]] takes {{asxSettlementDays}}. Until then the trade is agreed but not final.",
+   "visual": {
+    "type": "stat",
+    "value": "Fee ÷ trade size",
+    "label": "small trades lose more to fees"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Mia's first trade",
+   "body": "Mia buys **$1,000** of shares. Her broker charges **$10** brokerage. What share of her money goes to the fee, and how much is actually invested?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Fee share: $10 ÷ $1,000 = **1%**",
+     "Invested: $1,000 − $10 = **$990**",
+     "She needs the price to rise 1% just to break even"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l2-g-1",
+    "concept": "broker-brokerage",
+    "qtype": "numeric",
+    "prompt": "A $10 fee on a $500 trade: what percentage is the fee?",
+    "answer": 2.0,
+    "suffix": "%",
+    "calc": "10 / 500 * 100",
+    "hint": "Fee divided by trade size.",
+    "explanation": "$10 ÷ $500 = 2%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l2-g-2",
+    "concept": "asx-basics",
+    "qtype": "numeric",
+    "prompt": "You buy 150 shares at $4.20 each. Cost before brokerage?",
+    "answer": 630.0,
+    "prefix": "$",
+    "calc": "150 * 4.2",
+    "hint": "Shares × price.",
+    "explanation": "150 × $4.20 = $630.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l2-g-3",
+    "concept": "asx-basics",
+    "qtype": "mcq",
+    "prompt": "You want to pay no more than $3.50. Which order do you use?",
+    "options": [
+     {
+      "text": "Limit order"
+     },
+     {
+      "text": "Market order",
+      "why": "A market order takes the best available price, even if it is higher."
+     }
+    ],
+    "answer": 0,
+    "hint": "Which one lets you set the price?",
+    "explanation": "A limit order caps the price you will pay.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l2-g-4",
+    "concept": "settlement",
+    "qtype": "truefalse",
+    "prompt": "True or false: after you place a trade, the shares and money change hands instantly.",
+    "answer": false,
+    "hint": "Think of the settlement step.",
+    "explanation": "Settlement takes a couple of business days.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l2-i-1",
+    "concept": "broker-brokerage",
+    "qtype": "numeric",
+    "prompt": "Brokerage is $15 on a $3,000 trade. Fee as a percentage?",
+    "answer": 0.5,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "15 / 3000 * 100",
+    "explanation": "$15 ÷ $3,000 = 0.5%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l2-i-2",
+    "concept": "asx-basics",
+    "qtype": "numeric",
+    "prompt": "You buy 80 shares at $12.50 plus $10 brokerage. Total cost?",
+    "answer": 1010.0,
+    "prefix": "$",
+    "calc": "80 * 12.5 + 10",
+    "explanation": "80 × $12.50 = $1,000, plus $10 = $1,010.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l2-i-3",
+    "concept": "settlement",
+    "qtype": "blank",
+    "prompt": "Fill the gap.",
+    "sentence": "A trade is agreed first. Then comes ___, when money and shares change hands.",
+    "options": [
+     "settlement",
+     "dividends"
+    ],
+    "answer": 0,
+    "explanation": "Settlement completes the trade.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Compare two brokers",
+   "body": "Look up the brokerage for two Australian brokers on their websites. Work out the fee as a percentage of a **$500** trade.",
+   "action": "Write which is cheaper at $500."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "You trade through a broker, not the ASX itself.",
+    "Limit orders let you cap the price.",
+    "Fees hurt small trades most."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u7l2-r-1",
+   "concept": "broker-brokerage",
+   "qtype": "numeric",
+   "prompt": "A $9 fee on a $900 trade is what percentage?",
+   "answer": 1.0,
+   "suffix": "%",
+   "calc": "9 / 900 * 100",
+   "explanation": "$9 ÷ $900 = 1%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l2-r-2",
+   "concept": "asx-basics",
+   "qtype": "truefalse",
+   "prompt": "True or false: a limit order guarantees your trade will fill.",
+   "answer": false,
+   "explanation": "It only fills if the price reaches your limit.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l2-r-3",
+   "concept": "settlement",
+   "qtype": "mcq",
+   "prompt": "Settlement is…",
+   "options": [
+    {
+     "text": "When money and shares change hands"
+    },
+    {
+     "text": "When you open an account",
+     "why": "That comes earlier."
+    },
+    {
+     "text": "A dividend",
+     "why": "Unrelated."
+    }
+   ],
+   "answer": 0,
+   "explanation": "It completes the trade.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l2-r-4",
+   "concept": "asx-basics",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "You reach the ASX through a ___.",
+   "options": [
+    "broker",
+    "dividend"
+   ],
+   "answer": 0,
+   "explanation": "Brokers place orders for you.",
+   "difficulty": 1
+  }
+ ]
+}

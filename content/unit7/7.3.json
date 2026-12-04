@@ -1,0 +1,307 @@
+{
+ "id": "7.3",
+ "unit": 7,
+ "title": "Dividends and franking credits",
+ "objective": "Work out a dividend yield and what a franking credit is worth",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Imputation (franking credits)",
+   "url": "https://www.ato.gov.au/"
+  },
+  {
+   "name": "ASX: Dividends",
+   "url": "https://www.asx.com.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u7l3-hook",
+    "concept": "dividends",
+    "qtype": "slider",
+    "prompt": "Guess: a $50 share pays **$2** in dividends a year. What is the [[dividend yield]]?",
+    "min": 0,
+    "max": 20,
+    "step": 1,
+    "answer": 4.0,
+    "tolerance": 1,
+    "suffix": "%",
+    "calc": "2 / 50 * 100",
+    "explanation": "4%. Yield = yearly dividends ÷ share price.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u7l3-try-1",
+    "concept": "dividends",
+    "qtype": "truefalse",
+    "prompt": "True or false: a company must pay a [[dividend]] every year.",
+    "answer": false,
+    "explanation": "Dividends are a choice by the board and can be cut or skipped.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Dividends and yield",
+   "body": "A [[dividend]] is a share of profit paid to owners. [[Dividend yield]] shows it against the price: yearly dividends ÷ share price. A higher yield is not always better. A falling share price can push yield up while the business is struggling.",
+   "visual": {
+    "type": "stat",
+    "value": "Yield = dividends ÷ price",
+    "label": "high yield can signal trouble"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Franking credits",
+   "body": "Australian companies pay {{companyTaxRate}} company tax. A [[franked dividend]] passes that tax paid to you as a [[franking credit]]. It counts toward your own tax bill, so you are not taxed twice on the same profit.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Company earns profit",
+     "Pays company tax",
+     "Pays you a dividend",
+     "Credit offsets your tax"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Grossing up",
+   "body": "On your tax return a franked dividend is \"grossed up\": cash plus credit counts as income. Then the credit is subtracted from your tax. If your tax rate is lower than the company rate, you can get money back.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Cash dividend",
+      "points": [
+       "What lands in your account"
+      ]
+     },
+     {
+      "title": "Grossed up",
+      "points": [
+       "Cash + franking credit",
+       "Taxed, then credit taken off"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Sam's franked dividend",
+   "body": "Sam receives a **$70** fully franked dividend. The company tax rate is **30%**. What is the franking credit, and the grossed-up amount?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Grossed up = $70 ÷ (1 − 0.30) = **$100**",
+     "Credit = $100 − $70 = **$30**",
+     "Sam declares $100 and subtracts the $30 credit"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l3-g-1",
+    "concept": "dividends",
+    "qtype": "numeric",
+    "prompt": "A $40 share pays $1.60 a year. Dividend yield?",
+    "answer": 4.0,
+    "suffix": "%",
+    "calc": "1.6 / 40 * 100",
+    "hint": "Dividends ÷ price.",
+    "explanation": "$1.60 ÷ $40 = 4%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l3-g-2",
+    "concept": "gross-up",
+    "qtype": "numeric",
+    "prompt": "A fully franked cash dividend is $140. Grossed-up amount at 30% company tax?",
+    "answer": 200.0,
+    "prefix": "$",
+    "calc": "140 / (1 - 0.3)",
+    "hint": "Divide the cash by 0.70.",
+    "explanation": "$140 ÷ 0.70 = $200.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l3-g-3",
+    "concept": "franking",
+    "qtype": "numeric",
+    "prompt": "The grossed-up amount is $200 and cash was $140. Franking credit?",
+    "answer": 60,
+    "prefix": "$",
+    "calc": "200 - 140",
+    "hint": "Difference between the two.",
+    "explanation": "$200 − $140 = $60.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l3-g-4",
+    "concept": "franking",
+    "qtype": "mcq",
+    "prompt": "What does a franking credit show?",
+    "options": [
+     {
+      "text": "The company already paid tax on the profit"
+     },
+     {
+      "text": "The dividend is guaranteed",
+      "why": "Dividends are never guaranteed."
+     },
+     {
+      "text": "The share price will rise",
+      "why": "It says nothing about price."
+     }
+    ],
+    "answer": 0,
+    "hint": "Think of the 30% company tax.",
+    "explanation": "It avoids double taxation of company profit.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l3-i-1",
+    "concept": "gross-up",
+    "qtype": "numeric",
+    "prompt": "Fully franked dividend of $350 cash. Grossed-up amount at 30% company tax?",
+    "answer": 500.0,
+    "prefix": "$",
+    "calc": "350 / (1 - 0.3)",
+    "explanation": "$350 ÷ 0.70 = $500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l3-i-2",
+    "concept": "franking",
+    "qtype": "numeric",
+    "prompt": "Franking credit on that $350 dividend?",
+    "answer": 150.0,
+    "prefix": "$",
+    "calc": "350 / (1 - 0.3) - 350",
+    "explanation": "$500 − $350 = $150.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l3-i-3",
+    "concept": "dividends",
+    "qtype": "numeric",
+    "prompt": "Dividends of $3 a year on an $80 share. Yield?",
+    "answer": 3.75,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "3 / 80 * 100",
+    "explanation": "$3 ÷ $80 = 3.75%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Read a dividend statement",
+   "body": "Find a dividend statement or an example online. Check the cash amount, the franked amount and the franking credit.",
+   "action": "Write the grossed-up amount."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Yield is yearly dividends divided by price.",
+    "A franking credit is tax the company already paid.",
+    "Gross up: cash ÷ 0.70 at the company rate shown."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u7l3-r-1",
+   "concept": "dividends",
+   "qtype": "numeric",
+   "prompt": "$2 dividends on a $25 share. Yield?",
+   "answer": 8.0,
+   "suffix": "%",
+   "calc": "2 / 25 * 100",
+   "explanation": "$2 ÷ $25 = 8%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l3-r-2",
+   "concept": "dividends",
+   "qtype": "truefalse",
+   "prompt": "True or false: a very high yield is always a good sign.",
+   "answer": false,
+   "explanation": "It can come from a collapsing price.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l3-r-3",
+   "concept": "gross-up",
+   "qtype": "numeric",
+   "prompt": "$210 cash fully franked at 30%. Grossed up?",
+   "answer": 300.0,
+   "prefix": "$",
+   "calc": "210 / 0.7",
+   "explanation": "$210 ÷ 0.70 = $300.",
+   "difficulty": 2
+  },
+  {
+   "id": "u7l3-r-4",
+   "concept": "franking",
+   "qtype": "mcq",
+   "prompt": "A franked dividend…",
+   "options": [
+    {
+     "text": "Comes with a tax credit"
+    },
+    {
+     "text": "Is guaranteed",
+     "why": "Not guaranteed."
+    },
+    {
+     "text": "Is tax-free always",
+     "why": "Still counts as income."
+    }
+   ],
+   "answer": 0,
+   "explanation": "The credit offsets your tax.",
+   "difficulty": 1
+  }
+ ]
+}

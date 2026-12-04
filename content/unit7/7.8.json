@@ -1,0 +1,313 @@
+{
+ "id": "7.8",
+ "unit": 7,
+ "title": "Your first investment plan",
+ "objective": "Order your money priorities and write a simple plan with a time horizon and a regular amount",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Investing basics",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "ASIC: Financial advice",
+   "url": "https://asic.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u7l8-hook",
+    "concept": "invest-order",
+    "qtype": "mcq",
+    "prompt": "Guess: before investing, what should come first?",
+    "options": [
+     {
+      "text": "An emergency buffer and high-interest debts cleared"
+     },
+     {
+      "text": "The hottest tip",
+      "why": "Tips are not a plan."
+     },
+     {
+      "text": "Borrowing to invest",
+      "why": "Leverage adds risk before you are ready."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Buffer first, expensive debt next, then invest.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u7l8-try-1",
+    "concept": "invest-horizon",
+    "qtype": "truefalse",
+    "prompt": "True or false: money you need within a year belongs in shares.",
+    "answer": false,
+    "explanation": "Shares can fall hard in a year. Short-term money belongs somewhere steadier.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Order matters",
+   "body": "Before investing, build a small buffer for emergencies and clear expensive debt like credit cards. Their interest usually beats any likely investment return. Then invest what you will not need for years.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "1. Emergency buffer",
+     "2. Clear expensive debt",
+     "3. Invest for the long term"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Time horizon and mix",
+   "body": "Your [[time horizon]] sets how much risk fits. Money needed in two years should stay safe. Money for 20 years can sit mostly in shares, with bonds or cash as a cushion. That split is your [[asset allocation]].",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Short horizon",
+      "points": [
+       "Steadier assets",
+       "Less swing"
+      ]
+     },
+     {
+      "title": "Long horizon",
+      "points": [
+       "More shares",
+       "Ride out dips"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Regular and boring",
+   "body": "[[Dollar-cost averaging]] means investing the same amount on a schedule, say monthly. You buy more units when prices are low and fewer when high, and you stop trying to time the market. Keep fees low and diversified.",
+   "visual": {
+    "type": "stat",
+    "value": "Same amount, every month",
+    "label": "removes timing guesswork"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Zoe's plan",
+   "body": "Zoe has a **$3,000** buffer, no card debt, and can invest **$200** a month for **10 years**. Assume **6%** a year. What might she have?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Monthly rate: 6% ÷ 12 = **0.5%**",
+     "Months: 10 × 12 = **120**",
+     "Total ≈ **$32,800** from $24,000 paid in. Not guaranteed."
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l8-g-1",
+    "concept": "invest-plan",
+    "qtype": "numeric",
+    "prompt": "You invest $150 a month for 5 years. Total contributed?",
+    "answer": 9000,
+    "prefix": "$",
+    "calc": "150 * 12 * 5",
+    "hint": "Months × amount.",
+    "explanation": "$150 × 60 months = $9,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l8-g-2",
+    "concept": "invest-plan",
+    "qtype": "numeric",
+    "prompt": "$200 a month for 10 years at 6% (0.5% a month) grows to about $32,776. How much of that is growth, not contributions?",
+    "answer": 8776,
+    "tolerance": 5,
+    "prefix": "$",
+    "calc": "32776 - 200 * 120",
+    "hint": "Subtract what you paid in.",
+    "explanation": "$32,776 − $24,000 = $8,776.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l8-g-3",
+    "concept": "invest-horizon",
+    "qtype": "mcq",
+    "prompt": "You need a house deposit in 18 months. Where should it mostly sit?",
+    "options": [
+     {
+      "text": "A steady, low-risk place"
+     },
+     {
+      "text": "All in shares",
+      "why": "Too much risk for 18 months."
+     }
+    ],
+    "answer": 0,
+    "hint": "How long can you wait out a drop?",
+    "explanation": "Short horizon, low risk.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u7l8-g-4",
+    "concept": "invest-order",
+    "qtype": "truefalse",
+    "prompt": "True or false: paying off a 20% credit card usually beats a likely investment return.",
+    "answer": true,
+    "hint": "Compare the rates.",
+    "explanation": "A guaranteed 20% saving beats an uncertain gain.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l8-i-1",
+    "concept": "invest-plan",
+    "qtype": "numeric",
+    "prompt": "$300 a month for 8 years. Total contributed?",
+    "answer": 28800,
+    "prefix": "$",
+    "calc": "300 * 12 * 8",
+    "explanation": "$300 × 96 months = $28,800.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l8-i-2",
+    "concept": "invest-order",
+    "qtype": "numeric",
+    "prompt": "Monthly expenses of $2,500. A 3-month buffer is how much?",
+    "answer": 7500,
+    "prefix": "$",
+    "calc": "2500 * 3",
+    "explanation": "3 × $2,500 = $7,500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u7l8-i-3",
+    "concept": "invest-order",
+    "qtype": "order",
+    "prompt": "Put in a sensible order.",
+    "items": [
+     "Build an emergency buffer",
+     "Clear expensive debt",
+     "Invest regularly for the long term"
+    ],
+    "explanation": "Safety first, then growth.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Write your plan",
+   "body": "Write three lines: your buffer goal, your monthly amount, and your time horizon. Keep it simple.",
+   "action": "Save it where you will see it."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Buffer and expensive debt come before investing.",
+    "Time horizon decides how much risk fits.",
+    "Invest a fixed amount regularly, with low fees."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u7l8-r-1",
+   "concept": "invest-plan",
+   "qtype": "numeric",
+   "prompt": "$100 a month for 2 years. Total contributed?",
+   "answer": 2400,
+   "prefix": "$",
+   "calc": "100 * 24",
+   "explanation": "$100 × 24 = $2,400.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l8-r-2",
+   "concept": "invest-horizon",
+   "qtype": "truefalse",
+   "prompt": "True or false: a longer time horizon can usually take more share exposure.",
+   "answer": true,
+   "explanation": "There is time to recover from dips.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l8-r-3",
+   "concept": "invest-order",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Clear ___ debt before investing.",
+   "options": [
+    "expensive",
+    "cheap"
+   ],
+   "answer": 0,
+   "explanation": "High interest beats likely returns.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7l8-r-4",
+   "concept": "invest-plan",
+   "qtype": "mcq",
+   "prompt": "Dollar-cost averaging means…",
+   "options": [
+    {
+     "text": "Investing a fixed amount on a schedule"
+    },
+    {
+     "text": "Waiting for a crash",
+     "why": "That is timing."
+    },
+    {
+     "text": "Buying once a decade",
+     "why": "Not regular."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Regular amounts remove timing guesses.",
+   "difficulty": 1
+  }
+ ]
+}

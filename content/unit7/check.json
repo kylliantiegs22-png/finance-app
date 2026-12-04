@@ -1,0 +1,204 @@
+{
+ "id": "7.check",
+ "unit": 7,
+ "title": "Unit 7 check: Shares, funds and property",
+ "passPct": 80,
+ "questions": [
+  {
+   "id": "u7c-01",
+   "concept": "market-cap",
+   "qtype": "numeric",
+   "prompt": "A company has 4,000,000 shares at $2.50. Market capitalisation?",
+   "answer": 10000000.0,
+   "prefix": "$",
+   "calc": "4000000 * 2.5",
+   "explanation": "4,000,000 × $2.50 = $10,000,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7c-02",
+   "concept": "asx-basics",
+   "qtype": "mcq",
+   "prompt": "How does an individual normally buy shares on the ASX?",
+   "options": [
+    {
+     "text": "Through a broker"
+    },
+    {
+     "text": "Directly from the ASX",
+     "why": "Individuals trade through brokers."
+    },
+    {
+     "text": "Through the ATO",
+     "why": "Not related."
+    }
+   ],
+   "answer": 0,
+   "explanation": "A broker places your order.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7c-03",
+   "concept": "broker-brokerage",
+   "qtype": "numeric",
+   "prompt": "A $12 fee on a $600 trade. Fee as a percentage?",
+   "answer": 2.0,
+   "suffix": "%",
+   "calc": "12 / 600 * 100",
+   "explanation": "$12 ÷ $600 = 2%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u7c-04",
+   "concept": "settlement",
+   "qtype": "truefalse",
+   "prompt": "True or false: a limit order lets you set the most you will pay.",
+   "answer": true,
+   "explanation": "It only fills at your price or better.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7c-05",
+   "concept": "dividends",
+   "qtype": "numeric",
+   "prompt": "A $60 share pays $3 a year. Dividend yield?",
+   "answer": 5.0,
+   "suffix": "%",
+   "calc": "3 / 60 * 100",
+   "explanation": "$3 ÷ $60 = 5%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u7c-06",
+   "concept": "gross-up",
+   "qtype": "numeric",
+   "prompt": "A fully franked cash dividend is $280. Grossed up at 30% company tax?",
+   "answer": 400.0,
+   "prefix": "$",
+   "calc": "280 / 0.7",
+   "explanation": "$280 ÷ 0.70 = $400.",
+   "difficulty": 2
+  },
+  {
+   "id": "u7c-07",
+   "concept": "franking",
+   "qtype": "mcq",
+   "prompt": "A franking credit represents…",
+   "options": [
+    {
+     "text": "Tax the company already paid"
+    },
+    {
+     "text": "A guaranteed return",
+     "why": "Nothing is guaranteed."
+    },
+    {
+     "text": "A broker discount",
+     "why": "Unrelated."
+    }
+   ],
+   "answer": 0,
+   "explanation": "It stops the same profit being taxed twice.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7c-08",
+   "concept": "mer",
+   "qtype": "numeric",
+   "prompt": "A fund charges 0.8% on $25,000. Yearly fee?",
+   "answer": 200.0,
+   "prefix": "$",
+   "calc": "25000 * 0.008",
+   "explanation": "0.8% of $25,000 = $200.",
+   "difficulty": 2
+  },
+  {
+   "id": "u7c-09",
+   "concept": "etf",
+   "qtype": "match",
+   "prompt": "Match each to its feature.",
+   "pairs": [
+    [
+     "ETF",
+     "Trades on the ASX"
+    ],
+    [
+     "Managed fund",
+     "Daily unit price"
+    ],
+    [
+     "Index fund",
+     "Copies a market"
+    ]
+   ],
+   "explanation": "Each has a distinct feature.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7c-10",
+   "concept": "fee-drag",
+   "qtype": "numeric",
+   "prompt": "$10,000 at 5% a year for 10 years. End balance to the nearest dollar?",
+   "answer": 16288.946268,
+   "tolerance": 2,
+   "prefix": "$",
+   "calc": "10000 * 1.05^10",
+   "explanation": "$10,000 × 1.05^10 ≈ $16,289.",
+   "difficulty": 3
+  },
+  {
+   "id": "u7c-11",
+   "concept": "bond-basics",
+   "qtype": "numeric",
+   "prompt": "A $3,000 bond pays a 4% coupon. Yearly interest?",
+   "answer": 120.0,
+   "prefix": "$",
+   "calc": "3000 * 0.04",
+   "explanation": "4% of $3,000 = $120.",
+   "difficulty": 2
+  },
+  {
+   "id": "u7c-12",
+   "concept": "bond-price-rate",
+   "qtype": "mcq",
+   "prompt": "Interest rates rise. Existing bond prices usually…",
+   "options": [
+    {
+     "text": "Fall"
+    },
+    {
+     "text": "Rise",
+     "why": "They move opposite to rates."
+    }
+   ],
+   "answer": 0,
+   "explanation": "New bonds pay more, so old ones lose value.",
+   "difficulty": 1
+  },
+  {
+   "id": "u7c-13",
+   "concept": "rental-yield",
+   "qtype": "numeric",
+   "prompt": "Rent $30,000, costs $9,000, property $600,000. Net yield?",
+   "answer": 3.5,
+   "tolerance": 0.01,
+   "suffix": "%",
+   "calc": "(30000 - 9000) / 600000 * 100",
+   "explanation": "$21,000 ÷ $600,000 = 3.5%.",
+   "difficulty": 3
+  },
+  {
+   "id": "u7c-14",
+   "concept": "invest-order",
+   "qtype": "order",
+   "prompt": "Put in a sensible order.",
+   "items": [
+    "Build an emergency buffer",
+    "Clear expensive debt",
+    "Invest regularly for the long term"
+   ],
+   "explanation": "Safety first, then growth.",
+   "difficulty": 2
+  }
+ ]
+}
