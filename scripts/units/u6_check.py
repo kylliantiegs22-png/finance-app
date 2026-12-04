@@ -12,7 +12,7 @@ qs = [
  num('fee-compounding', 'A 1% fee turns 7% growth into 6%. On $10,000 over 30 years, how many dollars is the gap to the nearest hundred?', '10000 * 1.07^30 - 10000 * 1.06^30', '$76,123 − $57,435 ≈ $18,700.', prefix='$', tol=100, d=3),
  num('guaranteed-return', 'Repaying $6,000 of a 20% debt saves how much in a year?', '6000 * 0.2', '$6,000 × 20% = $1,200.', prefix='$'),
  match('loss-aversion', 'Match each bias to its effect.', [('Loss aversion', 'Panic selling'), ('Recency bias', 'Chasing last year\'s winner'), ('Herd behaviour', 'Buying because everyone is')], 'Each is a shortcut that can mislead.'),
- num('real-return', 'Earlier unit: nominal 7%, inflation 3%. Real return estimate?', '7 - 3', 'About 4%.', suffix='%'),
+ num('real-return', 'Earlier unit: nominal 7%, inflation 3%. Real return estimate?', '7 - 3', '7% − 3% is about 4% in real terms.', suffix='%'),
 ]
 write_check(6, 'Unit 6 check: Investing fundamentals', qs)
 print('ok')
