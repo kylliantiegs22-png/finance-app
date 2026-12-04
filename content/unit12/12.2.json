@@ -1,0 +1,329 @@
+{
+ "id": "12.2",
+ "unit": 12,
+ "title": "Multiples",
+ "objective": "Use P/E, EV/EBITDA and P/B to compare companies",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "CFA Institute: Equity valuation",
+   "url": "https://www.cfainstitute.org/"
+  },
+  {
+   "name": "ASX: Company announcements",
+   "url": "https://www.asx.com.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u12l2-hook",
+    "concept": "pe",
+    "qtype": "slider",
+    "prompt": "Guess: a share costs **$30** and earns **$2** a year per share. What is the [[P/E]]?",
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "answer": 15.0,
+    "tolerance": 1,
+    "suffix": "×",
+    "calc": "30 / 2",
+    "explanation": "15: $30 ÷ $2.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u12l2-try-1",
+    "concept": "pe",
+    "qtype": "truefalse",
+    "prompt": "True or false: a higher [[P/E]] means investors pay more per dollar of profit.",
+    "answer": true,
+    "explanation": "It reflects expectations of growth, or sometimes overpricing.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "P/E",
+   "body": "[[P/E]] = share price ÷ earnings per share. A P/E of 15 means you pay $15 for each $1 of yearly profit. Compare it with similar companies and the company's own history. High P/E often reflects high growth expectations.",
+   "visual": {
+    "type": "stat",
+    "value": "Price ÷ EPS",
+    "label": "dollars paid per dollar of profit"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "EV/EBITDA and P/B",
+   "body": "[[Enterprise value]] = market cap + debt − cash. [[EV/EBITDA]] compares the whole business to its operating earnings, which handles different debt levels. [[P/B]] = price ÷ book value per share, often used for banks and asset-heavy firms.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "EV/EBITDA",
+      "points": [
+       "Whole business",
+       "Ignores capital structure"
+      ]
+     },
+     {
+      "title": "P/B",
+      "points": [
+       "Price vs book value",
+       "Banks, asset-heavy"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Use with care",
+   "body": "Multiples are quick but blunt. Compare similar companies in the same industry. A low multiple can be a bargain or a warning. Check growth, debt and risk. Use multiples to ask questions, not to end them.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Pick true peers",
+     "Compare the multiple",
+     "Ask why it differs"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Banks compared",
+   "body": "Bank A: price **$30**, EPS **$2.50**. Bank B: price **$40**, EPS **$2.00**. Which looks cheaper on P/E?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "A: 30 ÷ 2.5 = **12**",
+     "B: 40 ÷ 2.0 = **20**",
+     "A is cheaper on P/E. Ask why B is rated higher"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l2-g-1",
+    "concept": "pe",
+    "qtype": "numeric",
+    "prompt": "Price $45, EPS $3. P/E?",
+    "answer": 15.0,
+    "calc": "45 / 3",
+    "hint": "Price ÷ EPS.",
+    "explanation": "$45 ÷ $3 = 15.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l2-g-2",
+    "concept": "ev-ebitda",
+    "qtype": "numeric",
+    "prompt": "Market cap $800m, debt $300m, cash $100m. Enterprise value (millions)?",
+    "answer": 1000,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "800 + 300 - 100",
+    "hint": "Add debt, subtract cash.",
+    "explanation": "$800m + $300m − $100m = $1,000m.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l2-g-3",
+    "concept": "ev-ebitda",
+    "qtype": "numeric",
+    "prompt": "Enterprise value $1,000m, EBITDA $125m. EV/EBITDA?",
+    "answer": 8.0,
+    "calc": "1000 / 125",
+    "hint": "EV ÷ EBITDA.",
+    "explanation": "$1,000m ÷ $125m = 8.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l2-g-4",
+    "concept": "pb",
+    "qtype": "numeric",
+    "prompt": "Price $18, book value per share $12. P/B?",
+    "answer": 1.5,
+    "tolerance": 0.01,
+    "calc": "18 / 12",
+    "hint": "Price ÷ book value.",
+    "explanation": "$18 ÷ $12 = 1.5.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l2-i-1",
+    "concept": "pe",
+    "qtype": "numeric",
+    "prompt": "Price $60, EPS $4. P/E?",
+    "answer": 15.0,
+    "calc": "60 / 4",
+    "explanation": "$60 ÷ $4 = 15.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l2-i-2",
+    "concept": "ev-ebitda",
+    "qtype": "numeric",
+    "prompt": "Market cap $2,000m, debt $600m, cash $200m, EBITDA $300m. EV/EBITDA? (1 decimal place)",
+    "answer": 8.0,
+    "tolerance": 0.05,
+    "calc": "(2000 + 600 - 200) / 300",
+    "explanation": "$2,400m ÷ $300m = 8.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l2-i-3",
+    "concept": "pe",
+    "qtype": "numeric",
+    "prompt": "A company has P/E 12 and EPS $2.50. Share price?",
+    "answer": 30.0,
+    "prefix": "$",
+    "calc": "12 * 2.5",
+    "explanation": "12 × $2.50 = $30.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l2-i-4",
+    "concept": "multiples-limits",
+    "qtype": "sort",
+    "prompt": "Good use or misuse?",
+    "buckets": [
+     "Good use",
+     "Misuse"
+    ],
+    "items": [
+     {
+      "text": "Compare banks with banks",
+      "bucket": 0
+     },
+     {
+      "text": "Ask why one multiple is higher",
+      "bucket": 0
+     },
+     {
+      "text": "Compare a miner with a software firm",
+      "bucket": 1
+     },
+     {
+      "text": "Buy just because P/E is low",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Compare like with like, then ask why.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Compare peers",
+   "body": "Pick two companies in the same industry. Look up their P/E.",
+   "action": "Write which is cheaper and one reason it might not be."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "P/E = price ÷ EPS.",
+    "EV/EBITDA compares whole businesses.",
+    "Compare like with like, and ask why."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u12l2-r-1",
+   "concept": "pe",
+   "qtype": "numeric",
+   "prompt": "Price $24, EPS $2. P/E?",
+   "answer": 12.0,
+   "calc": "24 / 2",
+   "explanation": "$24 ÷ $2 = 12.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l2-r-2",
+   "concept": "multiples-limits",
+   "qtype": "truefalse",
+   "prompt": "True or false: a low P/E always means a bargain.",
+   "answer": false,
+   "explanation": "It might signal problems.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l2-r-3",
+   "concept": "ev-ebitda",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Enterprise value adds debt and subtracts ___.",
+   "options": [
+    "cash",
+    "dividends"
+   ],
+   "answer": 0,
+   "explanation": "Cash is subtracted from enterprise value.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l2-r-4",
+   "concept": "pb",
+   "qtype": "mcq",
+   "prompt": "P/B compares price with…",
+   "options": [
+    {
+     "text": "Book value per share"
+    },
+    {
+     "text": "EBITDA",
+     "why": "That is EV/EBITDA."
+    },
+    {
+     "text": "Dividends",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Equity per share.",
+   "difficulty": 1
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "id": "12.3",
+ "unit": 12,
+ "title": "Dividend discount model",
+ "objective": "Value a steady dividend payer with the Gordon growth model",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "CFA Institute: Dividend discount models",
+   "url": "https://www.cfainstitute.org/"
+  },
+  {
+   "name": "MIT OpenCourseWare: Finance theory",
+   "url": "https://ocw.mit.edu/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u12l3-hook",
+    "concept": "gordon",
+    "qtype": "slider",
+    "prompt": "Guess: a share pays **$2** a year forever, and you need **8%**. What is it worth?",
+    "min": 0,
+    "max": 50,
+    "step": 5,
+    "answer": 25.0,
+    "tolerance": 3,
+    "prefix": "$",
+    "calc": "2 / 0.08",
+    "explanation": "$25: $2 ÷ 8%.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u12l3-try-1",
+    "concept": "gordon",
+    "qtype": "truefalse",
+    "prompt": "True or false: the [[Gordon growth model]] assumes dividends grow at a steady rate forever.",
+    "answer": true,
+    "explanation": "That is its key simplification.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Value from dividends",
+   "body": "The [[dividend discount model]] says a share is worth the present value of the dividends it will pay. For a dividend that grows steadily, the [[Gordon growth model]] gives: value = next year's dividend ÷ (required return − growth).",
+   "visual": {
+    "type": "stat",
+    "value": "D₁ ÷ (r − g)",
+    "label": "next dividend over return minus growth"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The inputs",
+   "body": "You need the next dividend, a [[required return]] (from CAPM, say) and a long-run growth rate. Growth must be below the required return, and below the economy's long-run growth. Tiny changes in the inputs move the answer a lot.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Next dividend D₁",
+     "Required return r",
+     "Growth g (below r)",
+     "Value = D₁ ÷ (r − g)"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Handle with care",
+   "body": "The model suits steady dividend payers such as utilities or banks, not companies that pay little or nothing. If r − g is small, the value explodes. Always test a range: change r and g by a percentage point each way.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Fits",
+      "points": [
+       "Steady payers",
+       "Mature firms"
+      ]
+     },
+     {
+      "title": "Does not fit",
+      "points": [
+       "No dividends",
+       "Fast growth"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Utility Co",
+   "body": "Utility Co will pay **$1.50** next year. You need **9%** and expect **3%** growth. Value? Then test growth at **4%**.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "At 3%: 1.50 ÷ (0.09 − 0.03) = **$25.00**",
+     "At 4%: 1.50 ÷ (0.09 − 0.04) = **$30.00**",
+     "One point of growth moved value by 20%"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l3-g-1",
+    "concept": "gordon",
+    "qtype": "numeric",
+    "prompt": "Next dividend $2, return 10%, growth 4%. Value?",
+    "answer": 33.333333,
+    "tolerance": 0.01,
+    "prefix": "$",
+    "calc": "2 / (0.10 - 0.04)",
+    "hint": "D₁ ÷ (r − g).",
+    "explanation": "$2 ÷ 0.06 ≈ $33.33.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l3-g-2",
+    "concept": "gordon",
+    "qtype": "numeric",
+    "prompt": "Next dividend $1.20, return 8%, growth 2%. Value?",
+    "answer": 20.0,
+    "tolerance": 0.01,
+    "prefix": "$",
+    "calc": "1.2 / (0.08 - 0.02)",
+    "hint": "Same formula.",
+    "explanation": "$1.20 ÷ 0.06 = $20.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l3-g-3",
+    "concept": "ddm-inputs",
+    "qtype": "numeric",
+    "prompt": "This year's dividend is $2.00 and grows 5%. Next year's dividend?",
+    "answer": 2.1,
+    "prefix": "$",
+    "calc": "2 * 1.05",
+    "hint": "Multiply by 1.05.",
+    "explanation": "$2.00 × 1.05 = $2.10.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l3-g-4",
+    "concept": "ddm-sensitivity",
+    "qtype": "mcq",
+    "prompt": "If growth rises closer to the required return, value…",
+    "options": [
+     {
+      "text": "Rises sharply"
+     },
+     {
+      "text": "Falls",
+      "why": "The denominator shrinks, so value rises."
+     }
+    ],
+    "answer": 0,
+    "hint": "What happens to the denominator?",
+    "explanation": "r − g gets small, so value balloons.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l3-i-1",
+    "concept": "gordon",
+    "qtype": "numeric",
+    "prompt": "Next dividend $3, return 9%, growth 3%. Value?",
+    "answer": 50.0,
+    "prefix": "$",
+    "calc": "3 / (0.09 - 0.03)",
+    "explanation": "$3 ÷ 0.06 = $50.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l3-i-2",
+    "concept": "gordon",
+    "qtype": "numeric",
+    "prompt": "Next dividend $1.80, return 11%, growth 3%. Value?",
+    "answer": 22.5,
+    "tolerance": 0.01,
+    "prefix": "$",
+    "calc": "1.8 / (0.11 - 0.03)",
+    "explanation": "$1.80 ÷ 0.08 = $22.50.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l3-i-3",
+    "concept": "ddm-inputs",
+    "qtype": "numeric",
+    "prompt": "This year's dividend $1.50 grows 4%. Next year's?",
+    "answer": 1.56,
+    "tolerance": 0.01,
+    "prefix": "$",
+    "calc": "1.5 * 1.04",
+    "explanation": "$1.50 × 1.04 = $1.56.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Test a range",
+   "body": "Pick a dividend payer. Value it with growth 2%, 3% and 4%.",
+   "action": "Write the three values."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Value = next dividend ÷ (required return − growth).",
+    "Growth must be below the required return.",
+    "Test ranges, because small changes matter."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u12l3-r-1",
+   "concept": "gordon",
+   "qtype": "numeric",
+   "prompt": "Next dividend $1, return 7%, growth 2%. Value?",
+   "answer": 20.0,
+   "prefix": "$",
+   "calc": "1 / (0.07 - 0.02)",
+   "explanation": "$1 ÷ 0.05 = $20.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l3-r-2",
+   "concept": "ddm-sensitivity",
+   "qtype": "truefalse",
+   "prompt": "True or false: the Gordon model is very sensitive to its inputs.",
+   "answer": true,
+   "explanation": "Small changes in r or g move value a lot.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l3-r-3",
+   "concept": "gordon",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Gordon value = next dividend ÷ (required return − ___).",
+   "options": [
+    "growth",
+    "tax"
+   ],
+   "answer": 0,
+   "explanation": "The denominator is required return minus growth.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l3-r-4",
+   "concept": "gordon",
+   "qtype": "mcq",
+   "prompt": "The model suits…",
+   "options": [
+    {
+     "text": "Steady dividend payers"
+    },
+    {
+     "text": "Firms paying nothing",
+     "why": "No dividends to discount."
+    },
+    {
+     "text": "Start-ups",
+     "why": "Unpredictable."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Mature steady payers.",
+   "difficulty": 1
+  }
+ ]
+}

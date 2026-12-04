@@ -1,0 +1,323 @@
+{
+ "id": "12.5",
+ "unit": 12,
+ "title": "DCF, part 2",
+ "objective": "Discount free cash flow, add terminal value and reach value per share",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "CFA Institute: Free cash flow valuation",
+   "url": "https://www.cfainstitute.org/"
+  },
+  {
+   "name": "MIT OpenCourseWare: Finance theory",
+   "url": "https://ocw.mit.edu/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u12l5-hook",
+    "concept": "dcf-discount",
+    "qtype": "slider",
+    "prompt": "Guess: **$110m** of free cash flow arrives in a year. At **10%**, what is it worth today?",
+    "min": 0,
+    "max": 150,
+    "step": 10,
+    "answer": 100.0,
+    "tolerance": 10,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "110 / 1.1",
+    "explanation": "$100m: $110m ÷ 1.10.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u12l5-try-1",
+    "concept": "terminal-value",
+    "qtype": "truefalse",
+    "prompt": "True or false: [[terminal value]] captures cash flows beyond the forecast years.",
+    "answer": true,
+    "explanation": "It stands in for all the years after the forecast.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Discount, then add",
+   "body": "A [[discounted cash flow]] valuation discounts each year's free cash flow at the WACC, then adds a [[terminal value]] for the years after the forecast. The total is the enterprise value: what the whole business is worth.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Forecast FCF each year",
+     "Discount at WACC",
+     "Add discounted terminal value",
+     "= enterprise value"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Terminal value",
+   "body": "Terminal value = last FCF × (1 + g) ÷ (WACC − g), with g a modest long-run growth rate. It is often more than half the total value, so it is where the model is most fragile. Keep g below long-run economic growth.",
+   "visual": {
+    "type": "stat",
+    "value": "FCF × (1 + g) ÷ (WACC − g)",
+    "label": "then discount it too"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "To value per share",
+   "body": "Enterprise value belongs to lenders and owners. Subtract [[net debt]] to get equity value, then divide by the number of shares. Test a range of WACC and g, because small changes shift the answer a lot.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Enterprise value",
+     "− net debt",
+     "= equity value",
+     "÷ shares = value per share"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Coast Ltd valued",
+   "body": "FCF **$100m, $110m, $120m**. WACC **9%**, terminal growth **3%**, net debt **$300m**, **100m** shares. Value per share?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "PV of FCF ≈ 91.7 + 92.6 + 92.7 = **$277m**; terminal = 120 × 1.03 ÷ 0.06 = 2,060 → PV **$1,591m**",
+     "Enterprise value ≈ **$1,868m**",
+     "Less net debt $300m, ÷ 100m shares ≈ **$15.68**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l5-g-1",
+    "concept": "dcf-discount",
+    "qtype": "numeric",
+    "prompt": "$121m in two years at 10%. Present value?",
+    "answer": 100.0,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "121 / 1.1^2",
+    "hint": "Divide by 1.10 twice.",
+    "explanation": "$121m ÷ 1.21 = $100m.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l5-g-2",
+    "concept": "terminal-value",
+    "qtype": "numeric",
+    "prompt": "Final FCF $50m, growth 2%, WACC 8%. Terminal value at the end of the forecast?",
+    "answer": 850.0,
+    "tolerance": 0.5,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "50 * 1.02 / (0.08 - 0.02)",
+    "hint": "FCF × (1 + g) ÷ (WACC − g).",
+    "explanation": "$50m × 1.02 ÷ 0.06 = $850m.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l5-g-3",
+    "concept": "equity-bridge",
+    "qtype": "numeric",
+    "prompt": "Enterprise value $1,500m, net debt $400m, 100m shares. Value per share?",
+    "answer": 11.0,
+    "prefix": "$",
+    "calc": "(1500 - 400) / 100",
+    "hint": "Subtract net debt, then divide.",
+    "explanation": "$1,100m ÷ 100m = $11.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l5-g-4",
+    "concept": "terminal-value",
+    "qtype": "mcq",
+    "prompt": "Terminal value is often a large share of total value, so…",
+    "options": [
+     {
+      "text": "The terminal growth and WACC assumptions matter a lot"
+     },
+     {
+      "text": "Ignore it",
+      "why": "It drives the answer."
+     }
+    ],
+    "answer": 0,
+    "hint": "If it is a big share of value…",
+    "explanation": "Test the sensitivity.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l5-i-1",
+    "concept": "dcf-discount",
+    "qtype": "numeric",
+    "prompt": "$133.1m in three years at 10%. Present value?",
+    "answer": 100.0,
+    "tolerance": 0.1,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "133.1 / 1.1^3",
+    "explanation": "$133.1m ÷ 1.331 = $100m.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l5-i-2",
+    "concept": "terminal-value",
+    "qtype": "numeric",
+    "prompt": "Final FCF $80m, growth 3%, WACC 9%. Terminal value?",
+    "answer": 1373.333333,
+    "tolerance": 1,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "80 * 1.03 / (0.09 - 0.03)",
+    "explanation": "$80m × 1.03 ÷ 0.06 ≈ $1,373m.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l5-i-3",
+    "concept": "equity-bridge",
+    "qtype": "numeric",
+    "prompt": "Enterprise value $2,400m, net debt $600m, 150m shares. Value per share?",
+    "answer": 12.0,
+    "prefix": "$",
+    "calc": "(2400 - 600) / 150",
+    "explanation": "$1,800m ÷ 150m = $12.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l5-i-4",
+    "concept": "equity-bridge",
+    "qtype": "order",
+    "prompt": "Order the steps.",
+    "items": [
+     "Forecast free cash flow",
+     "Discount at WACC and add terminal value",
+     "Subtract net debt",
+     "Divide by shares"
+    ],
+    "explanation": "From cash flow to value per share.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Sensitivity table",
+   "body": "Using the worked example, change WACC to 8% and 10%. Recompute the value per share.",
+   "action": "Write both values."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Discount FCF at WACC and add a discounted terminal value.",
+    "Subtract net debt and divide by shares.",
+    "Test the sensitivity."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u12l5-r-1",
+   "concept": "dcf-discount",
+   "qtype": "numeric",
+   "prompt": "$110m in a year at 10%. PV?",
+   "answer": 100.0,
+   "prefix": "$",
+   "suffix": "m",
+   "calc": "110 / 1.1",
+   "explanation": "$110m ÷ 1.10 = $100m.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l5-r-2",
+   "concept": "terminal-value",
+   "qtype": "truefalse",
+   "prompt": "True or false: terminal growth should exceed long-run economic growth.",
+   "answer": false,
+   "explanation": "It should be modest and below it.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l5-r-3",
+   "concept": "equity-bridge",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Subtract net ___ from enterprise value to get equity value.",
+   "options": [
+    "debt",
+    "tax"
+   ],
+   "answer": 0,
+   "explanation": "Net debt belongs to lenders.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l5-r-4",
+   "concept": "terminal-value",
+   "qtype": "mcq",
+   "prompt": "Terminal value represents…",
+   "options": [
+    {
+     "text": "Cash flows beyond the forecast years"
+    },
+    {
+     "text": "Last year's profit",
+     "why": "No."
+    },
+    {
+     "text": "The share price",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "The long tail.",
+   "difficulty": 1
+  }
+ ]
+}

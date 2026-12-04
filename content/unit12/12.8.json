@@ -1,0 +1,328 @@
+{
+ "id": "12.8",
+ "unit": 12,
+ "title": "Capstone",
+ "objective": "Value a company end to end and write a one-paragraph investment view",
+ "minutes": 8,
+ "sources": [
+  {
+   "name": "ASX: Company announcements and annual reports",
+   "url": "https://www.asx.com.au/"
+  },
+  {
+   "name": "CFA Institute: Equity valuation",
+   "url": "https://www.cfainstitute.org/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u12l8-hook",
+    "concept": "capstone-view",
+    "qtype": "mcq",
+    "prompt": "Guess: after all the maths, what should your valuation end with?",
+    "options": [
+     {
+      "text": "A clear view with reasons and a price you would pay"
+     },
+     {
+      "text": "A single exact number",
+      "why": "Valuation is a range, not a point."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Numbers support a view. They do not replace it.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u12l8-try-1",
+    "concept": "capstone-read",
+    "qtype": "truefalse",
+    "prompt": "True or false: you should read the statements before you build the model.",
+    "answer": true,
+    "explanation": "The model is only as good as the facts under it.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The plan",
+   "body": "We value a made-up company, **Harbour Foods Ltd**, in five steps, then you repeat them for a real ASX company.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "1. Read the statements",
+     "2. Check the multiples",
+     "3. Run a short DCF",
+     "4. Compare with price",
+     "5. Write the view"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Read and compare",
+   "body": "Harbour Foods: net profit **$70m**, **100m** shares (EPS **$0.70**), price **$12**. EBIT **$120m**, net debt **$200m**. Similar companies trade on a P/E of about **15**. Free cash flow is forecast at **$80m** then **$88m**.",
+   "visual": {
+    "type": "stat",
+    "value": "Price $12, EPS $0.70",
+    "label": "peers at P/E 15"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The DCF settings",
+   "body": "Use WACC **9%** and terminal growth **3%** (an assumption, not a fact). Terminal value = last FCF × 1.03 ÷ 0.06. Discount both years and the terminal value at 9%. Then subtract net debt and divide by **100m** shares.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Discount two years of FCF",
+     "Add discounted terminal value",
+     "Less net debt",
+     "÷ shares"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: the verdict",
+   "body": "DCF gives about **$12.19** a share. The price is **$12**. The margin of safety is only about **1.6%**. Peers imply **$10.50** (15 × $0.70).",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "DCF ≈ **$12.19**; peers ≈ **$10.50**",
+     "Price $12 sits between them",
+     "View: fairly priced, no margin of safety"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l8-g-1",
+    "concept": "capstone-multiple",
+    "qtype": "numeric",
+    "prompt": "Price $12, EPS $0.70. P/E? (1 decimal place)",
+    "answer": 17.142857,
+    "tolerance": 0.1,
+    "calc": "12 / 0.7",
+    "hint": "Price ÷ EPS.",
+    "explanation": "$12 ÷ $0.70 ≈ 17.1.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l8-g-2",
+    "concept": "capstone-multiple",
+    "qtype": "numeric",
+    "prompt": "Peers trade on a P/E of 15. Implied price for Harbour Foods?",
+    "answer": 10.5,
+    "tolerance": 0.01,
+    "prefix": "$",
+    "calc": "15 * 0.7",
+    "hint": "Peer P/E × EPS.",
+    "explanation": "15 × $0.70 = $10.50.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l8-g-3",
+    "concept": "capstone-dcf",
+    "qtype": "numeric",
+    "prompt": "Year-1 FCF $80m at 9%. Present value (nearest $0.1m)?",
+    "answer": 73.394495,
+    "tolerance": 0.1,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "80 / 1.09",
+    "hint": "Divide by 1.09.",
+    "explanation": "$80m ÷ 1.09 ≈ $73.4m.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l8-g-4",
+    "concept": "capstone-dcf",
+    "qtype": "numeric",
+    "prompt": "Terminal value from year-2 FCF $88m, growth 3%, WACC 9%?",
+    "answer": 1510.666667,
+    "tolerance": 1,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "88 * 1.03 / 0.06",
+    "hint": "FCF × 1.03 ÷ 0.06.",
+    "explanation": "$88m × 1.03 ÷ 0.06 ≈ $1,511m.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l8-i-1",
+    "concept": "capstone-dcf",
+    "qtype": "numeric",
+    "prompt": "Enterprise value is about $1,419m, net debt $200m, 100m shares. Value per share?",
+    "answer": 12.19,
+    "tolerance": 0.01,
+    "prefix": "$",
+    "calc": "(1419 - 200) / 100",
+    "explanation": "$1,219m ÷ 100m ≈ $12.19.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l8-i-2",
+    "concept": "capstone-view",
+    "qtype": "numeric",
+    "prompt": "Value $12.19, price $12. Margin of safety (percent of value)?",
+    "answer": 1.558655,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "(12.19 - 12) / 12.19 * 100",
+    "explanation": "$0.19 ÷ $12.19 ≈ 1.6%.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l8-i-3",
+    "concept": "capstone-view",
+    "qtype": "mcq",
+    "prompt": "Which view best fits the numbers?",
+    "options": [
+     {
+      "text": "Roughly fairly priced: wait for a lower price"
+     },
+     {
+      "text": "Strong buy: big margin of safety",
+      "why": "The margin is only about 1.6%."
+     },
+     {
+      "text": "Sell: wildly overvalued",
+      "why": "DCF is near the price."
+     }
+    ],
+    "answer": 0,
+    "explanation": "No cushion, so patience is sensible.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l8-i-4",
+    "concept": "capstone-view",
+    "qtype": "order",
+    "prompt": "Order the one-paragraph view.",
+    "items": [
+     "State what the company does",
+     "Give your value range and why",
+     "Compare with the price",
+     "Say what would change your mind"
+    ],
+    "explanation": "A good view is short and testable.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Your capstone",
+   "body": "Pick a real ASX company you know. Read its latest annual report, then repeat the five steps with your own assumptions.",
+   "action": "Write your one-paragraph view: value range, price, what would change your mind."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Read, compare, discount, then decide.",
+    "Value is a range with assumptions you can name.",
+    "A view needs reasons and a price."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u12l8-r-1",
+   "concept": "capstone-multiple",
+   "qtype": "numeric",
+   "prompt": "Price $30, EPS $2.50. P/E?",
+   "answer": 12.0,
+   "calc": "30 / 2.5",
+   "explanation": "$30 ÷ $2.50 = 12.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l8-r-2",
+   "concept": "capstone-view",
+   "qtype": "truefalse",
+   "prompt": "True or false: a DCF gives one certain number.",
+   "answer": false,
+   "explanation": "It depends on assumptions, so use a range.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l8-r-3",
+   "concept": "capstone-dcf",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Subtract net debt from enterprise value to get ___ value.",
+   "options": [
+    "equity",
+    "asset"
+   ],
+   "answer": 0,
+   "explanation": "Equity value belongs to shareholders.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l8-r-4",
+   "concept": "capstone-read",
+   "qtype": "mcq",
+   "prompt": "Why read the statements first?",
+   "options": [
+    {
+     "text": "The model is only as good as the facts under it"
+    },
+    {
+     "text": "It is required by law",
+     "why": "Not required."
+    },
+    {
+     "text": "To skip the maths",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Good inputs, better answers.",
+   "difficulty": 1
+  }
+ ]
+}

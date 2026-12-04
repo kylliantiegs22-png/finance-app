@@ -1,0 +1,191 @@
+{
+ "id": "12.check",
+ "unit": 12,
+ "title": "Unit 12 check: Valuation and portfolios",
+ "passPct": 80,
+ "questions": [
+  {
+   "id": "u12c-01",
+   "concept": "price-vs-value",
+   "qtype": "truefalse",
+   "prompt": "True or false: price and intrinsic value are always equal.",
+   "answer": false,
+   "explanation": "Price is what the market pays. Value is your estimate.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12c-02",
+   "concept": "margin-of-safety",
+   "qtype": "numeric",
+   "prompt": "Value estimate $60, price $48. Margin of safety (percent of value)?",
+   "answer": 20.0,
+   "suffix": "%",
+   "calc": "(60 - 48) / 60 * 100",
+   "explanation": "$12 ÷ $60 = 20%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u12c-03",
+   "concept": "pe",
+   "qtype": "numeric",
+   "prompt": "Price $54, EPS $3. P/E?",
+   "answer": 18.0,
+   "calc": "54 / 3",
+   "explanation": "$54 ÷ $3 = 18.",
+   "difficulty": 2
+  },
+  {
+   "id": "u12c-04",
+   "concept": "ev-ebitda",
+   "qtype": "numeric",
+   "prompt": "Market cap $900m, debt $400m, cash $100m, EBITDA $150m. EV/EBITDA?",
+   "answer": 8.0,
+   "calc": "(900 + 400 - 100) / 150",
+   "explanation": "$1,200m ÷ $150m = 8.",
+   "difficulty": 2
+  },
+  {
+   "id": "u12c-05",
+   "concept": "gordon",
+   "qtype": "numeric",
+   "prompt": "Next dividend $2.40, required return 10%, growth 4%. Value?",
+   "answer": 40.0,
+   "tolerance": 0.01,
+   "prefix": "$",
+   "calc": "2.4 / (0.10 - 0.04)",
+   "explanation": "$2.40 ÷ 0.06 = $40.",
+   "difficulty": 2
+  },
+  {
+   "id": "u12c-06",
+   "concept": "ddm-sensitivity",
+   "qtype": "mcq",
+   "prompt": "In the Gordon model, if growth rises close to the required return, value…",
+   "options": [
+    {
+     "text": "Rises sharply"
+    },
+    {
+     "text": "Falls",
+     "why": "The denominator shrinks, so value rises."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Tiny r − g inflates value.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12c-07",
+   "concept": "fcf-forecast",
+   "qtype": "numeric",
+   "prompt": "NOPAT $120m, depreciation $30m, capex $50m, working capital up $10m. FCF?",
+   "answer": 90,
+   "prefix": "$",
+   "suffix": "m",
+   "calc": "120 + 30 - 50 - 10",
+   "explanation": "$120m + $30m − $50m − $10m = $90m.",
+   "difficulty": 2
+  },
+  {
+   "id": "u12c-08",
+   "concept": "dcf-discount",
+   "qtype": "numeric",
+   "prompt": "$242m in two years at 10%. Present value?",
+   "answer": 200.0,
+   "prefix": "$",
+   "suffix": "m",
+   "calc": "242 / 1.1^2",
+   "explanation": "$242m ÷ 1.21 = $200m.",
+   "difficulty": 2
+  },
+  {
+   "id": "u12c-09",
+   "concept": "terminal-value",
+   "qtype": "numeric",
+   "prompt": "Final FCF $60m, growth 2%, WACC 8%. Terminal value?",
+   "answer": 1020.0,
+   "tolerance": 1,
+   "prefix": "$",
+   "suffix": "m",
+   "calc": "60 * 1.02 / (0.08 - 0.02)",
+   "explanation": "$60m × 1.02 ÷ 0.06 = $1,020m.",
+   "difficulty": 2
+  },
+  {
+   "id": "u12c-10",
+   "concept": "equity-bridge",
+   "qtype": "numeric",
+   "prompt": "Enterprise value $1,800m, net debt $500m, 130m shares. Value per share?",
+   "answer": 10.0,
+   "tolerance": 0.01,
+   "prefix": "$",
+   "calc": "(1800 - 500) / 130",
+   "explanation": "$1,300m ÷ 130m = $10.",
+   "difficulty": 2
+  },
+  {
+   "id": "u12c-11",
+   "concept": "portfolio-return",
+   "qtype": "numeric",
+   "prompt": "70% shares at 8% and 30% bonds at 4%. Expected return?",
+   "answer": 6.8,
+   "tolerance": 0.01,
+   "suffix": "%",
+   "calc": "0.7 * 8 + 0.3 * 4",
+   "explanation": "5.6 + 1.2 = 6.8%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u12c-12",
+   "concept": "rebalancing",
+   "qtype": "numeric",
+   "prompt": "$90,000 shares and $60,000 bonds, target 50/50. Dollars of shares to sell?",
+   "answer": 15000.0,
+   "prefix": "$",
+   "calc": "90000 - 150000 * 0.5",
+   "explanation": "$90,000 − $75,000 = $15,000.",
+   "difficulty": 2
+  },
+  {
+   "id": "u12c-13",
+   "concept": "sharpe",
+   "qtype": "numeric",
+   "prompt": "Return 10%, risk-free 3%, volatility 14%. Sharpe ratio?",
+   "answer": 0.5,
+   "tolerance": 0.01,
+   "calc": "(10 - 3) / 14",
+   "explanation": "7 ÷ 14 = 0.5.",
+   "difficulty": 2
+  },
+  {
+   "id": "u12c-14",
+   "concept": "benchmark",
+   "qtype": "sort",
+   "prompt": "Fair or unfair comparison?",
+   "buckets": [
+    "Fair",
+    "Unfair"
+   ],
+   "items": [
+    {
+     "text": "Balanced fund vs balanced index",
+     "bucket": 0
+    },
+    {
+     "text": "Five years after fees",
+     "bucket": 0
+    },
+    {
+     "text": "Bond fund vs the share market",
+     "bucket": 1
+    },
+    {
+     "text": "One hot year",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Match the mix and the period.",
+   "difficulty": 1
+  }
+ ]
+}

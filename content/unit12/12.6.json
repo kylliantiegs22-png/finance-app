@@ -1,0 +1,328 @@
+{
+ "id": "12.6",
+ "unit": 12,
+ "title": "Asset allocation",
+ "objective": "Build a portfolio mix for a goal and time horizon",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Asset allocation",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "CFA Institute: Portfolio management",
+   "url": "https://www.cfainstitute.org/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u12l6-hook",
+    "concept": "portfolio-return",
+    "qtype": "slider",
+    "prompt": "Guess: 70% in shares expected to return 8%, 30% in bonds expected to return 4%. What is the portfolio's expected return?",
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "answer": 6.8,
+    "tolerance": 0.5,
+    "suffix": "%",
+    "calc": "0.7 * 8 + 0.3 * 4",
+    "explanation": "6.8%: weighted average.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u12l6-try-1",
+    "concept": "allocation-mix",
+    "qtype": "truefalse",
+    "prompt": "True or false: how you split money across asset types matters more than picking individual shares.",
+    "answer": true,
+    "explanation": "The mix drives most of a portfolio's risk and return.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The mix drives it",
+   "body": "Asset allocation is how you split money among [[growth assets]] (shares, property) and [[defensive assets]] (cash, bonds). Most of a portfolio's ups and downs come from this split, not from individual picks.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Growth assets",
+      "points": [
+       "Shares, property",
+       "Higher return, bigger swings"
+      ]
+     },
+     {
+      "title": "Defensive assets",
+      "points": [
+       "Cash, bonds",
+       "Steadier, lower return"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Goal and horizon",
+   "body": "Money needed in two years should be mostly defensive. Money for 20 years can be mostly growth, since there is time to recover from falls. Your comfort with losses matters too: a plan you abandon in a crash does not work.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Define the goal",
+     "Set the time horizon",
+     "Choose a mix you can hold",
+     "Review yearly"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Diversifying",
+   "body": "Mixing assets with low [[correlation]] smooths the ride, since they do not always fall together. Add global shares to Australian ones, bonds to shares. Diversification cuts risk, though it cannot remove it.",
+   "visual": {
+    "type": "stat",
+    "value": "Expected return = Σ weight × return",
+    "label": "risk falls with low correlation"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Noah's mix",
+   "body": "Noah, 30, saves for retirement. He picks **80%** shares (expected **8%**) and **20%** bonds (expected **4%**). Expected return? Compare a cautious **40/60** mix.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "80/20: 0.8 × 8 + 0.2 × 4 = **7.2%**",
+     "40/60: 0.4 × 8 + 0.6 × 4 = **5.6%**",
+     "Higher return came with bigger swings"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l6-g-1",
+    "concept": "portfolio-return",
+    "qtype": "numeric",
+    "prompt": "60% shares at 8%, 40% bonds at 4%. Expected return?",
+    "answer": 6.4,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "0.6 * 8 + 0.4 * 4",
+    "hint": "Weights times returns.",
+    "explanation": "4.8 + 1.6 = 6.4%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l6-g-2",
+    "concept": "portfolio-return",
+    "qtype": "numeric",
+    "prompt": "50% shares at 9%, 30% bonds at 4%, 20% cash at 2%. Expected return?",
+    "answer": 6.1,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "0.5 * 9 + 0.3 * 4 + 0.2 * 2",
+    "hint": "Three weights.",
+    "explanation": "4.5 + 1.2 + 0.4 = 6.1%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l6-g-3",
+    "concept": "allocation-mix",
+    "qtype": "numeric",
+    "prompt": "A $50,000 portfolio is 70% growth. Dollars in growth assets?",
+    "answer": 35000.0,
+    "prefix": "$",
+    "calc": "50000 * 0.7",
+    "hint": "Total × weight.",
+    "explanation": "70% of $50,000 = $35,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l6-g-4",
+    "concept": "alloc-horizon",
+    "qtype": "mcq",
+    "prompt": "You need a house deposit in 18 months. Which mix fits?",
+    "options": [
+     {
+      "text": "Mostly defensive"
+     },
+     {
+      "text": "Mostly shares",
+      "why": "A fall could leave you short."
+     }
+    ],
+    "answer": 0,
+    "hint": "How long can you wait?",
+    "explanation": "Short horizon, steady assets.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l6-i-1",
+    "concept": "portfolio-return",
+    "qtype": "numeric",
+    "prompt": "90% shares at 8%, 10% cash at 2%. Expected return?",
+    "answer": 7.4,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "0.9 * 8 + 0.1 * 2",
+    "explanation": "7.2 + 0.2 = 7.4%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l6-i-2",
+    "concept": "allocation-mix",
+    "qtype": "numeric",
+    "prompt": "A $120,000 portfolio is 25% defensive. Dollars in defensive assets?",
+    "answer": 30000.0,
+    "prefix": "$",
+    "calc": "120000 * 0.25",
+    "explanation": "25% of $120,000 = $30,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l6-i-3",
+    "concept": "alloc-horizon",
+    "qtype": "sort",
+    "prompt": "Growth-heavy or defensive-heavy?",
+    "buckets": [
+     "Growth-heavy",
+     "Defensive-heavy"
+    ],
+    "items": [
+     {
+      "text": "Retirement in 30 years",
+      "bucket": 0
+     },
+     {
+      "text": "Long-term wealth, can ride dips",
+      "bucket": 0
+     },
+     {
+      "text": "Deposit needed in a year",
+      "bucket": 1
+     },
+     {
+      "text": "Cannot sleep during falls",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Time and comfort decide.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Draft a mix",
+   "body": "Pick one goal, its time horizon and a growth/defensive split.",
+   "action": "Write the split and why."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "The mix drives most of risk and return.",
+    "Horizon and comfort set the split.",
+    "Low-correlation assets smooth the ride."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u12l6-r-1",
+   "concept": "portfolio-return",
+   "qtype": "numeric",
+   "prompt": "50/50 shares at 8% and bonds at 4%. Expected return?",
+   "answer": 6.0,
+   "suffix": "%",
+   "calc": "0.5 * 8 + 0.5 * 4",
+   "explanation": "4 + 2 = 6%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l6-r-2",
+   "concept": "alloc-horizon",
+   "qtype": "truefalse",
+   "prompt": "True or false: a long horizon can usually hold more growth assets.",
+   "answer": true,
+   "explanation": "Time to recover from dips.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l6-r-3",
+   "concept": "allocation-mix",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Investments that do not move together have low ___.",
+   "options": [
+    "correlation",
+    "tax"
+   ],
+   "answer": 0,
+   "explanation": "Low correlation helps diversify.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l6-r-4",
+   "concept": "allocation-mix",
+   "qtype": "mcq",
+   "prompt": "Defensive assets include…",
+   "options": [
+    {
+     "text": "Cash and bonds"
+    },
+    {
+     "text": "Shares only",
+     "why": "Growth assets."
+    },
+    {
+     "text": "Crypto",
+     "why": "Not defensive."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Steadier assets.",
+   "difficulty": 1
+  }
+ ]
+}

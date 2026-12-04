@@ -1,0 +1,323 @@
+{
+ "id": "12.1",
+ "unit": 12,
+ "title": "What valuation means",
+ "objective": "Tell price from value and name the three main approaches",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "CFA Institute: Equity valuation",
+   "url": "https://www.cfainstitute.org/"
+  },
+  {
+   "name": "MIT OpenCourseWare: Finance theory",
+   "url": "https://ocw.mit.edu/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u12l1-hook",
+    "concept": "price-vs-value",
+    "qtype": "mcq",
+    "prompt": "Guess: you buy a share at $10 that you think is worth $14. What is the $4 gap called?",
+    "options": [
+     {
+      "text": "Your estimated upside, or margin of safety"
+     },
+     {
+      "text": "Guaranteed profit",
+      "why": "Your estimate can be wrong."
+     }
+    ],
+    "answer": 0,
+    "explanation": "The gap between price and your value estimate.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u12l1-try-1",
+    "concept": "price-vs-value",
+    "qtype": "truefalse",
+    "prompt": "True or false: price and [[intrinsic value]] are always equal.",
+    "answer": false,
+    "explanation": "Price is what the market pays. Value is your estimate.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Price is not value",
+   "body": "Price is what buyers and sellers agree today. [[Intrinsic value]] is your estimate of what the business is worth from its cash flows and assets. They can differ, and your estimate may be wrong. Valuation is reasoned estimation, not prediction.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Price",
+      "points": [
+       "Market says now"
+      ]
+     },
+     {
+      "title": "Value",
+      "points": [
+       "Your estimate",
+       "Can be wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Three approaches",
+   "body": "**Relative**: compare multiples like P/E with similar companies. **Income / cash flow**: discount future dividends or free cash flow. **Asset**: add up what the business owns minus what it owes. Good analysts use more than one.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Relative: multiples",
+     "Cash flow: discount the future",
+     "Asset: what it owns minus owes"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Margin of safety",
+   "body": "Your estimate has errors. A [[margin of safety]] means buying well below value, so a wrong estimate does not sink you. The bigger the uncertainty, the larger the margin you want. It is humility, built into a price.",
+   "visual": {
+    "type": "stat",
+    "value": "Value − price",
+    "label": "= your cushion"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Isla's estimate",
+   "body": "Isla values a company at **$14** a share. It trades at **$10**. She wants a **20%** margin of safety. Does it qualify?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Gap: $14 − $10 = **$4**",
+     "Margin: 4 ÷ 14 ≈ **29%**",
+     "29% > 20%: **yes**, if her estimate is sound"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l1-g-1",
+    "concept": "margin-of-safety",
+    "qtype": "numeric",
+    "prompt": "Value estimate $50, price $40. Margin of safety (percent of value)?",
+    "answer": 20.0,
+    "suffix": "%",
+    "calc": "(50 - 40) / 50 * 100",
+    "hint": "Gap ÷ value.",
+    "explanation": "$10 ÷ $50 = 20%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l1-g-2",
+    "concept": "margin-of-safety",
+    "qtype": "numeric",
+    "prompt": "Value estimate $30, price $27. Margin (percent of value)?",
+    "answer": 10.0,
+    "suffix": "%",
+    "calc": "(30 - 27) / 30 * 100",
+    "hint": "Same method.",
+    "explanation": "$3 ÷ $30 = 10%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l1-g-3",
+    "concept": "price-vs-value",
+    "qtype": "numeric",
+    "prompt": "A share is priced at $25 and you estimate $20. Overvalued by how many dollars?",
+    "answer": 5,
+    "prefix": "$",
+    "calc": "25 - 20",
+    "hint": "Price minus value.",
+    "explanation": "$25 − $20 = $5.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l1-g-4",
+    "concept": "valuation-approaches",
+    "qtype": "mcq",
+    "prompt": "Which approach compares a company with similar ones?",
+    "options": [
+     {
+      "text": "Relative valuation"
+     },
+     {
+      "text": "Asset valuation",
+      "why": "That adds up what it owns."
+     }
+    ],
+    "answer": 0,
+    "hint": "Think P/E.",
+    "explanation": "Multiples compare companies.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l1-i-1",
+    "concept": "margin-of-safety",
+    "qtype": "numeric",
+    "prompt": "Value $80, price $60. Margin (percent of value)?",
+    "answer": 25.0,
+    "suffix": "%",
+    "calc": "(80 - 60) / 80 * 100",
+    "explanation": "$20 ÷ $80 = 25%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l1-i-2",
+    "concept": "margin-of-safety",
+    "qtype": "numeric",
+    "prompt": "Value $45, price $50. Premium to value (percent of value)?",
+    "answer": 11.111111,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "(50 - 45) / 45 * 100",
+    "explanation": "$5 ÷ $45 ≈ 11.1%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l1-i-3",
+    "concept": "valuation-approaches",
+    "qtype": "match",
+    "prompt": "Match each approach to its method.",
+    "pairs": [
+     [
+      "Relative",
+      "Compare multiples"
+     ],
+     [
+      "Cash flow",
+      "Discount future cash"
+     ],
+     [
+      "Asset",
+      "Add up what it owns, less debts"
+     ],
+     [
+      "Margin of safety",
+      "Buy below value"
+     ]
+    ],
+    "explanation": "Each approach has a different basis.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Write a view",
+   "body": "Pick a company you know. Write a value estimate in a range, and a price you would pay.",
+   "action": "Write the range and the price."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Price is not value.",
+    "Three approaches: relative, cash flow, asset.",
+    "Build in a margin of safety."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u12l1-r-1",
+   "concept": "margin-of-safety",
+   "qtype": "numeric",
+   "prompt": "Value $100, price $85. Margin?",
+   "answer": 15.0,
+   "suffix": "%",
+   "calc": "(100 - 85) / 100 * 100",
+   "explanation": "$15 ÷ $100 = 15%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l1-r-2",
+   "concept": "price-vs-value",
+   "qtype": "truefalse",
+   "prompt": "True or false: a low price always means good value.",
+   "answer": false,
+   "explanation": "It may reflect problems.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l1-r-3",
+   "concept": "valuation-approaches",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Comparing P/E across companies is ___ valuation.",
+   "options": [
+    "relative",
+    "asset"
+   ],
+   "answer": 0,
+   "explanation": "Relative valuation.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l1-r-4",
+   "concept": "margin-of-safety",
+   "qtype": "mcq",
+   "prompt": "A margin of safety protects against…",
+   "options": [
+    {
+     "text": "Errors in your estimate"
+    },
+    {
+     "text": "Dividends",
+     "why": "No."
+    },
+    {
+     "text": "Tax",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "It is a cushion.",
+   "difficulty": 1
+  }
+ ]
+}

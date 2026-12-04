@@ -1,0 +1,333 @@
+{
+ "id": "12.4",
+ "unit": 12,
+ "title": "DCF, part 1",
+ "objective": "Forecast free cash flow from the financial statements",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "CFA Institute: Free cash flow valuation",
+   "url": "https://www.cfainstitute.org/"
+  },
+  {
+   "name": "ASX: Reading company reports",
+   "url": "https://www.asx.com.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u12l4-hook",
+    "concept": "fcf-forecast",
+    "qtype": "slider",
+    "prompt": "Guess: EBIT is **$200m** and tax is **30%**. What is the profit after tax on operations?",
+    "min": 0,
+    "max": 300,
+    "step": 10,
+    "answer": 140.0,
+    "tolerance": 10,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "200 * 0.7",
+    "explanation": "$140m: EBIT × (1 − 0.30).",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u12l4-try-1",
+    "concept": "fcff",
+    "qtype": "truefalse",
+    "prompt": "True or false: [[free cash flow to the firm]] is cash available to lenders and owners after reinvestment.",
+    "answer": true,
+    "explanation": "It is what the business can pay out without starving itself.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "What a DCF needs",
+   "body": "A discounted cash flow valuation starts with forecast [[free cash flow to the firm]]. Build it from the statements: take EBIT, tax it, add back depreciation (non-cash), subtract [[capex]] and subtract any increase in working capital.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "EBIT × (1 − tax) = [[NOPAT]]",
+     "+ depreciation",
+     "− capex",
+     "− increase in working capital"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Why each step",
+   "body": "Tax is paid in cash, so subtract it. Depreciation reduced profit but left no cash, so add it back. Capex is real cash spent keeping the business going. Growth ties up working capital: more stock and receivables mean less cash.",
+   "visual": {
+    "type": "stat",
+    "value": "FCF = NOPAT + D&A − capex − ΔNWC",
+    "label": "cash left for funders"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Forecasting",
+   "body": "Forecast a few years, linking each line to sales: margin, capex as a share of sales and working capital as a share of sales. Be conservative. Forecasts fade to a stable growth rate. Write down your assumptions so you can test them.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Sound",
+      "points": [
+       "Tied to sales",
+       "Conservative",
+       "Written down"
+      ]
+     },
+     {
+      "title": "Weak",
+      "points": [
+       "Straight-line hope",
+       "No evidence"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Coast Ltd",
+   "body": "EBIT **$200m**, tax **30%**, depreciation **$40m**, capex **$60m**, working capital up **$10m**. Free cash flow?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "NOPAT: 200 × 0.7 = **$140m**",
+     "+ 40 − 60 − 10 = **−$30m**",
+     "FCF = 140 − 30 = **$110m**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l4-g-1",
+    "concept": "fcf-forecast",
+    "qtype": "numeric",
+    "prompt": "EBIT $150m, tax 30%. NOPAT?",
+    "answer": 105.0,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "150 * 0.7",
+    "hint": "EBIT × 0.70.",
+    "explanation": "$150m × 0.70 = $105m.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l4-g-2",
+    "concept": "fcf-forecast",
+    "qtype": "numeric",
+    "prompt": "NOPAT $105m, depreciation $25m, capex $40m, working capital up $5m. FCF?",
+    "answer": 85,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "105 + 25 - 40 - 5",
+    "hint": "Add back D&A, subtract capex and ΔNWC.",
+    "explanation": "$105m + $25m − $40m − $5m = $85m.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l4-g-3",
+    "concept": "nwc-change",
+    "qtype": "numeric",
+    "prompt": "Sales rise $100m and working capital runs at 10% of sales. Increase in working capital?",
+    "answer": 10.0,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "100 * 0.1",
+    "hint": "Sales rise × percentage.",
+    "explanation": "10% × $100m = $10m.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u12l4-g-4",
+    "concept": "fcf-forecast",
+    "qtype": "mcq",
+    "prompt": "Why add back depreciation?",
+    "options": [
+     {
+      "text": "It reduced profit but used no cash"
+     },
+     {
+      "text": "It is extra income",
+      "why": "It is not income."
+     }
+    ],
+    "answer": 0,
+    "hint": "Did cash leave?",
+    "explanation": "It is a non-cash charge.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l4-i-1",
+    "concept": "fcf-forecast",
+    "qtype": "numeric",
+    "prompt": "EBIT $300m, tax 30%. NOPAT?",
+    "answer": 210.0,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "300 * 0.7",
+    "explanation": "$300m × 0.70 = $210m.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l4-i-2",
+    "concept": "fcf-forecast",
+    "qtype": "numeric",
+    "prompt": "NOPAT $210m, depreciation $50m, capex $80m, working capital up $15m. FCF?",
+    "answer": 165,
+    "prefix": "$",
+    "suffix": "m",
+    "calc": "210 + 50 - 80 - 15",
+    "explanation": "$210m + $50m − $80m − $15m = $165m.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u12l4-i-3",
+    "concept": "fcff",
+    "qtype": "sort",
+    "prompt": "Add to or subtract from NOPAT?",
+    "buckets": [
+     "Add",
+     "Subtract"
+    ],
+    "items": [
+     {
+      "text": "Depreciation",
+      "bucket": 0
+     },
+     {
+      "text": "Amortisation",
+      "bucket": 0
+     },
+     {
+      "text": "Capex",
+      "bucket": 1
+     },
+     {
+      "text": "Rise in working capital",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Non-cash adds back. Cash spent subtracts.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Build one year",
+   "body": "Take a real company's latest statements. Compute one year of free cash flow using the steps.",
+   "action": "Write the FCF."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "FCF = NOPAT + D&A − capex − change in working capital.",
+    "Tie each line to sales.",
+    "Write down your assumptions."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u12l4-r-1",
+   "concept": "fcf-forecast",
+   "qtype": "numeric",
+   "prompt": "EBIT $80m, tax 30%. NOPAT?",
+   "answer": 56.0,
+   "prefix": "$",
+   "suffix": "m",
+   "calc": "80 * 0.7",
+   "explanation": "$80m × 0.70 = $56m.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l4-r-2",
+   "concept": "fcff",
+   "qtype": "truefalse",
+   "prompt": "True or false: capex is a cash outflow subtracted in the FCF.",
+   "answer": true,
+   "explanation": "Real money spent on assets.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l4-r-3",
+   "concept": "fcf-forecast",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Depreciation is a ___ charge, so add it back.",
+   "options": [
+    "non-cash",
+    "cash"
+   ],
+   "answer": 0,
+   "explanation": "No cash leaves.",
+   "difficulty": 1
+  },
+  {
+   "id": "u12l4-r-4",
+   "concept": "nwc-change",
+   "qtype": "mcq",
+   "prompt": "Faster growth usually…",
+   "options": [
+    {
+     "text": "Ties up more working capital"
+    },
+    {
+     "text": "Frees working capital",
+     "why": "Usually the reverse."
+    },
+    {
+     "text": "Has no effect",
+     "why": "It matters."
+    }
+   ],
+   "answer": 0,
+   "explanation": "More stock and receivables.",
+   "difficulty": 1
+  }
+ ]
+}
