@@ -53,5 +53,21 @@
   "cgt": "Capital gains tax: not a separate tax, but the tax on a capital gain, counted as part of your taxable income.",
   "abn": "Australian Business Number: an 11-digit number that identifies your business to other businesses and the ATO. It is free to apply for.",
   "gst": "Goods and services tax: a tax added to most prices. Registered businesses collect it and pass it to the ATO.",
-  "sole trader": "Someone who runs a business as an individual. Business income is taxed as part of your personal income."
+  "sole trader": "Someone who runs a business as an individual. Business income is taxed as part of your personal income.",
+  "super guarantee": "The employer payment, a set percentage of your ordinary earnings, that must go into your super fund on top of your pay.",
+  "preservation age": "The age from which you can usually start to access your super, once you meet a condition such as retiring. It is 60 for people born after 30 June 1964.",
+  "ordinary time earnings": "Your usual pay for your ordinary hours, which the super guarantee is worked out on. Overtime is generally not included.",
+  "payday super": "The rule that employers pay super at the same time as wages, from 1 July 2026, instead of waiting for a quarter to end.",
+  "yoursuper": "The ATO's free online tool for comparing MySuper products on fees and performance.",
+  "mysuper": "A simple, low-cost default super product that funds must offer, with limits on fees and standard features.",
+  "growth assets": "Investments like shares and property, expected to grow more over time but with bigger ups and downs.",
+  "defensive assets": "Investments like cash and bonds, expected to grow less but with smaller swings.",
+  "concessional contribution": "A before-tax super contribution, such as employer super or salary sacrifice. It is taxed in the fund, and counts towards the concessional cap.",
+  "non-concessional contribution": "An after-tax super contribution from your own money. It is not taxed again going in, and counts towards a separate cap.",
+  "contributions cap": "The most you can put into super each year with its tax benefits. Going over means extra tax.",
+  "salary sacrifice": "An agreement with your employer to send part of your pre-tax pay straight into super. It counts as a concessional contribution.",
+  "co-contribution": "Extra money the government adds to your super if you are a lower-income earner who makes an after-tax personal contribution, up to a limit.",
+  "fhss": "First Home Super Saver Scheme: lets you save for a first home by making voluntary contributions to super and later releasing them, with their earnings, for a deposit.",
+  "account-based pension": "A retirement income stream paid from your super balance. The rest stays invested, and you choose how much to draw above a yearly minimum.",
+  "age pension": "A government payment for older Australians, reduced by income and assets tests, as a safety net rather than a replacement for savings."
 }

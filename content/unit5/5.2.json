@@ -1,0 +1,293 @@
+{
+ "id": "5.2",
+ "unit": 5,
+ "title": "Getting paid super",
+ "objective": "Check your employer pays the correct rate each payday under Payday Super",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Super guarantee",
+   "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+  },
+  {
+   "name": "ATO: Payday Super",
+   "url": "https://www.ato.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u5l2-hook",
+    "concept": "super-check",
+    "qtype": "slider",
+    "prompt": "Guess: Noah earns **$2,300** a fortnight (ordinary pay). At the guarantee rate, how much super should arrive each payday?",
+    "min": 0,
+    "max": 500,
+    "step": 20,
+    "answer": 276.0,
+    "tolerance": 20,
+    "prefix": "$",
+    "calc": "2300 * 12 / 100",
+    "explanation": "$276. That is {{sgRate}} of his ordinary pay, which should show on his payslip and in his fund.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u5l2-try-1",
+    "concept": "payday-super",
+    "qtype": "truefalse",
+    "prompt": "True or false: from {{paydaySuperStart}}, employers must pay super at the same time as wages, not months later.",
+    "answer": true,
+    "explanation": "[[payday super]] means super arrives with each payday, so missing payments show up fast.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Payday Super",
+   "body": "Employers used to pay super up to a quarter after you earned it. From **{{paydaySuperStart}}**, [[payday super]] has them pay it with each payday. That makes late or missing super easier to spot, and gives your money more time to earn returns.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Old: paid every quarter",
+     "New: **paid each payday**",
+     "Faster, easier to check"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "How to check",
+   "body": "Your super is {{sgRate}} of your [[ordinary time earnings]]. Each pay, check the payslip shows it, then check your fund's app or statement to see the money arrive. Compare the dates and the amount to your own working: pay × {{sgRate}}.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Payslip shows super?",
+     "Fund shows the deposit?",
+     "Amount = pay × {{sgRate}}?"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "If it is missing or short",
+   "body": "Ask your employer first, in writing, with dates and amounts. If it is still wrong, report it to the ATO, which chases unpaid super. It is a legal debt, so asking is fair.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Ask your employer in writing",
+     "Keep payslips and statements",
+     "Report unpaid super to the ATO"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Noah's short payment",
+   "body": "Noah expects **$276** on each fortnightly payday. His fund shows **$230** for the last payday. Noah checks the gap before he raises it.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Expected: $2,300 × 12% = **$276**",
+     "Received: **$230**",
+     "Short by **$46**, so he asks his employer"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l2-g-1",
+    "concept": "super-check",
+    "qtype": "numeric",
+    "prompt": "Noah is paid $2,300 ordinary pay. Expected super at the guarantee rate?",
+    "answer": 276.0,
+    "prefix": "$",
+    "calc": "2300 * 12 / 100",
+    "hint": "12% of $2,300.",
+    "explanation": "$2,300 × 12% = $276.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l2-g-2",
+    "concept": "unpaid-super",
+    "qtype": "numeric",
+    "prompt": "His fund received $230. How much is he short?",
+    "answer": 46,
+    "prefix": "$",
+    "calc": "276 - 230",
+    "hint": "Expected minus received.",
+    "explanation": "$276 − $230 = $46.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l2-g-3",
+    "concept": "super-check",
+    "qtype": "numeric",
+    "prompt": "Over 26 fortnights, that shortfall would add up to?",
+    "answer": 1196,
+    "prefix": "$",
+    "calc": "46 * 26",
+    "hint": "Short amount × 26.",
+    "explanation": "$46 × 26 = $1,196 a year, which is worth chasing.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l2-g-4",
+    "concept": "unpaid-super",
+    "qtype": "order",
+    "prompt": "Order what Noah should do about a short payment.",
+    "items": [
+     "Check payslip and fund statement",
+     "Work out what he should have received",
+     "Write to his employer",
+     "Report to the ATO if still unpaid"
+    ],
+    "hint": "Facts first, escalation last.",
+    "explanation": "Check the facts first, then ask in writing, and escalate to the ATO if it is not fixed.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l2-i-1",
+    "concept": "super-check",
+    "qtype": "numeric",
+    "prompt": "A worker earns $1,500 a week in ordinary pay. Super per week at the guarantee rate?",
+    "answer": 180.0,
+    "prefix": "$",
+    "calc": "1500 * 12 / 100",
+    "explanation": "$1,500 × 12% = $180.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l2-i-2",
+    "concept": "super-check",
+    "qtype": "numeric",
+    "prompt": "Over a year (52 weeks), that is how much super?",
+    "answer": 9360.0,
+    "prefix": "$",
+    "calc": "1500 * 12 / 100 * 52",
+    "explanation": "$180 × 52 = $9,360.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l2-i-3",
+    "concept": "unpaid-super",
+    "qtype": "numeric",
+    "prompt": "Her fund shows only $150 a week. What is the yearly shortfall?",
+    "answer": 1560,
+    "prefix": "$",
+    "calc": "(180 - 150) * 52",
+    "explanation": "$30 × 52 = $1,560.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Do a super check",
+   "body": "Pick your most recent payday. Work out pay × {{sgRate}} and compare with the super on your payslip and your fund statement.",
+   "action": "Note **any gap**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Super is {{sgRate}} of ordinary earnings, paid on top.",
+    "Payday super means it arrives with each pay.",
+    "If it is short, ask in writing, then report to the ATO."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u5l2-r-1",
+   "concept": "super-check",
+   "qtype": "numeric",
+   "prompt": "Super at 12% on $1,000 of ordinary pay?",
+   "answer": 120.0,
+   "prefix": "$",
+   "calc": "1000 * 0.12",
+   "explanation": "$1,000 × 12% = $120.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l2-r-2",
+   "concept": "unpaid-super",
+   "qtype": "truefalse",
+   "prompt": "True or false: unpaid super is a legal debt your employer owes.",
+   "answer": true,
+   "explanation": "Employers must pay it, so asking is your right.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l2-r-3",
+   "concept": "payday-super",
+   "qtype": "mcq",
+   "prompt": "Under payday super, super is paid…",
+   "options": [
+    {
+     "text": "With each payday"
+    },
+    {
+     "text": "Once a year",
+     "why": "It is more frequent."
+    },
+    {
+     "text": "Only when you ask",
+     "why": "It is the employer's duty."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Payday super lines super up with wages.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l2-r-4",
+   "concept": "super-check",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Compare the super on your payslip with your ___ statement.",
+   "options": [
+    "fund",
+    "phone"
+   ],
+   "answer": 0,
+   "explanation": "The fund statement shows what actually arrived.",
+   "difficulty": 1
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "id": "5.6",
+ "unit": 5,
+ "title": "Boosting super",
+ "objective": "Compare salary sacrifice, personal deductible contributions, co-contribution and LISTO",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Super contributions and tax offsets",
+   "url": "https://www.ato.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Boosting your super",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u5l6-hook",
+    "concept": "salary-sacrifice",
+    "qtype": "slider",
+    "prompt": "Guess: Ravi, on a **30%** marginal rate, puts **$5,000** of pre-tax pay into super. The fund is taxed 15% on contributions. How much tax does he save in total versus taking the cash?",
+    "min": 0,
+    "max": 2000,
+    "step": 50,
+    "answer": 750.0,
+    "tolerance": 100,
+    "prefix": "$",
+    "calc": "5000 * (30 - 15) / 100",
+    "explanation": "$750. His $5,000 would be taxed at 30% ($1,500) as pay, but only at 15% ($750) in the fund. The difference is $750.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u5l6-try-1",
+    "concept": "listo",
+    "qtype": "truefalse",
+    "prompt": "True or false: some lower-income earners get a payment back from the government, called LISTO, to ease contributions tax.",
+    "answer": true,
+    "explanation": "The Low Income Super Tax Offset effectively refunds contributions tax for eligible lower-income earners, up to {{listoMax}}.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Salary sacrifice",
+   "body": "With [[salary sacrifice]], your employer sends part of your **pre-tax** pay into super. The fund taxes it at 15% instead of your marginal rate, so higher earners gain most. Your take-home pay falls, so check your budget.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Pre-tax pay → super",
+     "Fund tax {{contributionsTax}} vs your rate",
+     "Take-home pay is lower"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Personal deductible contributions",
+   "body": "You can also pay from your own money and then claim a **tax deduction** for the contribution, which turns it into a before-tax contribution. It works like salary sacrifice, but you do it yourself and tell your fund in writing so the deduction can be claimed.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Salary sacrifice",
+      "points": [
+       "Employer sends it",
+       "Taken before tax"
+      ]
+     },
+     {
+      "title": "Personal deductible",
+      "points": [
+       "You pay it",
+       "You claim a deduction"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Help for lower incomes",
+   "body": "Two schemes help lower earners. The government [[co-contribution]] adds money when you make an after-tax personal contribution, up to limits. LISTO refunds contributions tax, up to {{listoMax}} a year. Eligibility depends on income, so check the ATO before you plan around either.",
+   "visual": {
+    "type": "stat",
+    "value": "LISTO up to {{listoMax}}",
+    "label": "and co-contribution: both depend on income, check the ATO"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Ravi's $5,000",
+   "body": "Ravi, on a 30% marginal rate, salary-sacrifices **$5,000**. Compare what he gives up with what the fund receives.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Take-home falls by $5,000 × (1 − 30%) = **$3,500**",
+     "Fund receives $5,000 × (1 − 15%) = **$4,250**",
+     "Ravi gives up $3,500 to add $4,250"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l6-g-1",
+    "concept": "salary-sacrifice",
+    "qtype": "numeric",
+    "prompt": "Tax on $5,000 as normal pay at 30%?",
+    "answer": 1500.0,
+    "prefix": "$",
+    "calc": "5000 * 30 / 100",
+    "hint": "30% of $5,000.",
+    "explanation": "$5,000 × 30% = $1,500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l6-g-2",
+    "concept": "salary-sacrifice",
+    "qtype": "numeric",
+    "prompt": "Contributions tax on $5,000 going into the fund at 15%?",
+    "answer": 750.0,
+    "prefix": "$",
+    "calc": "5000 * 15 / 100",
+    "hint": "15% of $5,000.",
+    "explanation": "$5,000 × 15% = $750.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l6-g-3",
+    "concept": "salary-sacrifice",
+    "qtype": "numeric",
+    "prompt": "How much does Ravi's take-home pay fall by if he sacrifices $5,000 at 30%?",
+    "answer": 3500.0,
+    "prefix": "$",
+    "calc": "5000 * (100 - 30) / 100",
+    "hint": "Sacrifice amount less the tax saved.",
+    "explanation": "$5,000 − $1,500 tax saved = $3,500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l6-g-4",
+    "concept": "personal-deductible",
+    "qtype": "match",
+    "prompt": "Match each way of boosting super to a description.",
+    "pairs": [
+     [
+      "Salary sacrifice",
+      "Pre-tax pay via your employer"
+     ],
+     [
+      "Personal deductible",
+      "You pay, then claim a deduction"
+     ],
+     [
+      "Co-contribution",
+      "Government adds money for eligible lower earners"
+     ]
+    ],
+    "hint": "Who makes the contribution?",
+    "explanation": "Salary sacrifice goes through your employer, a personal deductible contribution is done by you, and the co-contribution is a government top-up.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l6-g-5",
+    "concept": "co-contribution",
+    "qtype": "truefalse",
+    "prompt": "True or false: the government co-contribution is paid on after-tax personal contributions from eligible lower-income earners.",
+    "answer": true,
+    "hint": "Who qualifies, and what do they put in?",
+    "explanation": "It rewards lower earners for adding their own after-tax money.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l6-i-1",
+    "concept": "salary-sacrifice",
+    "qtype": "numeric",
+    "prompt": "Saving from sacrificing $8,000 at a 37% marginal rate vs the 15% fund tax?",
+    "answer": 1760.0,
+    "prefix": "$",
+    "calc": "8000 * (37 - 15) / 100",
+    "explanation": "$8,000 × 22% = $1,760.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l6-i-2",
+    "concept": "salary-sacrifice",
+    "qtype": "numeric",
+    "prompt": "Salary sacrifice $4,000 a year: how much per fortnight (26 payments), to the nearest dollar?",
+    "answer": 153.846154,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "4000 / 26",
+    "explanation": "$4,000 ÷ 26 ≈ $154.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l6-i-3",
+    "concept": "listo",
+    "qtype": "numeric",
+    "prompt": "A worker's contributions tax is $380. LISTO refunds up to {{listoMax}}. How much does she get back if she qualifies?",
+    "answer": 380,
+    "prefix": "$",
+    "calc": "380",
+    "explanation": "LISTO refunds the contributions tax, up to the maximum, so $380 here.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Run the numbers",
+   "body": "Use the Moneysmart super calculator, or your own sums, to see the take-home and tax effect of one extra contribution. Remember the cap.",
+   "action": "Note **both** numbers."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Salary sacrifice moves pre-tax pay into super.",
+    "Personal deductible contributions need a deduction claim.",
+    "Co-contribution and LISTO help lower incomes."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u5l6-r-1",
+   "concept": "salary-sacrifice",
+   "qtype": "numeric",
+   "prompt": "Saving from $2,000 sacrificed at 30% vs 15% fund tax?",
+   "answer": 300.0,
+   "prefix": "$",
+   "calc": "2000 * (30 - 15) / 100",
+   "explanation": "$2,000 × 15% = $300.",
+   "difficulty": 2
+  },
+  {
+   "id": "u5l6-r-2",
+   "concept": "salary-sacrifice",
+   "qtype": "truefalse",
+   "prompt": "True or false: salary sacrifice leaves your take-home pay unchanged.",
+   "answer": false,
+   "explanation": "You are giving up part of your pay now for more super later.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l6-r-3",
+   "concept": "co-contribution",
+   "qtype": "mcq",
+   "prompt": "A co-contribution is…",
+   "options": [
+    {
+     "text": "Government money added to eligible lower earners' personal contributions"
+    },
+    {
+     "text": "Employer overtime",
+     "why": "Different thing."
+    },
+    {
+     "text": "A loan",
+     "why": "It is a top-up, not a loan."
+    }
+   ],
+   "answer": 0,
+   "explanation": "It tops up eligible after-tax contributions.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l6-r-4",
+   "concept": "personal-deductible",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "To claim a deduction for a personal contribution, you must tell your ___ in writing.",
+   "options": [
+    "fund",
+    "bank"
+   ],
+   "answer": 0,
+   "explanation": "Your fund must acknowledge your intention to claim a deduction.",
+   "difficulty": 1
+  }
+ ]
+}

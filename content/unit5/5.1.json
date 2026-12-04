@@ -1,0 +1,308 @@
+{
+ "id": "5.1",
+ "unit": 5,
+ "title": "What super is",
+ "objective": "Explain the super guarantee, preservation and why super is taxed concessionally",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Super guarantee",
+   "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+  },
+  {
+   "name": "ASIC Moneysmart: Super",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u5l1-hook",
+    "concept": "super-guarantee",
+    "qtype": "slider",
+    "prompt": "Guess: a worker on **$60,000** a year. How much does the employer pay into their super fund each year, on top of the salary?",
+    "min": 0,
+    "max": 12000,
+    "step": 500,
+    "answer": 7200.0,
+    "tolerance": 500,
+    "prefix": "$",
+    "calc": "60000 * 12 / 100",
+    "explanation": "$7,200. The [[super guarantee]] is {{sgRate}} of earnings, paid on top of your wages, so it is money you never see in your bank.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u5l1-try-1",
+    "concept": "super-guarantee",
+    "qtype": "truefalse",
+    "prompt": "True or false: employer super comes out of your take-home pay.",
+    "answer": false,
+    "explanation": "It is paid on top of your wages. Your payslip shows it as a separate line to your fund.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The super guarantee",
+   "body": "Super is money set aside for retirement. Employers must pay **{{sgRate}}** of most employees' ordinary earnings into a super fund. It is separate from your pay, and the fund invests it for you until you can use it.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Employer pays {{sgRate}} on top",
+     "Your fund invests it",
+     "You use it in retirement"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Locked away: preservation",
+   "body": "Super is **preserved**: you generally cannot take it out until you reach your [[preservation age]] (60 for most people today) and meet a condition, such as retiring. That lock protects it from being spent early, and it is why super grows for decades.",
+   "visual": {
+    "type": "stat",
+    "value": "Preserved until about 60+",
+    "label": "with a condition such as retiring"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Why it is taxed lightly",
+   "body": "To encourage saving, super gets **concessional** tax. Contributions from your employer are usually taxed at {{contributionsTax}} going in, and fund earnings are taxed at up to {{contributionsTax}}, which is often below a worker's own marginal rate. In retirement, pensions up to a limit are generally tax-free.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Salary",
+      "points": [
+       "Taxed at your rate",
+       "Up to {{taxRate5}} at the top"
+      ]
+     },
+     {
+      "title": "Super",
+      "points": [
+       "{{contributionsTax}} on contributions",
+       "Earnings taxed lightly"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Jess's first decade",
+   "body": "Jess, a nurse, earns **$60,000**, so **$7,200** a year goes into her fund. Assume 5% a year growth and no fees, and ignore pay rises. This is an illustration only.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "$7,200 × 10 years = **$72,000** put in",
+     "With 5% growth about **$90,560**",
+     "The growth adds around $18,560"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l1-g-1",
+    "concept": "super-guarantee",
+    "qtype": "numeric",
+    "prompt": "Super on a $60,000 salary at the guarantee rate?",
+    "answer": 7200.0,
+    "prefix": "$",
+    "calc": "60000 * 12 / 100",
+    "hint": "12% of $60,000.",
+    "explanation": "$60,000 × 12% = $7,200.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l1-g-2",
+    "concept": "super-guarantee",
+    "qtype": "numeric",
+    "prompt": "How much goes into super each month on that salary?",
+    "answer": 600.0,
+    "prefix": "$",
+    "calc": "60000 * 12 / 100 / 12",
+    "hint": "Yearly amount ÷ 12.",
+    "explanation": "$7,200 ÷ 12 = $600 a month.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l1-g-3",
+    "concept": "super-preservation",
+    "qtype": "mcq",
+    "prompt": "Who can usually take super out at age 40, with no special condition?",
+    "options": [
+     {
+      "text": "Almost no one, as it is preserved"
+     },
+     {
+      "text": "Anyone, any time",
+      "why": "Super is locked until preservation age."
+     },
+     {
+      "text": "Only high earners",
+      "why": "Rules do not depend on income."
+     }
+    ],
+    "answer": 0,
+    "hint": "What does preserved mean?",
+    "explanation": "Super is preserved until preservation age and a condition are met.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l1-g-4",
+    "concept": "super-tax",
+    "qtype": "truefalse",
+    "prompt": "True or false: super is taxed more heavily than ordinary salary for most people.",
+    "answer": false,
+    "hint": "Think of the lower tax on contributions.",
+    "explanation": "Concessional tax rates usually mean super is taxed less than a worker's marginal rate.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l1-i-1",
+    "concept": "super-guarantee",
+    "qtype": "numeric",
+    "prompt": "A worker earns $85,000. Super at the guarantee rate?",
+    "answer": 10200.0,
+    "prefix": "$",
+    "calc": "85000 * 12 / 100",
+    "explanation": "$85,000 × 12% = $10,200.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l1-i-2",
+    "concept": "super-tax",
+    "qtype": "numeric",
+    "prompt": "Contributions tax of 15% on a $7,200 contribution. How much lands in the fund?",
+    "answer": 6120.0,
+    "prefix": "$",
+    "calc": "7200 * (100 - 15) / 100",
+    "explanation": "$7,200 × 85% = $6,120.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l1-i-3",
+    "concept": "super-growth",
+    "qtype": "numeric",
+    "prompt": "Contributions of $7,200 a year for 10 years at 5% (end of each year). Balance, to the nearest $10?",
+    "answer": 90560.826256,
+    "tolerance": 10,
+    "prefix": "$",
+    "calc": "7200 * ((1.05^10 - 1) / 0.05)",
+    "explanation": "About $90,560.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Find your fund",
+   "body": "Log in to myGov, or check a payslip, to find which super fund you have and its latest balance. Student or just started work? Look for the fund name on your first payslip.",
+   "action": "Note your **fund** and **balance**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Employers pay {{sgRate}} super on top of your wages.",
+    "Super is preserved until preservation age plus a condition.",
+    "Concessional tax helps it grow over decades."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u5l1-r-1",
+   "concept": "super-guarantee",
+   "qtype": "numeric",
+   "prompt": "Super at {{sgRate}} on a $40,000 salary?",
+   "answer": 4800.0,
+   "prefix": "$",
+   "calc": "40000 * 12 / 100",
+   "explanation": "$40,000 × 12% = $4,800.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l1-r-2",
+   "concept": "super-preservation",
+   "qtype": "truefalse",
+   "prompt": "True or false: super can be withdrawn freely at any time.",
+   "answer": false,
+   "explanation": "It is preserved until you meet conditions of release.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l1-r-3",
+   "concept": "super-guarantee",
+   "qtype": "mcq",
+   "prompt": "Who pays the super guarantee?",
+   "options": [
+    {
+     "text": "Your employer"
+    },
+    {
+     "text": "You, out of take-home pay",
+     "why": "It is paid on top."
+    },
+    {
+     "text": "The ATO",
+     "why": "The ATO collects and checks."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Employers pay it on top of wages.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l1-r-4",
+   "concept": "super-tax",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Super is taxed ___ than most salaries.",
+   "options": [
+    "less",
+    "more"
+   ],
+   "answer": 0,
+   "explanation": "Concessional rates are generally lower than a marginal rate.",
+   "difficulty": 1
+  }
+ ]
+}

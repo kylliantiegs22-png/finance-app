@@ -1,0 +1,332 @@
+{
+ "id": "5.4",
+ "unit": 5,
+ "title": "Investment options",
+ "objective": "Match growth, balanced and conservative options to age and risk tolerance",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Super investment options",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "ATO: YourSuper comparison tool",
+   "url": "https://www.ato.gov.au/calculators-and-tools/super-yoursuper-comparison-tool"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u5l4-hook",
+    "concept": "option-fit",
+    "qtype": "mcq",
+    "prompt": "Mia, 25, will not touch her super for about 40 years. Which type of option does her long time horizon usually allow?",
+    "options": [
+     {
+      "text": "One with more growth assets, accepting bigger swings"
+     },
+     {
+      "text": "The most conservative option only",
+      "why": "It may give up too much growth over 40 years."
+     },
+     {
+      "text": "Whichever has the nicest name",
+      "why": "Check what is inside the option."
+     }
+    ],
+    "answer": 0,
+    "explanation": "A long time horizon can ride out bad years, so more [[growth assets]] are often a reasonable fit. It is a choice about risk, not a rule.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u5l4-try-1",
+    "concept": "super-options",
+    "qtype": "truefalse",
+    "prompt": "True or false: your super fund invests your money in the same way regardless of the option you pick.",
+    "answer": false,
+    "explanation": "Options differ in the mix of growth and [[defensive assets]], so risk and return differ.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Options are a risk dial",
+   "body": "Most funds offer options such as **growth**, **balanced** and **conservative**. They differ in how much sits in [[growth assets]] (shares, property) versus [[defensive assets]] (cash, bonds). More growth means higher expected returns and bigger swings. Names vary, so read the actual mix.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Conservative",
+      "points": [
+       "Mostly defensive",
+       "Smaller swings"
+      ]
+     },
+     {
+      "title": "Balanced",
+      "points": [
+       "A mix of both"
+      ]
+     },
+     {
+      "title": "Growth",
+      "points": [
+       "Mostly growth assets",
+       "Bigger swings"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Age and time horizon",
+   "body": "Time to retirement is the main guide. With decades to go, a bad year has time to recover. Closer to needing the money, falls hurt more. Some funds offer **lifecycle** options that shift towards safety as you age.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Decades away → growth can suit",
+     "Nearing retirement → more defensive",
+     "Lifecycle options shift for you"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Your comfort counts too",
+   "body": "Capacity matters, but so does comfort. If a 20% fall would make you sell in a panic, a calmer option may serve you better. Switching options after a crash locks in losses. Pick a mix you can hold through bad years, then leave it alone.",
+   "visual": {
+    "type": "stat",
+    "value": "Hold through bad years",
+    "label": "selling after a fall locks in the loss"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: a $100,000 balance",
+   "body": "An example only: a growth option holds about 85% growth assets, a conservative option about 30%. Suppose growth assets fall 20%. What happens on **$100,000**?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Growth: $100,000 × 85% × 20% = **$17,000** drop",
+     "Conservative: $100,000 × 30% × 20% = **$6,000** drop",
+     "Less risk means a smaller fall and slower growth"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l4-g-1",
+    "concept": "option-mix",
+    "qtype": "numeric",
+    "prompt": "In the growth option, how much of $100,000 is in growth assets (85%)?",
+    "answer": 85000.0,
+    "prefix": "$",
+    "calc": "100000 * 0.85",
+    "hint": "85% of $100,000.",
+    "explanation": "$100,000 × 85% = $85,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l4-g-2",
+    "concept": "option-mix",
+    "qtype": "numeric",
+    "prompt": "If growth assets fall 20%, what is the loss on that $85,000?",
+    "answer": 17000.0,
+    "prefix": "$",
+    "calc": "85000 * 0.2",
+    "hint": "20% of $85,000.",
+    "explanation": "$85,000 × 20% = $17,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l4-g-3",
+    "concept": "option-fit",
+    "qtype": "sort",
+    "prompt": "Sort each person by the kind of option that may fit their situation.",
+    "buckets": [
+     "More growth may suit",
+     "More defensive may suit"
+    ],
+    "items": [
+     {
+      "text": "25, many years to retirement",
+      "bucket": 0
+     },
+     {
+      "text": "35, steady job, long horizon",
+      "bucket": 0
+     },
+     {
+      "text": "63, retiring in two years",
+      "bucket": 1
+     },
+     {
+      "text": "Cannot cope with seeing a fall",
+      "bucket": 1
+     },
+     {
+      "text": "Needs the money next year",
+      "bucket": 1
+     }
+    ],
+    "hint": "How long until the money is needed?",
+    "explanation": "Long horizons and a high tolerance for swings fit growth. Short horizons and low tolerance fit more defensive options.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l4-g-4",
+    "concept": "option-fit",
+    "qtype": "truefalse",
+    "prompt": "True or false: after a market fall, switching to cash is usually a good way to protect your balance.",
+    "answer": false,
+    "hint": "When would you be selling?",
+    "explanation": "Switching after a fall locks in the loss and misses the recovery. Choose a mix you can hold.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l4-i-1",
+    "concept": "option-mix",
+    "qtype": "numeric",
+    "prompt": "A balanced option holds 60% growth assets. On $50,000, how many dollars are in growth assets?",
+    "answer": 30000.0,
+    "prefix": "$",
+    "calc": "50000 * 0.6",
+    "explanation": "$50,000 × 60% = $30,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l4-i-2",
+    "concept": "option-mix",
+    "qtype": "numeric",
+    "prompt": "If those growth assets fall 25%, how many dollars are lost?",
+    "answer": 7500.0,
+    "prefix": "$",
+    "calc": "50000 * 0.6 * 0.25",
+    "explanation": "$30,000 × 25% = $7,500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l4-i-3",
+    "concept": "option-fit",
+    "qtype": "numeric",
+    "prompt": "That $7,500 loss is what percentage of the whole $50,000 balance?",
+    "answer": 15.0,
+    "suffix": "%",
+    "calc": "7500 / 50000 * 100",
+    "explanation": "$7,500 ÷ $50,000 = 15%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Find your option",
+   "body": "Check which investment option your super is in, and read its mix of growth and defensive assets. Is it the one you chose, or the default?",
+   "action": "Note your **option** and its **growth share**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Options set your risk: more growth means bigger swings.",
+    "Time horizon is the main guide; comfort matters too.",
+    "Don't switch after a fall."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u5l4-r-1",
+   "concept": "option-mix",
+   "qtype": "numeric",
+   "prompt": "$40,000 at 70% growth assets: how much is in growth?",
+   "answer": 28000.0,
+   "prefix": "$",
+   "calc": "40000 * 0.7",
+   "explanation": "$40,000 × 70% = $28,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l4-r-2",
+   "concept": "option-fit",
+   "qtype": "truefalse",
+   "prompt": "True or false: a longer time horizon usually allows more growth assets.",
+   "answer": true,
+   "explanation": "Time lets investments recover from bad years.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l4-r-3",
+   "concept": "super-options",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Cash and bonds are ___ assets.",
+   "options": [
+    "defensive",
+    "growth"
+   ],
+   "answer": 0,
+   "explanation": "Cash and bonds are defensive: smaller swings, lower expected growth.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l4-r-4",
+   "concept": "super-options",
+   "qtype": "mcq",
+   "prompt": "What does a balanced option usually hold?",
+   "options": [
+    {
+     "text": "A mix of growth and defensive assets"
+    },
+    {
+     "text": "Only cash",
+     "why": "That is more conservative."
+    },
+    {
+     "text": "Only shares",
+     "why": "That is a growth-heavy mix."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Balanced options blend both.",
+   "difficulty": 1
+  }
+ ]
+}

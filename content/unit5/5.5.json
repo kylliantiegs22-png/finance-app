@@ -1,0 +1,345 @@
+{
+ "id": "5.5",
+ "unit": 5,
+ "title": "Contributions and caps",
+ "objective": "Tell concessional from non-concessional contributions and know the caps exist",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Key superannuation rates and thresholds",
+   "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+  },
+  {
+   "name": "ASIC Moneysmart: Super contributions",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u5l5-hook",
+    "concept": "contribution-caps",
+    "qtype": "slider",
+    "prompt": "Guess: the yearly cap on **concessional** (before-tax) super contributions is closest to…",
+    "min": 10000,
+    "max": 60000,
+    "step": 2500,
+    "answer": 32500,
+    "tolerance": 5000,
+    "prefix": "$",
+    "calc": "32500",
+    "explanation": "{{concessionalCap}}. Employer super counts towards it, so the cap is shared between you and your employer.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u5l5-try-1",
+    "concept": "concessional-contribs",
+    "qtype": "truefalse",
+    "prompt": "True or false: your employer's super guarantee payments count towards the [[concessional cap|contributions cap]].",
+    "answer": true,
+    "explanation": "Employer payments are concessional contributions, so they use up part of your yearly cap.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Two kinds of contribution",
+   "body": "A [[concessional contribution]] goes in **before tax**: employer super and salary sacrifice. A [[non-concessional contribution]] is made from **after-tax** money you already own. They have different taxes and different yearly caps.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Concessional",
+      "points": [
+       "Before tax",
+       "Employer, salary sacrifice"
+      ]
+     },
+     {
+      "title": "Non-concessional",
+      "points": [
+       "After tax",
+       "Your own savings"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The yearly caps",
+   "body": "Each year the concessional cap is {{concessionalCap}} and the non-concessional cap is {{nonConcessionalCap}} (2026-27). Both include everything put in for you. Cross a cap and you can face extra tax. The caps change from time to time, so check the ATO each 1 July.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Concessional cap: **{{concessionalCap}}**",
+     "Non-concessional cap: **{{nonConcessionalCap}}**",
+     "Check the ATO each 1 July"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Counting your room",
+   "body": "Room under the concessional cap is the cap minus what your employer already pays (and any other before-tax amounts). Only add extra if you have room. On a high salary the employer's {{sgRate}} can use up most of it.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Cap − employer super = room",
+     "Extra before-tax amounts go in the room",
+     "Stay under the cap"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Ravi's room",
+   "body": "Ravi, a young professional, earns **$100,000**. His employer pays {{sgRate}}, which is **$12,000**. How much room is left under the concessional cap?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Employer super: $100,000 × 12% = **$12,000**",
+     "Cap: **{{concessionalCap}}**",
+     "Room: $32,500 − $12,000 = **$20,500**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l5-g-1",
+    "concept": "cap-room",
+    "qtype": "numeric",
+    "prompt": "Ravi's employer pays $12,000. Room under the concessional cap?",
+    "answer": 20500,
+    "prefix": "$",
+    "calc": "32500 - 12000",
+    "hint": "Cap minus employer super.",
+    "explanation": "$32,500 − $12,000 = $20,500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l5-g-2",
+    "concept": "concessional-contribs",
+    "qtype": "numeric",
+    "prompt": "Employer super on a $100,000 salary at the guarantee rate?",
+    "answer": 12000.0,
+    "prefix": "$",
+    "calc": "100000 * 12 / 100",
+    "hint": "12% of $100,000.",
+    "explanation": "$100,000 × 12% = $12,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l5-g-3",
+    "concept": "concessional-contribs",
+    "qtype": "sort",
+    "prompt": "Sort each contribution type.",
+    "buckets": [
+     "Concessional (before tax)",
+     "Non-concessional (after tax)"
+    ],
+    "items": [
+     {
+      "text": "Employer super guarantee",
+      "bucket": 0
+     },
+     {
+      "text": "Salary sacrifice",
+      "bucket": 0
+     },
+     {
+      "text": "Transfer from your savings",
+      "bucket": 1
+     },
+     {
+      "text": "Personal contribution you do not claim",
+      "bucket": 1
+     }
+    ],
+    "hint": "Was tax already paid on the money?",
+    "explanation": "Before-tax amounts go via your employer or are claimed as a deduction. Money from your own bank account that you do not claim is after-tax.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l5-g-4",
+    "concept": "contribution-caps",
+    "qtype": "mcq",
+    "prompt": "What happens if you go over a cap?",
+    "options": [
+     {
+      "text": "You may pay extra tax"
+     },
+     {
+      "text": "Nothing happens",
+      "why": "Caps exist to limit tax benefits."
+     },
+     {
+      "text": "The extra is returned with a bonus",
+      "why": "There is no bonus."
+     }
+    ],
+    "answer": 0,
+    "hint": "Why do caps exist?",
+    "explanation": "Excess contributions can attract extra tax.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l5-g-5",
+    "concept": "non-concessional-contribs",
+    "qtype": "truefalse",
+    "prompt": "True or false: a non-concessional contribution is made from money that has already been taxed.",
+    "answer": true,
+    "hint": "Think after-tax money.",
+    "explanation": "It comes from your after-tax savings, so it is not taxed again going in.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l5-i-1",
+    "concept": "cap-room",
+    "qtype": "numeric",
+    "prompt": "A worker earns $60,000 and the employer pays 12%. Room under the concessional cap?",
+    "answer": 25300.0,
+    "prefix": "$",
+    "calc": "32500 - 60000 * 12 / 100",
+    "explanation": "$32,500 − $7,200 = $25,300.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l5-i-2",
+    "concept": "cap-room",
+    "qtype": "numeric",
+    "prompt": "A worker already put $45,000 of after-tax savings in this year. Room left under the non-concessional cap?",
+    "answer": 85000,
+    "prefix": "$",
+    "calc": "130000 - 45000",
+    "explanation": "$130,000 − $45,000 = $85,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l5-i-3",
+    "concept": "cap-room",
+    "qtype": "numeric",
+    "prompt": "Employer super is $12,000 and a worker salary-sacrifices $25,000. By how much is the cap exceeded?",
+    "answer": 4500,
+    "prefix": "$",
+    "calc": "12000 + 25000 - 32500",
+    "explanation": "$37,000 − $32,500 = $4,500 over the cap.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Check your room",
+   "body": "Add up what has gone into your super this year from all sources. Check your fund or ATO account online and compare it with the cap.",
+   "action": "Write your **room** under the cap."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Concessional is before tax; non-concessional is after tax.",
+    "Each has a yearly cap: {{concessionalCap}} and {{nonConcessionalCap}} in 2026-27.",
+    "Employer super counts towards the concessional cap."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u5l5-r-1",
+   "concept": "cap-room",
+   "qtype": "numeric",
+   "prompt": "Cap $32,500, employer super $9,000. Room?",
+   "answer": 23500,
+   "prefix": "$",
+   "calc": "32500 - 9000",
+   "explanation": "$32,500 − $9,000 = $23,500.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l5-r-2",
+   "concept": "concessional-contribs",
+   "qtype": "truefalse",
+   "prompt": "True or false: salary sacrifice is a concessional contribution.",
+   "answer": true,
+   "explanation": "It is paid from before-tax pay.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l5-r-3",
+   "concept": "non-concessional-contribs",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "After-tax contributions are called non-___.",
+   "options": [
+    "concessional",
+    "preserved"
+   ],
+   "answer": 0,
+   "explanation": "Non-concessional contributions are made from after-tax money.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l5-r-4",
+   "concept": "contribution-caps",
+   "qtype": "mcq",
+   "prompt": "Caps limit…",
+   "options": [
+    {
+     "text": "How much goes in with tax benefits each year"
+    },
+    {
+     "text": "Your salary",
+     "why": "They do not limit pay."
+    },
+    {
+     "text": "Fund fees",
+     "why": "Different thing."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Caps limit tax-favoured contributions.",
+   "difficulty": 1
+  }
+ ]
+}

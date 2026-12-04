@@ -1,0 +1,323 @@
+{
+ "id": "5.3",
+ "unit": 5,
+ "title": "Choosing a fund",
+ "objective": "Compare funds on fees, returns and insurance using the YourSuper comparison tool",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: YourSuper comparison tool",
+   "url": "https://www.ato.gov.au/calculators-and-tools/super-yoursuper-comparison-tool"
+  },
+  {
+   "name": "ASIC Moneysmart: Choosing a super fund",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u5l3-hook",
+    "concept": "super-fees",
+    "qtype": "slider",
+    "prompt": "Guess: $50,000 of super grows at 7% a year before fees for 30 years. How much more is there at the end with a **0.5%** fee than a **1.0%** fee?",
+    "min": 0,
+    "max": 80000,
+    "step": 2500,
+    "answer": 43543.749506,
+    "tolerance": 7000,
+    "prefix": "$",
+    "calc": "50000 * 1.065^30 - 50000 * 1.06^30",
+    "explanation": "About $43,500 more. A half-point fee gap compounds over decades, which is why fees matter even though they look small.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u5l3-try-1",
+    "concept": "fund-comparison",
+    "qtype": "truefalse",
+    "prompt": "True or false: the fund with the best one-year return is always the best choice.",
+    "answer": false,
+    "explanation": "One year is luck as much as skill. Look at long-term returns after fees, plus costs and cover.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "What a fund costs",
+   "body": "Funds charge **fees** from your balance: admin fees, investment fees, and sometimes insurance premiums. Unlike a bank fee you see on a bill, these quietly reduce your balance. Higher fees only help if they buy better after-fee returns, and that is not guaranteed.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Admin fee",
+     "Investment fee",
+     "Insurance premiums"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Compare using YourSuper",
+   "body": "The ATO's [[yoursuper]] tool lists [[mysuper]] products with their fees and returns side by side, so you can compare on the same basis. Look at **fees**, **long-term net returns** and the **type of investment option**. This is general information, not a recommendation of any fund.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Look at",
+      "points": [
+       "Fees",
+       "Long-term returns after fees"
+      ]
+     },
+     {
+      "title": "Also check",
+      "points": [
+       "Insurance cover",
+       "Investment option fits you"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "One account is enough",
+   "body": "Changing jobs can leave you with several funds and several sets of fees. Combining them can cut costs, but closing a fund can end its insurance, so check first. Your myGov account lists your funds.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Find all your funds in myGov",
+     "Check cover before closing one",
+     "Roll into one chosen fund"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: two funds",
+   "body": "Ana has **$50,000** and is choosing between two funds with the same investments. Fund A charges **1.0%** a year. Fund B charges **0.5%**.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "A: 1.0% × $50,000 = **$500** a year",
+     "B: 0.5% × $50,000 = **$250** a year",
+     "B saves **$250** a year, rising as the balance grows"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l3-g-1",
+    "concept": "super-fees",
+    "qtype": "numeric",
+    "prompt": "Fee of 1.0% on a $50,000 balance, per year?",
+    "answer": 500.0,
+    "prefix": "$",
+    "calc": "50000 * 0.01",
+    "hint": "1% of $50,000.",
+    "explanation": "$50,000 × 1% = $500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l3-g-2",
+    "concept": "super-fees",
+    "qtype": "numeric",
+    "prompt": "Fee of 0.5% on that balance?",
+    "answer": 250.0,
+    "prefix": "$",
+    "calc": "50000 * 0.005",
+    "hint": "Half of 1%.",
+    "explanation": "$50,000 × 0.5% = $250.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l3-g-3",
+    "concept": "fund-comparison",
+    "qtype": "mcq",
+    "prompt": "Which tool compares MySuper funds on fees and performance?",
+    "options": [
+     {
+      "text": "The ATO's YourSuper comparison tool"
+     },
+     {
+      "text": "A friend's tip",
+      "why": "Compare on data, not hearsay."
+     },
+     {
+      "text": "An advert",
+      "why": "Ads show the best side."
+     }
+    ],
+    "answer": 0,
+    "hint": "It is run by the tax office.",
+    "explanation": "YourSuper puts fees and returns side by side.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l3-g-4",
+    "concept": "multiple-funds",
+    "qtype": "mcq",
+    "prompt": "Before closing an old super account, what should you check first?",
+    "options": [
+     {
+      "text": "Whether you would lose insurance cover"
+     },
+     {
+      "text": "Nothing, just close it",
+      "why": "You may lose valuable cover."
+     },
+     {
+      "text": "The colour of the app",
+      "why": "Irrelevant."
+     }
+    ],
+    "answer": 0,
+    "hint": "What else might the account provide?",
+    "explanation": "Closing a fund can end its insurance, so check first.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l3-i-1",
+    "concept": "super-fees",
+    "qtype": "numeric",
+    "prompt": "A fund charges 0.85% on an $80,000 balance. Yearly fee, to the nearest dollar?",
+    "answer": 680.0,
+    "prefix": "$",
+    "calc": "80000 * 0.0085",
+    "explanation": "$80,000 × 0.85% = $680.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l3-i-2",
+    "concept": "super-fees",
+    "qtype": "numeric",
+    "prompt": "Two funds: 1.0% and 0.5% on an $80,000 balance. How much does the cheaper fund save in a year?",
+    "answer": 400.0,
+    "prefix": "$",
+    "calc": "80000 * 0.01 - 80000 * 0.005",
+    "explanation": "$800 − $400 = $400 a year.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l3-i-3",
+    "concept": "super-insurance",
+    "qtype": "numeric",
+    "prompt": "A fund takes $18 a month for insurance. What is that per year?",
+    "answer": 216,
+    "prefix": "$",
+    "calc": "18 * 12",
+    "explanation": "$18 × 12 = $216 a year.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Run YourSuper",
+   "body": "Find your fund's yearly fees and its long-term returns after fees. Then look it up in the ATO YourSuper tool and compare.",
+   "action": "Note one **number** you would ask your fund about."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Fees and returns compound over decades.",
+    "Compare MySuper products on YourSuper, not on ads.",
+    "Check insurance before closing a fund."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u5l3-r-1",
+   "concept": "super-fees",
+   "qtype": "numeric",
+   "prompt": "1.2% of a $30,000 balance, yearly fee?",
+   "answer": 360.0,
+   "prefix": "$",
+   "calc": "30000 * 0.012",
+   "explanation": "$30,000 × 1.2% = $360.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l3-r-2",
+   "concept": "multiple-funds",
+   "qtype": "truefalse",
+   "prompt": "True or false: several super accounts can mean paying several sets of fees.",
+   "answer": true,
+   "explanation": "Each fund charges its own fees, so duplicates cost more.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l3-r-3",
+   "concept": "fund-comparison",
+   "qtype": "mcq",
+   "prompt": "A good comparison looks at…",
+   "options": [
+    {
+     "text": "Fees, long-term returns and cover"
+    },
+    {
+     "text": "Last month's return only",
+     "why": "That is too short a window."
+    },
+    {
+     "text": "The logo",
+     "why": "Irrelevant."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Compare costs and long-term results together.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l3-r-4",
+   "concept": "super-fees",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Fund fees are taken from your ___.",
+   "options": [
+    "balance",
+    "wage"
+   ],
+   "answer": 0,
+   "explanation": "Fees reduce what the fund holds for you.",
+   "difficulty": 1
+  }
+ ]
+}

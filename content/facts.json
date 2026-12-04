@@ -231,6 +231,94 @@
         "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
       },
       "verified": "NOT RE-CHECKED: stated from general knowledge (and consistent with the $100 offset at $60,000 used in payslip60kTaxMonthly); ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site."
+    },
+    "concessionalCap": {
+      "value": 32500,
+      "display": "$32,500",
+      "label": "Concessional (before-tax) contributions cap per year",
+      "fy": "2026-27",
+      "source": {
+        "name": "Rest: Super changes from 1 July 2026",
+        "url": "https://rest.com.au/why-rest/about-rest/news/super-changes-1-july-2026"
+      },
+      "verified": "From the docs/curriculum.md figures table (cites Rest: Super changes 1 July 2026, consistent with the ATO's $270,830 maximum contribution base). ato.gov.au and rest.com.au were not re-read: the ATO returns 'Access Denied' to automated requests (2026-12-04). Re-confirm each 1 July."
+    },
+    "nonConcessionalCap": {
+      "value": 130000,
+      "display": "$130,000",
+      "label": "Non-concessional (after-tax) contributions cap per year",
+      "fy": "2026-27",
+      "source": {
+        "name": "Rest: Super changes from 1 July 2026",
+        "url": "https://rest.com.au/why-rest/about-rest/news/super-changes-1-july-2026"
+      },
+      "verified": "From the docs/curriculum.md figures table (cites Rest: Super changes 1 July 2026, consistent with the ATO's $270,830 maximum contribution base). ato.gov.au and rest.com.au were not re-read: the ATO returns 'Access Denied' to automated requests (2026-12-04). Re-confirm each 1 July."
+    },
+    "transferBalanceCap": {
+      "value": 2100000,
+      "display": "$2.1 million",
+      "label": "General transfer balance cap: most that can move into a tax-free retirement pension",
+      "fy": "2026-27",
+      "source": {
+        "name": "Rest: Super changes from 1 July 2026",
+        "url": "https://rest.com.au/why-rest/about-rest/news/super-changes-1-july-2026"
+      },
+      "verified": "From the docs/curriculum.md figures table (cites Rest: Super changes 1 July 2026, consistent with the ATO's $270,830 maximum contribution base). ato.gov.au and rest.com.au were not re-read: the ATO returns 'Access Denied' to automated requests (2026-12-04). Re-confirm each 1 July."
+    },
+    "paydaySuperStart": {
+      "value": "1 July 2026",
+      "display": "1 July 2026",
+      "label": "Payday Super starts: employers pay super with each payday",
+      "fy": "2026-27",
+      "source": {
+        "name": "ATO: Key superannuation rates and thresholds",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+      },
+      "verified": "From docs/curriculum.md figures table ('12%, paid each payday from 1 July 2026 (Payday Super)'), which cites the ATO. Not re-read on the ATO site (blocked 2026-12-04)."
+    },
+    "contributionsTax": {
+      "value": 15,
+      "display": "15%",
+      "label": "Tax on concessional contributions going into a fund (for most people)",
+      "fy": "ongoing",
+      "source": {
+        "name": "ATO: Key superannuation rates and thresholds",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+      },
+      "verified": "NOT RE-CHECKED: stated from general knowledge and not in docs/curriculum.md; ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site before relying on it."
+    },
+    "listoMax": {
+      "value": 500,
+      "display": "$500",
+      "label": "Maximum yearly Low Income Super Tax Offset (LISTO) payment",
+      "fy": "ongoing",
+      "source": {
+        "name": "ATO: Key superannuation rates and thresholds",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+      },
+      "verified": "NOT RE-CHECKED: stated from general knowledge and not in docs/curriculum.md; ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site before relying on it."
+    },
+    "fhssYearCap": {
+      "value": 15000,
+      "display": "$15,000",
+      "label": "FHSS: most voluntary contributions per year that count towards a release",
+      "fy": "ongoing",
+      "source": {
+        "name": "ATO: Key superannuation rates and thresholds",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+      },
+      "verified": "NOT RE-CHECKED: stated from general knowledge and not in docs/curriculum.md; ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site before relying on it."
+    },
+    "fhssTotalCap": {
+      "value": 50000,
+      "display": "$50,000",
+      "label": "FHSS: most voluntary contributions in total that can be released",
+      "fy": "ongoing",
+      "source": {
+        "name": "ATO: Key superannuation rates and thresholds",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+      },
+      "verified": "NOT RE-CHECKED: stated from general knowledge and not in docs/curriculum.md; ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site before relying on it."
     }
   },
   "sourceAccess": {
@@ -255,7 +343,9 @@
       "HELP debts are indexed each 1 June and repaid through the tax system once income passes a threshold (no thresholds or rates stated)",
       "GST rate (10%) and registration threshold ($75,000)",
       "Low Income Tax Offset maximum ($700)",
-      "Medicare levy surcharge: described in words, no income thresholds stated"
+      "Medicare levy surcharge: described in words, no income thresholds stated",
+      "Contributions tax (15%), LISTO maximum ($500), FHSS caps ($15,000 a year, $50,000 total)",
+      "Concessional and non-concessional caps and transfer balance cap come from the docs/curriculum.md table only"
     ]
   }
 }

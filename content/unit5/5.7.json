@@ -1,0 +1,309 @@
+{
+ "id": "5.7",
+ "unit": 5,
+ "title": "First Home Super Saver",
+ "objective": "Explain how FHSS lets you save a home deposit inside super",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: First Home Super Saver Scheme",
+   "url": "https://www.ato.gov.au/"
+  },
+  {
+   "name": "Housing Australia",
+   "url": "https://www.housingaustralia.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u5l7-hook",
+    "concept": "fhss-caps",
+    "qtype": "slider",
+    "prompt": "Guess: under the [[FHSS]], the most voluntary contributions that can later be released in total is closest to…",
+    "min": 10000,
+    "max": 100000,
+    "step": 5000,
+    "answer": 50000,
+    "tolerance": 10000,
+    "prefix": "$",
+    "calc": "50000",
+    "explanation": "{{fhssTotalCap}} in total, with up to {{fhssYearCap}} counted from each year's contributions.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u5l7-try-1",
+    "concept": "fhss-how",
+    "qtype": "truefalse",
+    "prompt": "True or false: the FHSS lets you withdraw your **employer** super guarantee to buy a first home.",
+    "answer": false,
+    "explanation": "Only your own voluntary contributions (and their earnings) can be released, not employer guarantee payments.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "How FHSS works",
+   "body": "You make extra voluntary contributions to super, before or after tax. When you buy your first home you apply to release them with their earnings for a deposit. Super's tax treatment can make this faster than saving outside.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Make voluntary contributions",
+     "Apply to release them",
+     "Use them for a first home deposit"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The limits",
+   "body": "Only **{{fhssYearCap}}** of voluntary contributions per year count, and **{{fhssTotalCap}}** in total, plus earnings. Other conditions apply, such as being a first home buyer and buying within a set time of release. Always check the ATO for current rules.",
+   "visual": {
+    "type": "stat",
+    "value": "{{fhssYearCap}} a year, {{fhssTotalCap}} total",
+    "label": "FHSS limits on contributions that count"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Trade-offs",
+   "body": "Money released is taxed at your marginal rate with a tax offset, and you must buy or build within the time limit or face tax on the money. If you change your mind, it stays locked as normal super. Compare it with other saving and with the home buyer schemes in Unit 8.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Upside",
+      "points": [
+       "Concessional tax on the way in",
+       "Faster deposit growth"
+      ]
+     },
+     {
+      "title": "Watch for",
+      "points": [
+       "Release tax",
+       "Time limits, locked if unused"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Mia's deposit",
+   "body": "Mia, a nurse, wants a deposit. She salary-sacrifices **$6,000** a year. The fund taxes contributions at 15%. Compare with saving the same pay after tax at a 30% rate.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "After-tax saving: $6,000 × 70% = **$4,200**",
+     "Into the fund: $6,000 × 85% = **$5,100**",
+     "Fund starts **$900** ahead, before release tax"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l7-g-1",
+    "concept": "fhss-caps",
+    "qtype": "numeric",
+    "prompt": "The total release limit is $50,000, with at most $15,000 counting per year. What is the fewest full years to reach $50,000?",
+    "answer": 4,
+    "suffix": " years",
+    "calc": "4",
+    "hint": "$15,000 × 3 is $45,000.",
+    "explanation": "Three years gives $45,000, so you need a fourth year: $15,000 × 4 = $60,000 would pass $50,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l7-g-2",
+    "concept": "fhss-tradeoffs",
+    "qtype": "numeric",
+    "prompt": "Mia saves $6,000 pre-tax at a 30% rate. After-tax, how much would the same pay give her to save?",
+    "answer": 4200.0,
+    "prefix": "$",
+    "calc": "6000 * (100 - 30) / 100",
+    "hint": "Take 30% off $6,000.",
+    "explanation": "$6,000 × 70% = $4,200.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l7-g-3",
+    "concept": "fhss-tradeoffs",
+    "qtype": "numeric",
+    "prompt": "The fund receives $6,000 minus 15% contributions tax. How much?",
+    "answer": 5100.0,
+    "prefix": "$",
+    "calc": "6000 * (100 - 15) / 100",
+    "hint": "Take 15% off $6,000.",
+    "explanation": "$6,000 × 85% = $5,100.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u5l7-g-4",
+    "concept": "fhss-how",
+    "qtype": "mcq",
+    "prompt": "What can be released under FHSS?",
+    "options": [
+     {
+      "text": "Your voluntary contributions and their earnings"
+     },
+     {
+      "text": "Your employer's guarantee payments",
+      "why": "Those are not releasable under FHSS."
+     },
+     {
+      "text": "Any super you like",
+      "why": "Only eligible voluntary contributions."
+     }
+    ],
+    "answer": 0,
+    "hint": "Whose money did you put in?",
+    "explanation": "The scheme releases voluntary contributions and associated earnings.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l7-i-1",
+    "concept": "fhss-tradeoffs",
+    "qtype": "numeric",
+    "prompt": "How much more does the fund start with than after-tax saving ($5,100 vs $4,200)?",
+    "answer": 900,
+    "prefix": "$",
+    "calc": "5100 - 4200",
+    "explanation": "$5,100 − $4,200 = $900.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l7-i-2",
+    "concept": "fhss-caps",
+    "qtype": "numeric",
+    "prompt": "Contributions of $12,000 a year for 4 years. How much counts towards the $50,000 limit?",
+    "answer": 48000,
+    "prefix": "$",
+    "calc": "12000 * 4",
+    "explanation": "4 × $12,000 = $48,000, still under the $50,000 limit.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u5l7-i-3",
+    "concept": "fhss-caps",
+    "qtype": "numeric",
+    "prompt": "Contributions of $20,000 a year. How much of one year counts, given the $15,000 yearly limit?",
+    "answer": 15000,
+    "prefix": "$",
+    "calc": "15000",
+    "explanation": "Only $15,000 of each year's contributions counts, so $5,000 does not.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Check eligibility",
+   "body": "Read the ATO FHSS page and the Housing Australia schemes. Write down the first rule that may stop you from using each one.",
+   "action": "Note your **first question**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "FHSS releases your voluntary contributions for a first home.",
+    "Limits: {{fhssYearCap}} a year, {{fhssTotalCap}} total.",
+    "Release is taxed and has time limits."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u5l7-r-1",
+   "concept": "fhss-tradeoffs",
+   "qtype": "numeric",
+   "prompt": "After-tax at 30%, $3,000 of pay leaves how much?",
+   "answer": 2100.0,
+   "prefix": "$",
+   "calc": "3000 * 0.7",
+   "explanation": "$3,000 × 70% = $2,100.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l7-r-2",
+   "concept": "fhss-caps",
+   "qtype": "truefalse",
+   "prompt": "True or false: FHSS has no yearly limit.",
+   "answer": false,
+   "explanation": "A yearly limit applies to contributions that count.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l7-r-3",
+   "concept": "fhss-how",
+   "qtype": "mcq",
+   "prompt": "FHSS is mainly for…",
+   "options": [
+    {
+     "text": "Saving a first home deposit"
+    },
+    {
+     "text": "Funding a holiday",
+     "why": "Not the purpose."
+    },
+    {
+     "text": "Retirement income",
+     "why": "That is not what it is for."
+    }
+   ],
+   "answer": 0,
+   "explanation": "It helps first home buyers.",
+   "difficulty": 1
+  },
+  {
+   "id": "u5l7-r-4",
+   "concept": "fhss-tradeoffs",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Released money is taxed at your ___ rate, less an offset.",
+   "options": [
+    "marginal",
+    "fixed"
+   ],
+   "answer": 0,
+   "explanation": "Release tax uses your marginal rate with an offset.",
+   "difficulty": 1
+  }
+ ]
+}
