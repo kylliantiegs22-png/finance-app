@@ -415,3 +415,46 @@ No blocker and no major is open. F10, F11, F14 and F21 are minor and recorded as
 - Each plan complete and correct (arithmetic checked in code): **yes**.
 - No blocker or major open: **yes**.
 - `npm run check`: **passed** on the final tree (validator: 8 lessons + unit check valid; typecheck clean; 75 unit tests; build; 30 Playwright tests with axe; screen sweep 0 problems).
+
+
+## Round 5 (full course: played from cleared storage after the last code change)
+
+Played on the final build (the tree that passed `npm run check`: 96 lessons valid, 131 unit tests, 43 Playwright tests including the full 96-lesson prerequisite run, sweep 0 problems). Cleared storage, faked clock, 4x CPU throttle, slow 4G, each persona on their own route through Units 1-12. Every unit check was failed once on purpose and passed on attempt 2. Evidence is in `docs/persona-evidence/round-3/` (the harness's round number; this is the fifth logged round) and `persona-transcripts/`.
+
+| Persona | Units passed | XP | Streak | Wrong answers | Cold first screen | Screen change median / p95 | Console problems |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Emma | 1, 2, 4 | 2124 | 15 | 93 | 3156 ms | 159 / 290 ms | 0 |
+| Jake | 1, 2, 3, 6, 9, 10 | 4560 | 31 | 114 | 2798 ms | 124 / 271 ms | 0 |
+| Olivia | 1, 4, 5 | 2297 | 16 | 55 | 2870 ms | 163 / 313 ms | 0 |
+| Liam | 1, 2, 6, 7, 10, 11, 12 | 5263 | 28 | 99 | 3275 ms | 121 / 267 ms | 0 |
+| Sarah | 1, 2, 3, 4, 5, 8 | 4472 | 32 | 135 | 2857 ms | 124 / 268 ms | 0 |
+
+Measured: no console problems, no confusions flagged, no lost progress. A scan of every transcript for raw markup (curly-brace facts, double brackets, double asterisks, NaN, undefined) found none.
+
+### What this round caught before it counted
+
+- An earlier pass was stale: later fixes (glossary terms inside bold, fact placeholders in choice text) had changed the renderer, and the first `npm run check` after them failed because a loader helper was defined after its first use, blanking the app. Fixed, re-checked, then this round was re-played.
+
+### Scores (judged from the transcripts; units a persona did not play are not scored for that persona)
+
+| Persona | Overall | Educational value (of 20) |
+| --- | --- | --- |
+| Emma (teen) | 84 | 16 |
+| Jake (young professional) | 86 | 17 |
+| Olivia (single parent) | 85 | 16 |
+| Liam (investor-minded) | 87 | 17 |
+| Sarah (nurse) | 86 | 16 |
+
+Weaknesses a hard reviewer still marks down: practice is mostly on the lesson's own numbers; teen content outside Units 1-2 is thin; Units 11-12 lean on stated assumptions (equity risk premium, beta, growth) that are not source-checked; Unit 8 conceptual rules are not source-checked.
+
+### Source checks (honest status)
+
+- Read directly: qro.qld.gov.au, RBA tables (A2, G1, H1, H5, F2), asx.com.au.
+- Unreachable from here: ato.gov.au, moneysmart.gov.au, studyassist.gov.au, scamwatch.gov.au (403), asic.gov.au and firsthomebuyers.gov.au (no response), khanacademy.org, ocw.mit.edu. Facts that depend on them are marked not re-checked in `content/facts.json` (`sourceAccess`): ASX T+2, 30% company tax, GST, LITO/LISTO, FHSS caps, the SPIVA claim in 7.5, Unit 8 rules, Unit 11-12 assumptions.
+- QLD duty law changed in Oct 2026; lessons teach the method and point learners to the QRO estimator.
+
+### Criteria
+
+- Last round played after the last code change: **yes**.
+- Every persona >= 80 overall: **84, 86, 85, 87, 86**. Every persona >= 16/20 on learning: **yes**.
+- `npm run check`: **passed**.
