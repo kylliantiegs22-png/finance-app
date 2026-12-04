@@ -1,0 +1,325 @@
+{
+ "id": "4.1",
+ "unit": 4,
+ "title": "How income tax works",
+ "objective": "Calculate tax on a salary using marginal rates and the tax-free threshold",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Tax rates – Australian residents",
+   "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+  },
+  {
+   "name": "ASIC Moneysmart: Tax",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u4l1-hook",
+    "concept": "marginal-rate",
+    "qtype": "slider",
+    "prompt": "Guess: a resident earns **$60,000** a year. Roughly how much income tax do they pay (before the Medicare levy and offsets)?",
+    "min": 0,
+    "max": 20000,
+    "step": 500,
+    "answer": 8520.0,
+    "tolerance": 1000,
+    "prefix": "$",
+    "calc": "(45000 - 18200) * 15 / 100 + (60000 - 45000) * 30 / 100",
+    "explanation": "About $8,520. The first {{taxFreeThreshold}} is tax-free, the next slice is taxed at {{taxRate2}} and only the rest at {{taxRate3}}. Not all of $60,000 is taxed at 30%.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u4l1-try-1",
+    "concept": "marginal-rate",
+    "qtype": "truefalse",
+    "prompt": "True or false: if a pay rise pushes you into a higher tax bracket, **all** your income is now taxed at the higher rate.",
+    "answer": false,
+    "explanation": "Only the dollars inside the new bracket are taxed at the higher rate. A pay rise never leaves you with less take-home pay.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Tax in slices",
+   "body": "Australia taxes resident income in slices. The first {{taxFreeThreshold}} is the [[tax-free threshold]]: **0%**. Income from there to {{taxTop2}} is taxed at {{taxRate2}}, up to {{taxTop3}} at {{taxRate3}}, and so on up. Each slice has its own rate.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Up to {{taxFreeThreshold}}: **0%**",
+     "{{taxFreeThreshold}} to {{taxTop2}}: **{{taxRate2}}**",
+     "{{taxTop2}} to {{taxTop3}}: **{{taxRate3}}**",
+     "Higher bands: 37%, then 45%"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Marginal vs average",
+   "body": "Your [[marginal tax rate]] is the rate on your **next** dollar. Your **average** rate is total tax ÷ total income, and it is always lower. At $60,000 the marginal rate is {{taxRate3}}, but the average is about 14%.",
+   "visual": {
+    "type": "stat",
+    "value": "Marginal {{taxRate3}}, average 14%",
+    "label": "at $60,000 a year, before Medicare and offsets"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Why a rise is always good",
+   "body": "A pay rise of $1,000 at a {{taxRate3}} marginal rate leaves you $700 richer after income tax, not $0. Moving into a higher bracket is never a reason to turn down extra work or a raise. The higher rate applies only to the dollars above the line.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Myth",
+      "points": [
+       "A raise takes me into a higher bracket and I lose money"
+      ]
+     },
+     {
+      "title": "Reality",
+      "points": [
+       "Only the extra dollars are taxed more",
+       "You still keep most of the raise"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Jordan's $60,000",
+   "body": "Jordan, a first-year electrician, earns **$60,000**. Add the slices: the tax-free band costs nothing, then {{taxRate2}} of the middle band, then {{taxRate3}} of the rest.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "$18,200 × 0% = **$0**",
+     "($45,000 − $18,200) × 15% = **$4,020**",
+     "($60,000 − $45,000) × 30% = **$4,500**",
+     "Total **$8,520**, average 14.2%"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l1-g-1",
+    "concept": "marginal-rate",
+    "qtype": "numeric",
+    "prompt": "Tax on $30,000? The first $18,200 is tax-free and the rest is taxed at the second-bracket rate.",
+    "answer": 1770.0,
+    "prefix": "$",
+    "calc": "(30000 - 18200) * 15 / 100",
+    "hint": "Taxable part: $30,000 − $18,200.",
+    "explanation": "($30,000 − $18,200) × 15% = $1,770.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l1-g-2",
+    "concept": "marginal-rate",
+    "qtype": "numeric",
+    "prompt": "Tax on $45,000, the top of the 15% band?",
+    "answer": 4020.0,
+    "prefix": "$",
+    "calc": "(45000 - 18200) * 15 / 100",
+    "hint": "Tax on the middle slice only.",
+    "explanation": "($45,000 − $18,200) × 15% = $4,020.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l1-g-3",
+    "concept": "tax-free-threshold",
+    "qtype": "mcq",
+    "prompt": "A resident earns $16,000 in a year. How much income tax do they pay on it?",
+    "options": [
+     {
+      "text": "None, it is under the tax-free threshold"
+     },
+     {
+      "text": "15% of $16,000",
+      "why": "The first $18,200 is taxed at 0%."
+     },
+     {
+      "text": "30% of $16,000",
+      "why": "That rate applies much higher up."
+     }
+    ],
+    "answer": 0,
+    "hint": "Compare $16,000 with the threshold.",
+    "explanation": "Income up to the threshold is taxed at 0%, so $16,000 is tax-free (before any other rules).",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l1-g-4",
+    "concept": "marginal-rate",
+    "qtype": "numeric",
+    "prompt": "Jordan earns a $1,000 raise at a 30% marginal rate. How much extra does Jordan keep after income tax?",
+    "answer": 700.0,
+    "prefix": "$",
+    "calc": "1000 - 1000 * 30 / 100",
+    "hint": "Take 30% off the raise.",
+    "explanation": "$1,000 − $300 of tax = $700 kept.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l1-g-5",
+    "concept": "average-tax-rate",
+    "qtype": "numeric",
+    "prompt": "Jordan's tax is $8,520 on $60,000. What is the average tax rate, to one decimal?",
+    "answer": 14.2,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "8520 / 60000 * 100",
+    "hint": "Total tax ÷ total income.",
+    "explanation": "$8,520 ÷ $60,000 = 14.2%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l1-i-1",
+    "concept": "marginal-rate",
+    "qtype": "numeric",
+    "prompt": "Priya earns $80,000. Tax on income, before Medicare and offsets?",
+    "answer": 14520.0,
+    "prefix": "$",
+    "calc": "(45000 - 18200) * 15 / 100 + (80000 - 45000) * 30 / 100",
+    "explanation": "$4,020 + ($80,000 − $45,000) × 30% = $14,520.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l1-i-2",
+    "concept": "marginal-rate",
+    "qtype": "numeric",
+    "prompt": "Priya gets a $5,000 raise. How much of it does she keep after income tax at 30%?",
+    "answer": 3500.0,
+    "prefix": "$",
+    "calc": "5000 - 5000 * 30 / 100",
+    "explanation": "$5,000 − $1,500 = $3,500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l1-i-3",
+    "concept": "average-tax-rate",
+    "qtype": "numeric",
+    "prompt": "Priya's average tax rate at $80,000 (tax $14,520), to one decimal?",
+    "answer": 18.15,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "14520 / 80000 * 100",
+    "explanation": "$14,520 ÷ $80,000 = 18.15%, so about 18.2%.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Find your slice",
+   "body": "Take your own (or a typical) yearly income, or use $50,000. Mark which bracket the **last dollar** falls in.",
+   "action": "Work out your **marginal tax rate**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Income is taxed in slices, starting with a tax-free threshold.",
+    "Marginal rate is the next dollar; average rate is lower.",
+    "A raise never leaves you worse off."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u4l1-r-1",
+   "concept": "tax-free-threshold",
+   "qtype": "numeric",
+   "prompt": "How much of a resident's first $25,000 is tax-free (use the threshold)?",
+   "answer": 18200,
+   "prefix": "$",
+   "calc": "18200",
+   "explanation": "The first $18,200 is taxed at 0%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l1-r-2",
+   "concept": "marginal-rate",
+   "qtype": "numeric",
+   "prompt": "Tax on a $10,000 slice taxed at 15%?",
+   "answer": 1500.0,
+   "prefix": "$",
+   "calc": "10000 * 0.15",
+   "explanation": "$10,000 × 15% = $1,500.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l1-r-3",
+   "concept": "average-tax-rate",
+   "qtype": "truefalse",
+   "prompt": "True or false: your average tax rate is always lower than your top marginal rate.",
+   "answer": true,
+   "explanation": "The tax-free and lower slices pull the average below the marginal rate.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l1-r-4",
+   "concept": "marginal-rate",
+   "qtype": "mcq",
+   "prompt": "Which describes the marginal tax rate?",
+   "options": [
+    {
+     "text": "The rate on your next dollar"
+    },
+    {
+     "text": "Total tax ÷ total income",
+     "why": "That is the average rate."
+    },
+    {
+     "text": "The tax-free rate",
+     "why": "It is not that."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Marginal means the rate on the extra dollar.",
+   "difficulty": 1
+  }
+ ]
+}

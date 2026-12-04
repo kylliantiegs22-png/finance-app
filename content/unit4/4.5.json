@@ -1,0 +1,310 @@
+{
+ "id": "4.5",
+ "unit": 4,
+ "title": "Lodging a tax return",
+ "objective": "Walk through myTax, pre-fill, the 31 October deadline and refunds vs debts",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Lodge your tax return",
+   "url": "https://www.ato.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Tax",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u4l5-hook",
+    "concept": "tax-return-purpose",
+    "qtype": "mcq",
+    "prompt": "Tax is withheld from your pay all year. What does your [[tax return]] do at the end?",
+    "options": [
+     {
+      "text": "Squares up what you owe against what was withheld"
+     },
+     {
+      "text": "Charges tax again from scratch",
+      "why": "The tax withheld counts towards your bill."
+     },
+     {
+      "text": "Does nothing if you have one job",
+      "why": "Most people still need to lodge."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Withholding is an estimate. The return works out the real tax and settles the difference, as a refund or a bill.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u4l5-try-1",
+    "concept": "refund-or-bill",
+    "qtype": "truefalse",
+    "prompt": "True or false: a big tax refund means you were given a bonus.",
+    "answer": false,
+    "explanation": "A refund is your own money coming back because more tax was withheld than you owed. It is not extra income.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Tax paid vs tax owed",
+   "body": "Through the year your employer withholds tax for you. At year end your return works out the tax you **really owe** from your income and deductions. Withheld more than owed? You get a **refund**. Withheld less? You get a **tax bill**.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Tax owed − tax withheld",
+     "Negative = **refund**",
+     "Positive = **bill to pay**"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "How to lodge",
+   "body": "Most people lodge through myTax in myGov. The ATO [[pre-fill]]s much of your return with income from employers and banks. Check each line, add your deductions with records, and lodge. If you lodge yourself, the usual deadline is **{{taxReturnDeadline}}**.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Open myTax in myGov",
+     "Check the pre-filled details",
+     "Add deductions you can prove",
+     "Lodge by {{taxReturnDeadline}}"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Check before you lodge",
+   "body": "Pre-fill is usually right, but not always complete. Wait until your employer has finalised your income statement, and check interest, dividends and side income. Late lodging can bring penalties, and a refund cannot arrive until you lodge.",
+   "visual": {
+    "type": "stat",
+    "value": "{{taxReturnDeadline}}",
+    "label": "usual deadline if you lodge your own return"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Noah's return",
+   "body": "Noah, a retail worker, had **$9,000** of tax withheld during the year. His return works out that he really owes **$8,200**.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Withheld: **$9,000**",
+     "Owed: **$8,200**",
+     "Refund: $9,000 − $8,200 = **$800**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l5-g-1",
+    "concept": "refund-or-bill",
+    "qtype": "numeric",
+    "prompt": "Tax owed $8,200, tax withheld $9,000. What is the refund?",
+    "answer": 800,
+    "prefix": "$",
+    "calc": "9000 - 8200",
+    "hint": "Withheld minus owed.",
+    "explanation": "$9,000 − $8,200 = $800 back to Noah.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l5-g-2",
+    "concept": "refund-or-bill",
+    "qtype": "numeric",
+    "prompt": "Ana owes $6,500 but only $5,900 was withheld. How much is her bill?",
+    "answer": 600,
+    "prefix": "$",
+    "calc": "6500 - 5900",
+    "hint": "Owed minus withheld.",
+    "explanation": "$6,500 − $5,900 = $600 to pay.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l5-g-3",
+    "concept": "lodging-steps",
+    "qtype": "order",
+    "prompt": "Put the steps of lodging online in order.",
+    "items": [
+     "Open myTax in myGov",
+     "Check the pre-filled details",
+     "Add deductions with records",
+     "Lodge and keep a copy"
+    ],
+    "hint": "Check first, lodge last.",
+    "explanation": "Start in myTax, check pre-fill, add what you can prove, then lodge and keep a copy.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l5-g-4",
+    "concept": "lodging-steps",
+    "qtype": "mcq",
+    "prompt": "What is the usual deadline if you lodge your own return?",
+    "options": [
+     {
+      "text": "{{taxReturnDeadline}}"
+     },
+     {
+      "text": "1 January",
+      "why": "That is not the usual date."
+     },
+     {
+      "text": "15 July",
+      "why": "Too early; employers are still finalising."
+     }
+    ],
+    "answer": 0,
+    "hint": "The date is in this lesson.",
+    "explanation": "Lodge your own return by {{taxReturnDeadline}}, unless you use a registered agent.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l5-i-1",
+    "concept": "refund-or-bill",
+    "qtype": "numeric",
+    "prompt": "Tax withheld $4,100, tax owed $3,650. Refund?",
+    "answer": 450,
+    "prefix": "$",
+    "calc": "4100 - 3650",
+    "explanation": "$4,100 − $3,650 = $450.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l5-i-2",
+    "concept": "refund-or-bill",
+    "qtype": "numeric",
+    "prompt": "A part-time worker had $1,200 withheld but owes $1,500. What is the bill?",
+    "answer": 300,
+    "prefix": "$",
+    "calc": "1500 - 1200",
+    "explanation": "$1,500 − $1,200 = $300.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l5-i-3",
+    "concept": "refund-or-bill",
+    "qtype": "numeric",
+    "prompt": "Noah's $800 refund as a percentage of the $9,000 withheld, to one decimal?",
+    "answer": 8.888889,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "800 / 9000 * 100",
+    "explanation": "$800 ÷ $9,000 = 8.9%. Too much was taken during the year.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Pick a lodging week",
+   "body": "Choose a date soon after 30 June to start your return. Put a reminder in your phone, and note what you need: income statements and receipts.",
+   "action": "Set the **reminder** now."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "A return squares up tax owed against tax withheld.",
+    "Withheld more than owed means a refund; less means a bill.",
+    "Lodge by {{taxReturnDeadline}} if you do it yourself."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u4l5-r-1",
+   "concept": "refund-or-bill",
+   "qtype": "numeric",
+   "prompt": "Withheld $2,000, owed $1,700. Refund?",
+   "answer": 300,
+   "prefix": "$",
+   "calc": "2000 - 1700",
+   "explanation": "$2,000 − $1,700 = $300 back.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l5-r-2",
+   "concept": "tax-return-purpose",
+   "qtype": "truefalse",
+   "prompt": "True or false: a refund is extra income you earned.",
+   "answer": false,
+   "explanation": "It is your own over-withheld tax coming back.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l5-r-3",
+   "concept": "lodging-steps",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The ATO fills part of your return in using ___.",
+   "options": [
+    "pre-fill",
+    "guesses"
+   ],
+   "answer": 0,
+   "explanation": "Pre-fill pulls in data from employers and banks.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l5-r-4",
+   "concept": "refund-or-bill",
+   "qtype": "mcq",
+   "prompt": "If less tax was withheld than you owe, you get…",
+   "options": [
+    {
+     "text": "A tax bill"
+    },
+    {
+     "text": "A refund",
+     "why": "That is when too much was withheld."
+    },
+    {
+     "text": "Nothing",
+     "why": "You owe the difference."
+    }
+   ],
+   "answer": 0,
+   "explanation": "The shortfall is a bill.",
+   "difficulty": 1
+  }
+ ]
+}

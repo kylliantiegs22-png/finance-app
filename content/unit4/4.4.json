@@ -1,0 +1,328 @@
+{
+ "id": "4.4",
+ "unit": 4,
+ "title": "Deductions",
+ "objective": "Decide whether a common expense is deductible and what records you need",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Deductions you can claim",
+   "url": "https://www.ato.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Tax",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u4l4-hook",
+    "concept": "deduction-rules",
+    "qtype": "mcq",
+    "prompt": "Which is usually **deductible** for an employee?",
+    "options": [
+     {
+      "text": "Tools your job requires that your employer did not pay for"
+     },
+     {
+      "text": "Train fares to your regular workplace",
+      "why": "Normal travel from home to work is private, not deductible."
+     },
+     {
+      "text": "Your everyday lunch",
+      "why": "Meals are a private cost."
+     }
+    ],
+    "answer": 0,
+    "explanation": "A [[deduction]] needs a link to earning your income. Tools for the job qualify; ordinary commuting and lunch do not.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u4l4-try-1",
+    "concept": "deduction-value",
+    "qtype": "truefalse",
+    "prompt": "True or false: a $100 deduction saves you $100 in tax.",
+    "answer": false,
+    "explanation": "It lowers your [[taxable income]] by $100, so it saves tax only at your marginal rate, for example 30 cents per dollar.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Three rules",
+   "body": "You can claim a work cost only if all three hold. If one fails, there is no valid claim. Private or domestic costs never qualify.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "1. Your own money, not repaid",
+     "2. Directly related to earning income",
+     "3. A record to prove it"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "What a deduction is worth",
+   "body": "A deduction lowers taxable income, so it saves your **marginal rate** times the amount. A $1,000 claim at 30% cuts tax by $300. It is a discount, never a refund of the full cost, so spending money just to claim it makes no sense.",
+   "visual": {
+    "type": "stat",
+    "value": "$1,000 × 30% = $300",
+    "label": "tax saved, not $1,000"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Keep your records",
+   "body": "Receipts, invoices, bank or card statements, and a simple log (such as work-from-home hours) are your proof. Photograph paper receipts and save them in one folder the day you buy. The ATO may ask for proof, so keep records for several years.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Photograph the receipt",
+     "Save in one folder",
+     "Log hours and purposes"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Sam's tools",
+   "body": "Sam, an apprentice mechanic on $60,000, buys **$450** of tools his employer requires and does not repay. Sam keeps the receipts. At a 30% marginal rate, what does the claim save?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Deduction: **$450**",
+     "$450 × 30% = **$135** less income tax",
+     "He still paid $450, so net cost is $315"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l4-g-1",
+    "concept": "deduction-rules",
+    "qtype": "sort",
+    "prompt": "Sort each into usually deductible or not.",
+    "buckets": [
+     "Usually deductible",
+     "Not deductible"
+    ],
+    "items": [
+     {
+      "text": "Tools your job needs, not reimbursed",
+      "bucket": 0
+     },
+     {
+      "text": "A work course related to your current job",
+      "bucket": 0
+     },
+     {
+      "text": "Commuting to your usual workplace",
+      "bucket": 1
+     },
+     {
+      "text": "Everyday clothes",
+      "bucket": 1
+     },
+     {
+      "text": "Your holiday",
+      "bucket": 1
+     }
+    ],
+    "hint": "Is it for earning income, or for your own life?",
+    "explanation": "Costs tied directly to earning your income can qualify. Private costs like commuting, normal clothes and holidays do not.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l4-g-2",
+    "concept": "deduction-value",
+    "qtype": "numeric",
+    "prompt": "A $400 deduction at a 30% marginal rate saves how much tax?",
+    "answer": 120.0,
+    "prefix": "$",
+    "calc": "400 * 30 / 100",
+    "hint": "Deduction × marginal rate.",
+    "explanation": "$400 × 30% = $120.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l4-g-3",
+    "concept": "deduction-value",
+    "qtype": "numeric",
+    "prompt": "The same $400 deduction at a 15% marginal rate saves how much?",
+    "answer": 60.0,
+    "prefix": "$",
+    "calc": "400 * 15 / 100",
+    "hint": "Same amount, lower rate.",
+    "explanation": "$400 × 15% = $60.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l4-g-4",
+    "concept": "deduction-records",
+    "qtype": "mcq",
+    "prompt": "You paid $80 for a work item but have lost the receipt and have no other record. Can you claim it?",
+    "options": [
+     {
+      "text": "Probably not, because you need proof"
+     },
+     {
+      "text": "Yes, always",
+      "why": "The ATO expects records."
+     },
+     {
+      "text": "Yes, if it is under $100",
+      "why": "There is no such blanket rule for everything."
+     }
+    ],
+    "answer": 0,
+    "hint": "Which rule is missing?",
+    "explanation": "No record usually means no valid claim. Keep proof.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l4-i-1",
+    "concept": "deduction-value",
+    "qtype": "numeric",
+    "prompt": "Priya claims $150 + $220 + $80 of work expenses at a 30% marginal rate. How much tax does it save?",
+    "answer": 135.0,
+    "prefix": "$",
+    "calc": "(150 + 220 + 80) * 30 / 100",
+    "explanation": "$450 × 30% = $135.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l4-i-2",
+    "concept": "deduction-value",
+    "qtype": "numeric",
+    "prompt": "Priya's taxable income is $60,000 before claims. After $450 of deductions, what is it?",
+    "answer": 59550,
+    "prefix": "$",
+    "calc": "60000 - 450",
+    "explanation": "$60,000 − $450 = $59,550.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l4-i-3",
+    "concept": "deduction-value",
+    "qtype": "numeric",
+    "prompt": "A $1,000 claim at a 37% marginal rate saves how much?",
+    "answer": 370.0,
+    "prefix": "$",
+    "calc": "1000 * 37 / 100",
+    "explanation": "$1,000 × 37% = $370.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Start a claims folder",
+   "body": "Create a folder in your phone for work-related receipts today. Add one photo to test it and name the folder by tax year.",
+   "action": "Save your **first** receipt."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Claim only your own, work-related costs, with proof.",
+    "A deduction saves tax at your marginal rate, not 100%.",
+    "Keep receipts and logs for several years."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u4l4-r-1",
+   "concept": "deduction-value",
+   "qtype": "numeric",
+   "prompt": "A $600 deduction at a 30% marginal rate saves?",
+   "answer": 180.0,
+   "prefix": "$",
+   "calc": "600 * 0.3",
+   "explanation": "$600 × 30% = $180.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l4-r-2",
+   "concept": "deduction-rules",
+   "qtype": "truefalse",
+   "prompt": "True or false: private costs like daily commuting are usually deductible.",
+   "answer": false,
+   "explanation": "Travel from home to your usual workplace is a private cost.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l4-r-3",
+   "concept": "deduction-records",
+   "qtype": "mcq",
+   "prompt": "What counts as a record?",
+   "options": [
+    {
+     "text": "Receipts, statements and logs"
+    },
+    {
+     "text": "Memory",
+     "why": "You need proof."
+    },
+    {
+     "text": "A guess",
+     "why": "The ATO wants evidence."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Keep documents that show what you spent and why.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l4-r-4",
+   "concept": "deduction-rules",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "You can claim only costs you paid with your ___ money.",
+   "options": [
+    "own",
+    "employer's"
+   ],
+   "answer": 0,
+   "explanation": "If your employer repaid you, there is nothing to claim.",
+   "difficulty": 1
+  }
+ ]
+}

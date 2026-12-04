@@ -1,0 +1,323 @@
+{
+ "id": "4.7",
+ "unit": 4,
+ "title": "Capital gains tax",
+ "objective": "Calculate a capital gain, including the 50% discount for assets held over 12 months",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Capital gains tax",
+   "url": "https://www.ato.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Tax on investments",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u4l7-hook",
+    "concept": "cgt-discount",
+    "qtype": "slider",
+    "prompt": "You bought shares for **$5,000** and sold them two years later for **$8,000**. At a 30% marginal rate, guess the tax on the gain.",
+    "min": 0,
+    "max": 1000,
+    "step": 50,
+    "answer": 450.0,
+    "tolerance": 100,
+    "prefix": "$",
+    "calc": "(8000 - 5000) * (100 - 50) / 100 * 30 / 100",
+    "explanation": "About $450. The gain is $3,000, but held over 12 months only half ({{cgtDiscount}}) is taxed, so $1,500 × 30% = $450.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u4l7-try-1",
+    "concept": "cgt-gain",
+    "qtype": "truefalse",
+    "prompt": "True or false: you pay [[CGT]] only when you **sell** the asset, not while you hold it.",
+    "answer": true,
+    "explanation": "Tax applies when you sell (or otherwise dispose of) the asset and make a [[capital gain]], not for gains on paper.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The gain",
+   "body": "A [[capital gain]] is the **sale price minus the [[cost base]]**. It is added to your taxable income in the year you sell and taxed at your marginal rate. Buying and selling costs usually join the cost base, shrinking the gain.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Sale price − cost base",
+     "= capital gain",
+     "Added to income in the year of sale"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The 12-month discount",
+   "body": "If you hold an asset **more than 12 months**, an individual only pays tax on **{{cgtDiscount}}** of the gain. Held less than 12 months, the full gain is taxed. Waiting a few days past 12 months can nearly halve the tax, so know your purchase date.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Held 12 months or less",
+      "points": [
+       "Full gain added to income"
+      ]
+     },
+     {
+      "title": "Held over 12 months",
+      "points": [
+       "Only {{cgtDiscount}} of gain added"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Losses and your home",
+   "body": "A **capital loss** can cancel capital gains, and unused losses carry forward to later years, but they do not reduce ordinary salary income. Your **main home** is usually exempt from CGT. Keep records of purchase dates and costs, because you need them years later.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Loss cancels gains",
+     "Unused loss carries forward",
+     "Main home usually exempt"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Tom's shares",
+   "body": "Tom, a young professional, buys shares for **$5,000** and sells for **$8,000** after 2 years. His marginal rate is 30%.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Gain: $8,000 − $5,000 = **$3,000**",
+     "Discount: $3,000 × 50% = **$1,500** counted",
+     "Tax: $1,500 × 30% = **$450**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l7-g-1",
+    "concept": "cgt-gain",
+    "qtype": "numeric",
+    "prompt": "Sale price $8,000, cost base $5,000. What is the capital gain?",
+    "answer": 3000,
+    "prefix": "$",
+    "calc": "8000 - 5000",
+    "hint": "Sale price minus cost.",
+    "explanation": "$8,000 − $5,000 = $3,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l7-g-2",
+    "concept": "cgt-discount",
+    "qtype": "numeric",
+    "prompt": "Held over 12 months, only 50% of a $3,000 gain is counted. How much is that?",
+    "answer": 1500.0,
+    "prefix": "$",
+    "calc": "3000 * 50 / 100",
+    "hint": "Half of the gain.",
+    "explanation": "$3,000 × 50% = $1,500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l7-g-3",
+    "concept": "cgt-discount",
+    "qtype": "numeric",
+    "prompt": "Tax on that $1,500 at a 30% marginal rate?",
+    "answer": 450.0,
+    "prefix": "$",
+    "calc": "1500 * 30 / 100",
+    "hint": "Counted gain × marginal rate.",
+    "explanation": "$1,500 × 30% = $450.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l7-g-4",
+    "concept": "cgt-discount",
+    "qtype": "mcq",
+    "prompt": "What would the tax have been if Tom sold after only 10 months?",
+    "options": [
+     {
+      "text": "$900 (full gain taxed at 30%)"
+     },
+     {
+      "text": "$450",
+      "why": "The discount needs more than 12 months."
+     },
+     {
+      "text": "$0",
+      "why": "A gain is still taxed."
+     }
+    ],
+    "answer": 0,
+    "hint": "No discount if held 12 months or less.",
+    "explanation": "$3,000 × 30% = $900 with no discount.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l7-i-1",
+    "concept": "cgt-gain",
+    "qtype": "numeric",
+    "prompt": "Bought for $12,000 plus $200 costs; sold for $15,500. Gain? (Cost base includes the $200.)",
+    "answer": 3300,
+    "prefix": "$",
+    "calc": "15500 - (12000 + 200)",
+    "explanation": "$15,500 − $12,200 = $3,300.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l7-i-2",
+    "concept": "cgt-discount",
+    "qtype": "numeric",
+    "prompt": "That $3,300 gain was on an asset held 3 years. How much is counted after the discount?",
+    "answer": 1650.0,
+    "prefix": "$",
+    "calc": "3300 * 50 / 100",
+    "explanation": "$3,300 × 50% = $1,650.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l7-i-3",
+    "concept": "cgt-discount",
+    "qtype": "numeric",
+    "prompt": "At a 37% marginal rate, tax on that $1,650?",
+    "answer": 610.5,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "1650 * 37 / 100",
+    "explanation": "$1,650 × 37% = $610.50.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l7-i-4",
+    "concept": "cgt-loss",
+    "qtype": "numeric",
+    "prompt": "This year Tom also sold a share at a $1,000 capital loss, in the same year as a $3,000 gain. What is his net capital gain before any discount?",
+    "answer": 2000,
+    "prefix": "$",
+    "calc": "3000 - 1000",
+    "explanation": "The loss cancels part of the gain: $3,000 − $1,000 = $2,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Record your cost base",
+   "body": "For any investment you own, write down the date you bought it, what you paid and any costs. Keep it with your tax records.",
+   "action": "Note the **12-month date** for each."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Capital gain = sale price − cost base.",
+    "Hold over 12 months and only {{cgtDiscount}} of the gain is taxed.",
+    "Losses cancel gains; your main home is usually exempt."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u4l7-r-1",
+   "concept": "cgt-gain",
+   "qtype": "numeric",
+   "prompt": "Bought for $2,000, sold for $2,900. Gain?",
+   "answer": 900,
+   "prefix": "$",
+   "calc": "2900 - 2000",
+   "explanation": "$2,900 − $2,000 = $900.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l7-r-2",
+   "concept": "cgt-discount",
+   "qtype": "truefalse",
+   "prompt": "True or false: held for 11 months, the gain gets the 50% discount.",
+   "answer": false,
+   "explanation": "You need to hold the asset more than 12 months.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l7-r-3",
+   "concept": "cgt-loss",
+   "qtype": "mcq",
+   "prompt": "What can a capital loss do?",
+   "options": [
+    {
+     "text": "Cancel capital gains, now or later"
+    },
+    {
+     "text": "Cancel your salary tax",
+     "why": "It only offsets capital gains."
+    },
+    {
+     "text": "Nothing",
+     "why": "Losses are useful for tax."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Unused losses carry forward against later gains.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l7-r-4",
+   "concept": "cgt-discount",
+   "qtype": "numeric",
+   "prompt": "A $2,000 gain, held 18 months. How much is counted after the discount?",
+   "answer": 1000.0,
+   "prefix": "$",
+   "calc": "2000 * 0.5",
+   "explanation": "$2,000 × 50% = $1,000.",
+   "difficulty": 1
+  }
+ ]
+}

@@ -23,6 +23,22 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / 'content'
 
 
+def _facts() -> dict:
+    return json.loads((CONTENT / 'facts.json').read_text())['facts']
+
+
+class _F(dict):
+    """F['taxFreeThreshold'] -> the numeric value from content/facts.json, for building calc strings."""
+    def __missing__(self, k):
+        v = _facts()[k]['value']
+        if not isinstance(v, (int, float)):
+            raise KeyError(f'fact {k} is not numeric')
+        return v
+
+
+F = _F()
+
+
 def _slug(s: str) -> str:
     return re.sub(r'[^a-z0-9-]+', '-', s.lower()).strip('-')
 

@@ -1,0 +1,180 @@
+{
+ "id": "4.check",
+ "unit": 4,
+ "title": "Unit 4 check: Tax in Australia",
+ "passPct": 80,
+ "questions": [
+  {
+   "id": "u4c-01",
+   "concept": "marginal-rate",
+   "qtype": "numeric",
+   "prompt": "Tax on $45,000 of income, before the Medicare levy and offsets?",
+   "answer": 4020.0,
+   "prefix": "$",
+   "calc": "(45000 - 18200) * 15 / 100",
+   "explanation": "($45,000 − $18,200) × 15% = $4,020.",
+   "difficulty": 2
+  },
+  {
+   "id": "u4c-02",
+   "concept": "marginal-rate",
+   "qtype": "truefalse",
+   "prompt": "True or false: a pay rise can leave you with less take-home pay because it pushes you into a higher bracket.",
+   "answer": false,
+   "explanation": "Only the extra dollars are taxed at the higher rate, so you always keep more.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4c-03",
+   "concept": "average-tax-rate",
+   "qtype": "numeric",
+   "prompt": "Tax of $8,520 on $60,000. Average tax rate, to one decimal?",
+   "answer": 14.2,
+   "tolerance": 0.1,
+   "suffix": "%",
+   "calc": "8520 / 60000 * 100",
+   "explanation": "$8,520 ÷ $60,000 = 14.2%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u4c-04",
+   "concept": "payslip-lines",
+   "qtype": "numeric",
+   "prompt": "Gross pay $2,400 a fortnight, tax withheld $380. Net pay?",
+   "answer": 2020,
+   "prefix": "$",
+   "calc": "2400 - 380",
+   "explanation": "$2,400 − $380 = $2,020.",
+   "difficulty": 2
+  },
+  {
+   "id": "u4c-05",
+   "concept": "tfn",
+   "qtype": "mcq",
+   "prompt": "Who should you give your TFN to?",
+   "options": [
+    {
+     "text": "Your employer, bank and the ATO"
+    },
+    {
+     "text": "Anyone who asks online",
+     "why": "Keep it private."
+    },
+    {
+     "text": "Nobody, ever",
+     "why": "Your employer needs it to withhold the right tax."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Share it only with trusted parties.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4c-06",
+   "concept": "medicare-levy",
+   "qtype": "numeric",
+   "prompt": "Medicare levy on $50,000 of taxable income?",
+   "answer": 1000.0,
+   "prefix": "$",
+   "calc": "50000 * 2 / 100",
+   "explanation": "$50,000 × 2% = $1,000.",
+   "difficulty": 2
+  },
+  {
+   "id": "u4c-07",
+   "concept": "deduction-rules",
+   "qtype": "mcq",
+   "prompt": "Which is usually deductible?",
+   "options": [
+    {
+     "text": "Tools your job requires, not reimbursed"
+    },
+    {
+     "text": "Daily commute to your usual workplace",
+     "why": "A private cost."
+    },
+    {
+     "text": "Everyday clothes",
+     "why": "A private cost."
+    }
+   ],
+   "answer": 0,
+   "explanation": "It needs a direct link to earning your income.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4c-08",
+   "concept": "deduction-value",
+   "qtype": "numeric",
+   "prompt": "A $600 deduction at a 30% marginal rate saves how much tax?",
+   "answer": 180.0,
+   "prefix": "$",
+   "calc": "600 * 30 / 100",
+   "explanation": "$600 × 30% = $180.",
+   "difficulty": 2
+  },
+  {
+   "id": "u4c-09",
+   "concept": "refund-or-bill",
+   "qtype": "numeric",
+   "prompt": "Tax withheld $5,200, tax owed $4,700. Refund?",
+   "answer": 500,
+   "prefix": "$",
+   "calc": "5200 - 4700",
+   "explanation": "$5,200 − $4,700 = $500 refund.",
+   "difficulty": 2
+  },
+  {
+   "id": "u4c-10",
+   "concept": "offset-vs-deduction",
+   "qtype": "sort",
+   "prompt": "Sort each by how it works.",
+   "buckets": [
+    "Cuts taxable income",
+    "Cuts the tax itself"
+   ],
+   "items": [
+    {
+     "text": "A work-related deduction",
+     "bucket": 0
+    },
+    {
+     "text": "A tax offset",
+     "bucket": 1
+    },
+    {
+     "text": "LITO",
+     "bucket": 1
+    },
+    {
+     "text": "A deductible course fee",
+     "bucket": 0
+    }
+   ],
+   "explanation": "Deductions work on income; offsets work on tax.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4c-11",
+   "concept": "cgt-discount",
+   "qtype": "numeric",
+   "prompt": "A $4,000 gain on shares held 2 years. How much is counted after the 50% discount?",
+   "answer": 2000.0,
+   "prefix": "$",
+   "calc": "4000 * 50 / 100",
+   "explanation": "$4,000 × 50% = $2,000.",
+   "difficulty": 2
+  },
+  {
+   "id": "u4c-12",
+   "concept": "debt-avalanche",
+   "qtype": "numeric",
+   "prompt": "Earlier unit: monthly interest on $3,000 at 24% a year?",
+   "answer": 60.0,
+   "prefix": "$",
+   "calc": "3000 * 0.24 / 12",
+   "explanation": "$3,000 × 24% ÷ 12 = $60.",
+   "difficulty": 2
+  }
+ ]
+}

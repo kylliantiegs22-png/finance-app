@@ -1,0 +1,339 @@
+{
+ "id": "4.6",
+ "unit": 4,
+ "title": "Offsets and rebates",
+ "objective": "Tell a deduction from an offset and show how each changes tax payable",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Tax offsets",
+   "url": "https://www.ato.gov.au/"
+  },
+  {
+   "name": "ATO: Tax rates – Australian residents",
+   "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u4l6-hook",
+    "concept": "offset-vs-deduction",
+    "qtype": "mcq",
+    "prompt": "At a 30% marginal rate, which cuts your tax more: a **$500 deduction** or a **$500 offset**?",
+    "options": [
+     {
+      "text": "The $500 offset"
+     },
+     {
+      "text": "The $500 deduction",
+      "why": "A deduction only saves 30% of $500."
+     },
+     {
+      "text": "They are identical",
+      "why": "One cuts income, the other cuts tax directly."
+     }
+    ],
+    "answer": 0,
+    "explanation": "A [[tax offset]] comes straight off the tax bill, so $500 saves $500. A $500 deduction saves $500 × 30% = $150.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u4l6-try-1",
+    "concept": "tax-offset",
+    "qtype": "truefalse",
+    "prompt": "True or false: an offset reduces your taxable income, just like a deduction.",
+    "answer": false,
+    "explanation": "An offset skips that step and reduces the **tax** itself, dollar for dollar.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Two different tools",
+   "body": "A **deduction** lowers your taxable income, so it saves your marginal rate times the amount. A [[tax offset]] lowers the tax itself, dollar for dollar. Same dollar value, but the offset is worth more: $500 of offset saves $500, while $500 of deduction saves $150 at 30%.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Deduction",
+      "points": [
+       "Cuts income first",
+       "Saves amount × rate"
+      ]
+     },
+     {
+      "title": "Offset",
+      "points": [
+       "Cuts tax directly",
+       "Saves the full amount"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The Low Income Tax Offset",
+   "body": "The [[LITO]] is an offset for lower and middle incomes, worth up to {{litoMax}}, and it reduces as income rises. You do not claim it separately: the ATO applies it when it works out your tax, and it is part of why lower earners pay little tax.",
+   "visual": {
+    "type": "stat",
+    "value": "Up to {{litoMax}}",
+    "label": "maximum LITO, applied automatically and reducing as income rises"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "A limit to know",
+   "body": "Most offsets can reduce your tax to zero but not below it. That means a tax offset cannot create a refund on its own. Check each offset on the ATO site, since eligibility rules and amounts differ and some phase out at higher incomes.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Tax before offsets",
+     "− offsets",
+     "= tax payable (never below $0 for most offsets)"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Dana's two options",
+   "body": "Dana owes **$9,000** in tax and pays a 30% marginal rate. Compare a $500 deduction with a $500 offset.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "$500 deduction",
+      "points": [
+       "Saves $500 × 30% = $150",
+       "Tax: $8,850"
+      ]
+     },
+     {
+      "title": "$500 offset",
+      "points": [
+       "Saves $500",
+       "Tax: $8,500"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l6-g-1",
+    "concept": "offset-vs-deduction",
+    "qtype": "numeric",
+    "prompt": "A $500 deduction at a 30% marginal rate saves how much tax?",
+    "answer": 150.0,
+    "prefix": "$",
+    "calc": "500 * 30 / 100",
+    "hint": "Deduction × marginal rate.",
+    "explanation": "$500 × 30% = $150.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l6-g-2",
+    "concept": "tax-offset",
+    "qtype": "numeric",
+    "prompt": "A $500 tax offset saves how much tax?",
+    "answer": 500,
+    "prefix": "$",
+    "calc": "500",
+    "hint": "It is dollar for dollar.",
+    "explanation": "An offset comes straight off the tax bill: $500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l6-g-3",
+    "concept": "offset-vs-deduction",
+    "qtype": "numeric",
+    "prompt": "Dana owes $9,000. After the $500 offset, what is her tax?",
+    "answer": 8500,
+    "prefix": "$",
+    "calc": "9000 - 500",
+    "hint": "Subtract from the tax owed.",
+    "explanation": "$9,000 − $500 = $8,500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l6-g-4",
+    "concept": "offset-vs-deduction",
+    "qtype": "sort",
+    "prompt": "Sort each by how it works.",
+    "buckets": [
+     "Cuts taxable income",
+     "Cuts the tax itself"
+    ],
+    "items": [
+     {
+      "text": "A work-related deduction",
+      "bucket": 0
+     },
+     {
+      "text": "A deductible course fee",
+      "bucket": 0
+     },
+     {
+      "text": "A tax offset",
+      "bucket": 1
+     },
+     {
+      "text": "LITO",
+      "bucket": 1
+     },
+     {
+      "text": "A rebate",
+      "bucket": 1
+     }
+    ],
+    "hint": "Before the tax calculation or after it?",
+    "explanation": "Deductions work on income before tax is worked out. Offsets and rebates work on the tax after it is worked out.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l6-i-1",
+    "concept": "offset-vs-deduction",
+    "qtype": "numeric",
+    "prompt": "A $1,200 deduction at a 37% marginal rate saves how much?",
+    "answer": 444.0,
+    "prefix": "$",
+    "calc": "1200 * 37 / 100",
+    "explanation": "$1,200 × 37% = $444.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l6-i-2",
+    "concept": "tax-offset",
+    "qtype": "numeric",
+    "prompt": "Leo's tax is $320 before offsets and he has a $450 offset. What is his tax payable, if offsets cannot take it below zero?",
+    "answer": 0,
+    "prefix": "$",
+    "calc": "0",
+    "explanation": "A non-refundable offset cannot take tax below $0. The extra $130 is lost.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l6-i-3",
+    "concept": "offset-limits",
+    "qtype": "numeric",
+    "prompt": "How much of Leo's $450 offset is wasted (tax $320)?",
+    "answer": 130,
+    "prefix": "$",
+    "calc": "450 - 320",
+    "explanation": "$450 − $320 = $130 is unused.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Find your offsets",
+   "body": "Look at the offsets section of your last tax return, or the ATO offsets page. Check which ones apply to your income.",
+   "action": "Write down **one** offset you may qualify for."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "A deduction lowers income; an offset lowers tax directly.",
+    "An offset saves its full value; a deduction saves its value × rate.",
+    "Most offsets cannot take tax below zero."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u4l6-r-1",
+   "concept": "offset-vs-deduction",
+   "qtype": "numeric",
+   "prompt": "A $200 deduction at 15% saves?",
+   "answer": 30.0,
+   "prefix": "$",
+   "calc": "200 * 0.15",
+   "explanation": "$200 × 15% = $30.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l6-r-2",
+   "concept": "tax-offset",
+   "qtype": "truefalse",
+   "prompt": "True or false: a $300 offset saves $300 tax if you have enough tax to absorb it.",
+   "answer": true,
+   "explanation": "Offsets come straight off tax, up to the amount of tax you owe.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l6-r-3",
+   "concept": "offset-vs-deduction",
+   "qtype": "mcq",
+   "prompt": "Which acts on taxable income?",
+   "options": [
+    {
+     "text": "A deduction"
+    },
+    {
+     "text": "An offset",
+     "why": "Offsets act on tax."
+    },
+    {
+     "text": "A rebate",
+     "why": "Rebates act on tax."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Deductions reduce taxable income.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l6-r-4",
+   "concept": "tax-offset",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Another word for a tax offset is a ___.",
+   "options": [
+    "rebate",
+    "bracket"
+   ],
+   "answer": 0,
+   "explanation": "Offset and rebate mean the same here.",
+   "difficulty": 1
+  }
+ ]
+}

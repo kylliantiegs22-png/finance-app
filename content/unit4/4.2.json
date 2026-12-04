@@ -1,0 +1,339 @@
+{
+ "id": "4.2",
+ "unit": 4,
+ "title": "Your payslip",
+ "objective": "Read gross pay, PAYG withholding, super and net pay; know what a TFN does",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Tax rates – Australian residents",
+   "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+  },
+  {
+   "name": "ATO: Super guarantee",
+   "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u4l2-hook",
+    "concept": "payslip-lines",
+    "qtype": "slider",
+    "prompt": "Guess: a teacher on **$60,000** is paid **$5,000** a month before tax. After tax, roughly how much lands in the bank?",
+    "min": 3500,
+    "max": 5000,
+    "step": 100,
+    "answer": 4198,
+    "tolerance": 200,
+    "prefix": "$",
+    "calc": "5000 - 802",
+    "explanation": "About $4,198. Tax of around $802 is taken out first. What reaches the bank is [[take-home pay]].",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u4l2-try-1",
+    "concept": "tfn",
+    "qtype": "truefalse",
+    "prompt": "True or false: if you don't give your employer your [[TFN]], tax is taken from your pay at a much higher rate.",
+    "answer": true,
+    "explanation": "Without a TFN your employer must withhold at the top rate. Give it on day one and it only takes a minute.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Reading the lines",
+   "body": "[[Gross pay]] is what you earn before anything comes out. [[PAYG withholding]] is tax your employer sends to the ATO for you. What is left is **net pay**. Super is paid on top, to your fund.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Gross pay: **$5,000**",
+     "Tax withheld: **− $802**",
+     "Net pay: **$4,198**",
+     "Super: $600, paid on top to your fund"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Your TFN and tax declaration",
+   "body": "Your tax file number tells the ATO which records to match. Give it to your employer, and fill in the tax-free threshold question **once**: claiming it on two jobs at the same time can leave you with a tax bill later. Keep your TFN private, like a bank PIN.",
+   "visual": {
+    "type": "stat",
+    "value": "Keep your TFN private",
+    "label": "give it to your employer, bank and the ATO only"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Check it every pay",
+   "body": "Mistakes happen. Check your hours, gross pay and tax, and that super is paid at {{sgRate}}. Errors are easier to fix early than at the end of the year.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Hours and pay rate right?",
+     "Tax in line with last pay?",
+     "Super at {{sgRate}} of earnings?"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: a teacher's pay",
+   "body": "A teacher at a school earns **$60,000** a year, paid monthly. Here is the payslip, using 2026-27 rates and rounded to the dollar.",
+   "visual": {
+    "type": "payslip",
+    "employer": "Bayside Primary School",
+    "period": "Monthly pay · 2026-27",
+    "net": 4198,
+    "rows": [
+     {
+      "label": "Salary",
+      "amount": 5000,
+      "kind": "earn"
+     },
+     {
+      "label": "Tax withheld (PAYG)",
+      "amount": 802,
+      "kind": "deduct",
+      "fact": "payslip60kTaxMonthly"
+     },
+     {
+      "label": "Employer super (to fund)",
+      "amount": 600,
+      "kind": "info",
+      "fact": "payslip60kSuperMonthly"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l2-g-1",
+    "concept": "payslip-lines",
+    "qtype": "tap",
+    "prompt": "Tap the line that is the tax your employer sent to the ATO for you.",
+    "answer": 1,
+    "hint": "It is a deduction, and not the super.",
+    "explanation": "The PAYG line is the tax withheld and sent on your behalf.",
+    "difficulty": 1,
+    "visual": {
+     "type": "payslip",
+     "employer": "Bayside Primary School",
+     "period": "Monthly pay · 2026-27",
+     "net": 4198,
+     "rows": [
+      {
+       "label": "Salary",
+       "amount": 5000,
+       "kind": "earn"
+      },
+      {
+       "label": "Tax withheld (PAYG)",
+       "amount": 802,
+       "kind": "deduct",
+       "fact": "payslip60kTaxMonthly"
+      },
+      {
+       "label": "Employer super (to fund)",
+       "amount": 600,
+       "kind": "info",
+       "fact": "payslip60kSuperMonthly"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l2-g-2",
+    "concept": "payslip-lines",
+    "qtype": "numeric",
+    "prompt": "Gross pay $5,000, tax withheld $802. What is net pay?",
+    "answer": 4198,
+    "prefix": "$",
+    "calc": "5000 - 802",
+    "hint": "Gross minus tax.",
+    "explanation": "$5,000 − $802 = $4,198.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l2-g-3",
+    "concept": "super-on-payslip",
+    "qtype": "numeric",
+    "prompt": "Super at the guarantee rate on a $5,000 monthly salary?",
+    "answer": 600.0,
+    "prefix": "$",
+    "calc": "5000 * 12 / 100",
+    "hint": "12% of $5,000.",
+    "explanation": "$5,000 × 12% = $600.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l2-g-4",
+    "concept": "payg-withholding",
+    "qtype": "mcq",
+    "prompt": "Where does withheld tax go?",
+    "options": [
+     {
+      "text": "To the ATO, counted towards your yearly tax"
+     },
+     {
+      "text": "Into your savings",
+      "why": "Withheld tax is not saved for you."
+     },
+     {
+      "text": "To your employer",
+      "why": "They only pass it on."
+     }
+    ],
+    "answer": 0,
+    "hint": "Who is the tax paid to?",
+    "explanation": "It counts toward your yearly tax bill, and your return squares it up.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l2-i-1",
+    "concept": "payslip-lines",
+    "qtype": "numeric",
+    "prompt": "A fortnightly gross of $2,300 has $350 of tax withheld. What is net pay?",
+    "answer": 1950,
+    "prefix": "$",
+    "calc": "2300 - 350",
+    "explanation": "$2,300 − $350 = $1,950.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l2-i-2",
+    "concept": "payg-withholding",
+    "qtype": "numeric",
+    "prompt": "Tax of $802 a month over a year (12 months) comes to about how much?",
+    "answer": 9624,
+    "prefix": "$",
+    "calc": "802 * 12",
+    "explanation": "$802 × 12 = $9,624, close to the $9,620 a year worked out from the tax rates.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l2-i-3",
+    "concept": "super-on-payslip",
+    "qtype": "numeric",
+    "prompt": "Super at the guarantee rate on a $3,000 monthly salary?",
+    "answer": 360.0,
+    "prefix": "$",
+    "calc": "3000 * 12 / 100",
+    "explanation": "$3,000 × 12% = $360.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Open a payslip",
+   "body": "Find a real payslip (yours or a family member's) or use a sample. Match each line to **gross**, **tax**, **super** and **net**.",
+   "action": "Check the super rate against **{{sgRate}}**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Gross pay minus withheld tax equals net pay.",
+    "Employer super is paid on top, to your fund.",
+    "Give your TFN to employers and keep it private."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u4l2-r-1",
+   "concept": "payslip-lines",
+   "qtype": "numeric",
+   "prompt": "Gross $1,800, tax $270. Net pay?",
+   "answer": 1530,
+   "prefix": "$",
+   "calc": "1800 - 270",
+   "explanation": "$1,800 − $270 = $1,530.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l2-r-2",
+   "concept": "super-on-payslip",
+   "qtype": "truefalse",
+   "prompt": "True or false: employer super comes out of your take-home pay.",
+   "answer": false,
+   "explanation": "Under the guarantee it is paid on top of your pay, not taken from it.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l2-r-3",
+   "concept": "tfn",
+   "qtype": "mcq",
+   "prompt": "Who should have your TFN?",
+   "options": [
+    {
+     "text": "Your employer, bank and the ATO"
+    },
+    {
+     "text": "Anyone who asks",
+     "why": "Keep it private."
+    },
+    {
+     "text": "Social media friends",
+     "why": "Never post it."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Share it only with trusted parties.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l2-r-4",
+   "concept": "payg-withholding",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "PAYG stands for pay as you ___.",
+   "options": [
+    "go",
+    "grow"
+   ],
+   "answer": 0,
+   "explanation": "PAYG = pay as you go.",
+   "difficulty": 1
+  }
+ ]
+}

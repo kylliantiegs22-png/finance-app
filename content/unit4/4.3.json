@@ -1,0 +1,318 @@
+{
+ "id": "4.3",
+ "unit": 4,
+ "title": "Medicare levy and surcharge",
+ "objective": "Explain the 2% levy and when the surcharge applies without private hospital cover",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Medicare levy",
+   "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+  },
+  {
+   "name": "ASIC Moneysmart: Private health insurance",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u4l3-hook",
+    "concept": "medicare-levy",
+    "qtype": "slider",
+    "prompt": "Guess: how much **Medicare levy** does someone earning **$60,000** pay in a year?",
+    "min": 0,
+    "max": 3000,
+    "step": 100,
+    "answer": 1200.0,
+    "tolerance": 200,
+    "prefix": "$",
+    "calc": "60000 * 2 / 100",
+    "explanation": "$1,200. The [[medicare levy]] is {{medicareLevy}} of taxable income, on top of income tax.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u4l3-try-1",
+    "concept": "medicare-levy",
+    "qtype": "truefalse",
+    "prompt": "True or false: the Medicare levy is part of your income tax bracket rates.",
+    "answer": false,
+    "explanation": "It is a separate {{medicareLevy}} charge on top of income tax, collected in the same return.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The levy: 2% on top",
+   "body": "The [[medicare levy]] helps fund Australia's public health system. For most residents it is **{{medicareLevy}} of taxable income**, added to the tax from the brackets. Some low-income earners pay a reduced levy or none, so check your own situation.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Income tax from brackets",
+     "+ Medicare levy ({{medicareLevy}})",
+     "= total tax before offsets"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The surcharge: a nudge",
+   "body": "The [[medicare levy surcharge]] is an extra tax on higher earners who do not hold appropriate private hospital cover. Income limits apply, and they change over time. For some people, taking out hospital cover costs less than paying the surcharge.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Has hospital cover",
+      "points": [
+       "No surcharge"
+      ]
+     },
+     {
+      "title": "No cover, income above limit",
+      "points": [
+       "Surcharge applies"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Cover is a choice, not a rule",
+   "body": "No one has to take private health cover. The surcharge is just a cost to weigh: compare the surcharge you would pay, the price of a policy and what it actually covers. For many students and lower-income earners it never applies.",
+   "visual": {
+    "type": "stat",
+    "value": "Compare, then decide",
+    "label": "surcharge vs cost of cover vs what you get"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Mia's levy",
+   "body": "Mia, a nurse on **$60,000**, pays income tax of $8,520. The {{medicareLevy}} levy adds **$1,200**, so before offsets her total is **$9,720**.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Income tax: **$8,520**",
+     "Medicare levy: $60,000 × 2% = **$1,200**",
+     "Total: **$9,720**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l3-g-1",
+    "concept": "medicare-levy",
+    "qtype": "numeric",
+    "prompt": "Medicare levy on $85,000 of taxable income?",
+    "answer": 1700.0,
+    "prefix": "$",
+    "calc": "85000 * 2 / 100",
+    "hint": "2% of $85,000.",
+    "explanation": "$85,000 × 2% = $1,700.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l3-g-2",
+    "concept": "tax-on-top",
+    "qtype": "numeric",
+    "prompt": "Mia's income tax is $8,520 and her levy is $1,200. What is the total?",
+    "answer": 9720,
+    "prefix": "$",
+    "calc": "8520 + 1200",
+    "hint": "Add the two.",
+    "explanation": "$8,520 + $1,200 = $9,720.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l3-g-3",
+    "concept": "medicare-surcharge",
+    "qtype": "mcq",
+    "prompt": "Who may owe the Medicare levy surcharge?",
+    "options": [
+     {
+      "text": "Higher earners without appropriate private hospital cover"
+     },
+     {
+      "text": "Anyone with a Medicare card",
+      "why": "Most people pay only the levy."
+     },
+     {
+      "text": "People with hospital cover",
+      "why": "Cover avoids the surcharge."
+     }
+    ],
+    "answer": 0,
+    "hint": "Which two things must be true?",
+    "explanation": "The surcharge is aimed at higher earners who skip private hospital cover.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l3-g-4",
+    "concept": "medicare-levy",
+    "qtype": "match",
+    "prompt": "Match each term to what it is.",
+    "pairs": [
+     [
+      "Medicare levy",
+      "{{medicareLevy}} of taxable income"
+     ],
+     [
+      "Surcharge",
+      "Extra tax if no hospital cover"
+     ],
+     [
+      "Income tax brackets",
+      "Slices taxed at rising rates"
+     ]
+    ],
+    "hint": "Which is flat, which is conditional?",
+    "explanation": "The levy is a flat percentage, the surcharge is a conditional extra, and the brackets are the main income tax.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l3-i-1",
+    "concept": "medicare-levy",
+    "qtype": "numeric",
+    "prompt": "Medicare levy on $72,000 of taxable income?",
+    "answer": 1440.0,
+    "prefix": "$",
+    "calc": "72000 * 2 / 100",
+    "explanation": "$72,000 × 2% = $1,440.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l3-i-2",
+    "concept": "medicare-levy",
+    "qtype": "numeric",
+    "prompt": "Mia's levy is $1,200 for the year. What is that per month?",
+    "answer": 100.0,
+    "prefix": "$",
+    "calc": "1200 / 12",
+    "explanation": "$1,200 ÷ 12 = $100 a month.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l3-i-3",
+    "concept": "tax-on-top",
+    "qtype": "numeric",
+    "prompt": "Income tax $14,520 plus levy on $80,000 (use 2%). Total before offsets?",
+    "answer": 16120.0,
+    "prefix": "$",
+    "calc": "14520 + 80000 * 2 / 100",
+    "explanation": "$14,520 + $1,600 = $16,120.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Weigh the surcharge",
+   "body": "If you earn near the surcharge limits, ask a policy provider for a hospital cover quote and check the current surcharge on the ATO site.",
+   "action": "Compare **cover cost vs surcharge**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "The levy is {{medicareLevy}} of taxable income, on top of income tax.",
+    "The surcharge hits higher earners without hospital cover.",
+    "Compare surcharge, cover cost and benefits before deciding."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u4l3-r-1",
+   "concept": "medicare-levy",
+   "qtype": "numeric",
+   "prompt": "Levy on $50,000 at 2%?",
+   "answer": 1000.0,
+   "prefix": "$",
+   "calc": "50000 * 0.02",
+   "explanation": "$50,000 × 2% = $1,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l3-r-2",
+   "concept": "medicare-surcharge",
+   "qtype": "truefalse",
+   "prompt": "True or false: the surcharge is the same as the Medicare levy.",
+   "answer": false,
+   "explanation": "The levy applies broadly. The surcharge is an extra for higher earners without cover.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l3-r-3",
+   "concept": "medicare-levy",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The Medicare levy helps fund the public ___ system.",
+   "options": [
+    "health",
+    "transport"
+   ],
+   "answer": 0,
+   "explanation": "Medicare is Australia's public health system.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l3-r-4",
+   "concept": "tax-on-top",
+   "qtype": "mcq",
+   "prompt": "The Medicare levy is…",
+   "options": [
+    {
+     "text": "Charged on top of income tax"
+    },
+    {
+     "text": "Instead of income tax",
+     "why": "You pay both."
+    },
+    {
+     "text": "Refunded in full",
+     "why": "It is a real tax."
+    }
+   ],
+   "answer": 0,
+   "explanation": "It is added to your income tax.",
+   "difficulty": 1
+  }
+ ]
+}

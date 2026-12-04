@@ -1,0 +1,333 @@
+{
+ "id": "4.8",
+ "unit": 4,
+ "title": "Side income, ABN and GST",
+ "objective": "Know when you need an ABN, when GST registration applies, and how side income is taxed",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ATO: Starting a business",
+   "url": "https://www.ato.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Side hustles and tax",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u4l8-hook",
+    "concept": "side-income-tax",
+    "qtype": "mcq",
+    "prompt": "You earn $3,000 over the year walking dogs for cash on weekends. What is true?",
+    "options": [
+     {
+      "text": "It is income and goes in your tax return"
+     },
+     {
+      "text": "Cash payments are tax-free",
+      "why": "Cash is still income."
+     },
+     {
+      "text": "It only counts above $18,200",
+      "why": "The tax-free threshold applies to your total income, so you still declare it."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Money you earn counts, however it is paid. Declare it, and the ATO works out the tax with your other income.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u4l8-try-1",
+    "concept": "gst-basics",
+    "qtype": "truefalse",
+    "prompt": "True or false: an [[ABN]] is free to apply for, and having one means you must charge [[GST]].",
+    "answer": false,
+    "explanation": "An ABN is free, but GST registration is separate. Most small businesses only need to register once they pass a turnover threshold.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Side income and your ABN",
+   "body": "Side income is taxed with your normal income at your marginal rate. A real business, such as a **[[sole trader]]**, usually needs a free [[ABN]]. Hobby income and one-off sales may not. If unsure, ask the ATO.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Side income → declare it",
+     "Real business → get an ABN",
+     "Hobby or one-off → may not need one"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Set tax aside",
+   "body": "Tax is not withheld from side-hustle earnings, so you have to save it yourself. A simple habit: set aside a share of each payment in a separate account, such as your marginal rate, and subtract business expenses you can prove before you work out what you owe.",
+   "visual": {
+    "type": "stat",
+    "value": "Set aside ~30%",
+    "label": "of profit, if your marginal rate is 30%"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "GST in plain terms",
+   "body": "[[GST]] is {{gstRate}} added to most prices. A business collects it and passes it on. You must register once turnover reaches {{gstThreshold}} a year. Below that you do not charge GST, or claim GST credits.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "GST = {{gstRate}} of the price",
+     "Register at {{gstThreshold}} turnover",
+     "Price with GST ÷ 11 = the GST inside"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Aaliyah's side hustle",
+   "body": "Aaliyah, a nurse, sells handmade candles. She earns **$8,000** in the year, spends **$1,500** on supplies, and her marginal rate is 30%.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Profit: $8,000 − $1,500 = **$6,500**",
+     "Tax to set aside: $6,500 × 30% = **$1,950**",
+     "Turnover is far below the GST threshold"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l8-g-1",
+    "concept": "side-income-tax",
+    "qtype": "numeric",
+    "prompt": "Aaliyah earns $8,000 and spends $1,500 on supplies. What is her profit?",
+    "answer": 6500,
+    "prefix": "$",
+    "calc": "8000 - 1500",
+    "hint": "Income minus expenses.",
+    "explanation": "$8,000 − $1,500 = $6,500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l8-g-2",
+    "concept": "set-aside",
+    "qtype": "numeric",
+    "prompt": "At a 30% marginal rate, how much should she set aside from $6,500 profit?",
+    "answer": 1950.0,
+    "prefix": "$",
+    "calc": "6500 * 30 / 100",
+    "hint": "Profit × rate.",
+    "explanation": "$6,500 × 30% = $1,950.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l8-g-3",
+    "concept": "gst-basics",
+    "qtype": "numeric",
+    "prompt": "A price of $220 includes {{gstRate}} GST. How much of it is GST? (Divide by 11.)",
+    "answer": 20.0,
+    "prefix": "$",
+    "calc": "220 / 11",
+    "hint": "GST is one-eleventh of the total.",
+    "explanation": "$220 ÷ 11 = $20 is GST, so the price before GST is $200.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l8-g-4",
+    "concept": "abn-basics",
+    "qtype": "mcq",
+    "prompt": "When do you generally need an ABN?",
+    "options": [
+     {
+      "text": "When you run a business, such as a sole trader"
+     },
+     {
+      "text": "When you get a pay slip from your job",
+      "why": "Employees do not need one for that."
+     },
+     {
+      "text": "Never",
+      "why": "Businesses use them."
+     }
+    ],
+    "answer": 0,
+    "hint": "Is it business or a job?",
+    "explanation": "An ABN identifies your business. Employment income does not need one.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u4l8-g-5",
+    "concept": "side-income-tax",
+    "qtype": "sort",
+    "prompt": "Sort each by whether it looks like business income (which may need an ABN).",
+    "buckets": [
+     "Business-style income",
+     "Not business income"
+    ],
+    "items": [
+     {
+      "text": "Weekend dog-walking fees",
+      "bucket": 0
+     },
+     {
+      "text": "Candles you sell regularly",
+      "bucket": 0
+     },
+     {
+      "text": "Your job pay slip",
+      "bucket": 1
+     },
+     {
+      "text": "Selling your old couch",
+      "bucket": 1
+     },
+     {
+      "text": "Freelance design work",
+      "bucket": 0
+     }
+    ],
+    "hint": "Is it regular work for payment?",
+    "explanation": "Regular work done for payment looks like a business. A job is employment, and selling your own used items is not a business.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l8-i-1",
+    "concept": "gst-basics",
+    "qtype": "numeric",
+    "prompt": "A tradie's price before GST is $450. With {{gstRate}} GST added, what does the customer pay?",
+    "answer": 495.0,
+    "prefix": "$",
+    "calc": "450 * (100 + 10) / 100",
+    "explanation": "$450 + $45 GST = $495.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l8-i-2",
+    "concept": "side-income-tax",
+    "qtype": "numeric",
+    "prompt": "Sam earns $12,000 from side work and has $2,000 of expenses. At 30%, tax to set aside?",
+    "answer": 3000.0,
+    "prefix": "$",
+    "calc": "(12000 - 2000) * 30 / 100",
+    "explanation": "$10,000 profit × 30% = $3,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u4l8-i-3",
+    "concept": "gst-basics",
+    "qtype": "numeric",
+    "prompt": "A business has $60,000 turnover. How far below the {{gstThreshold}} GST threshold is that?",
+    "answer": 15000,
+    "prefix": "$",
+    "calc": "75000 - 60000",
+    "explanation": "$75,000 − $60,000 = $15,000 below, so registration is not yet required.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Plan the tax",
+   "body": "If you earn anything on the side, open a separate savings account and name it \"tax\". Move a share of every payment into it.",
+   "action": "Pick the **percentage** you will set aside."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Side income is taxed with your normal income.",
+    "You may need an ABN for a real business; GST registration comes later.",
+    "Set tax aside yourself, because none is withheld."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u4l8-r-1",
+   "concept": "gst-basics",
+   "qtype": "numeric",
+   "prompt": "$110 including GST: how much is GST? (÷ 11)",
+   "answer": 10.0,
+   "prefix": "$",
+   "calc": "110 / 11",
+   "explanation": "$110 ÷ 11 = $10.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l8-r-2",
+   "concept": "side-income-tax",
+   "qtype": "truefalse",
+   "prompt": "True or false: cash side income does not need to be declared.",
+   "answer": false,
+   "explanation": "All income counts, however it is paid.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l8-r-3",
+   "concept": "abn-basics",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "An ABN is ___ to apply for.",
+   "options": [
+    "free",
+    "costly"
+   ],
+   "answer": 0,
+   "explanation": "Applying for an ABN is free on the official site.",
+   "difficulty": 1
+  },
+  {
+   "id": "u4l8-r-4",
+   "concept": "set-aside",
+   "qtype": "numeric",
+   "prompt": "Profit $4,000 at a 15% marginal rate. Tax to set aside?",
+   "answer": 600.0,
+   "prefix": "$",
+   "calc": "4000 * 0.15",
+   "explanation": "$4,000 × 15% = $600.",
+   "difficulty": 1
+  }
+ ]
+}

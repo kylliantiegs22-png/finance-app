@@ -88,6 +88,149 @@
         "url": "https://ndh.org.au/"
       },
       "verified": "Read on ndh.org.au 2026-12-04: 'CALL 1800 007 007' and 'It's always free and confidential.'"
+    },
+    "taxRate2": {
+      "value": 15,
+      "display": "15%",
+      "label": "Tax rate on income above the tax-free threshold up to the next bracket",
+      "fy": "2026-27",
+      "source": {
+        "name": "ATO: Tax rates – Australian residents",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+      },
+      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+    },
+    "taxTop2": {
+      "value": 45000,
+      "display": "$45,000",
+      "label": "Top of the 15% bracket",
+      "fy": "2026-27",
+      "source": {
+        "name": "ATO: Tax rates – Australian residents",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+      },
+      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+    },
+    "taxRate3": {
+      "value": 30,
+      "display": "30%",
+      "label": "Tax rate for the third bracket",
+      "fy": "2026-27",
+      "source": {
+        "name": "ATO: Tax rates – Australian residents",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+      },
+      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+    },
+    "taxTop3": {
+      "value": 135000,
+      "display": "$135,000",
+      "label": "Top of the 30% bracket",
+      "fy": "2026-27",
+      "source": {
+        "name": "ATO: Tax rates – Australian residents",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+      },
+      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+    },
+    "taxRate4": {
+      "value": 37,
+      "display": "37%",
+      "label": "Tax rate for the fourth bracket",
+      "fy": "2026-27",
+      "source": {
+        "name": "ATO: Tax rates – Australian residents",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+      },
+      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+    },
+    "taxTop4": {
+      "value": 190000,
+      "display": "$190,000",
+      "label": "Top of the 37% bracket",
+      "fy": "2026-27",
+      "source": {
+        "name": "ATO: Tax rates – Australian residents",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+      },
+      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+    },
+    "taxRate5": {
+      "value": 45,
+      "display": "45%",
+      "label": "Top marginal tax rate (income above $190,000)",
+      "fy": "2026-27",
+      "source": {
+        "name": "ATO: Tax rates – Australian residents",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+      },
+      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+    },
+    "medicareLevy": {
+      "value": 2,
+      "display": "2%",
+      "label": "Medicare levy rate",
+      "fy": "2026-27",
+      "source": {
+        "name": "ATO: Tax rates – Australian residents",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+      },
+      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+    },
+    "cgtDiscount": {
+      "value": 50,
+      "display": "50%",
+      "label": "CGT discount for individuals on assets held more than 12 months",
+      "fy": "ongoing",
+      "source": {
+        "name": "ATO: Capital gains tax discount",
+        "url": "https://www.ato.gov.au/"
+      },
+      "verified": "Stated in docs/curriculum.md (lesson 4.7: 'the 50% discount for assets held over 12 months'). Not re-read on the ATO site (blocked to automated requests 2026-12-04)."
+    },
+    "taxReturnDeadline": {
+      "value": "31 October",
+      "display": "31 October",
+      "label": "Usual lodgement deadline for individual tax returns if you lodge yourself",
+      "fy": "ongoing",
+      "source": {
+        "name": "ATO: Lodge your tax return",
+        "url": "https://www.ato.gov.au/"
+      },
+      "verified": "Stated in docs/curriculum.md (lesson 4.5: 'the 31 October deadline'). Not re-read on the ATO site (blocked 2026-12-04)."
+    },
+    "gstRate": {
+      "value": 10,
+      "display": "10%",
+      "label": "GST rate on most goods and services",
+      "fy": "ongoing",
+      "source": {
+        "name": "ATO: Goods and services tax (GST)",
+        "url": "https://www.ato.gov.au/"
+      },
+      "verified": "NOT RE-CHECKED: stated from general knowledge; ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site."
+    },
+    "gstThreshold": {
+      "value": 75000,
+      "display": "$75,000",
+      "label": "GST registration turnover threshold for most businesses",
+      "fy": "ongoing",
+      "source": {
+        "name": "ATO: GST registration",
+        "url": "https://www.ato.gov.au/"
+      },
+      "verified": "NOT RE-CHECKED: stated from general knowledge; ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site."
+    },
+    "litoMax": {
+      "value": 700,
+      "display": "$700",
+      "label": "Maximum Low Income Tax Offset",
+      "fy": "ongoing",
+      "source": {
+        "name": "ATO: Tax rates – Australian residents",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+      },
+      "verified": "NOT RE-CHECKED: stated from general knowledge (and consistent with the $100 offset at $60,000 used in payslip60kTaxMonthly); ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site."
     }
   },
   "sourceAccess": {
@@ -109,7 +252,10 @@
     "notReChecked": [
       "BNPL being regulated as credit (stated without dates or numbers)",
       "Free credit report every three months and the main credit reporting bodies",
-      "HELP debts are indexed each 1 June and repaid through the tax system once income passes a threshold (no thresholds or rates stated)"
+      "HELP debts are indexed each 1 June and repaid through the tax system once income passes a threshold (no thresholds or rates stated)",
+      "GST rate (10%) and registration threshold ($75,000)",
+      "Low Income Tax Offset maximum ($700)",
+      "Medicare levy surcharge: described in words, no income thresholds stated"
     ]
   }
 }
