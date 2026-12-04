@@ -1,0 +1,305 @@
+{
+ "id": "11.7",
+ "unit": 11,
+ "title": "Dividends and buybacks",
+ "objective": "Compare ways companies return cash to shareholders",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASX: Dividends and buy-backs",
+   "url": "https://www.asx.com.au/"
+  },
+  {
+   "name": "ATO: Imputation system",
+   "url": "https://www.ato.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u11l7-hook",
+    "concept": "payout-ratio",
+    "qtype": "slider",
+    "prompt": "Guess: a company earns **$100m** and pays **$60m** in dividends. What is the [[payout ratio]]?",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "answer": 60.0,
+    "tolerance": 5,
+    "suffix": "%",
+    "calc": "60 / 100 * 100",
+    "explanation": "60%: dividends ÷ net profit.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u11l7-try-1",
+    "concept": "buyback",
+    "qtype": "truefalse",
+    "prompt": "True or false: a [[buy-back]] reduces the number of shares on issue.",
+    "answer": true,
+    "explanation": "The company buys and cancels its own shares.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Two ways to pay owners",
+   "body": "A company with spare cash can pay a dividend or buy back shares. Dividends hand cash to every holder, often franked in Australia. A [[buy-back]] reduces the share count, so each remaining share owns a bigger slice of future profit.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Dividend",
+      "points": [
+       "Cash to all holders",
+       "Often franked"
+      ]
+     },
+     {
+      "title": "Buy-back",
+      "points": [
+       "Fewer shares",
+       "Higher EPS"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Payout ratio",
+   "body": "The [[payout ratio]] shows how much profit is paid out. A very high payout leaves little to reinvest or survive a bad year. A low payout can mean growth plans. Compare it with free cash flow, not only profit.",
+   "visual": {
+    "type": "stat",
+    "value": "Dividends ÷ net profit",
+    "label": "compare with cash flow"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Buy-back maths",
+   "body": "A buy-back lifts [[earnings per share]] because the same profit is spread over fewer shares. It does not create value by itself: it is just another way to return cash. Check the price paid versus the company's value.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Cash used to buy shares",
+     "Shares cancelled",
+     "Profit ÷ fewer shares = higher EPS"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Vega Ltd",
+   "body": "Vega earns **$50m** with **100m** shares (EPS **$0.50**). It buys back and cancels **10m** shares. New EPS?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Shares left: 100m − 10m = **90m**",
+     "EPS: $50m ÷ 90m ≈ **$0.556**",
+     "Up about 11%, same profit"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l7-g-1",
+    "concept": "payout-ratio",
+    "qtype": "numeric",
+    "prompt": "Net profit $80m, dividends $48m. Payout ratio?",
+    "answer": 60.0,
+    "suffix": "%",
+    "calc": "48 / 80 * 100",
+    "hint": "Dividends ÷ profit.",
+    "explanation": "$48m ÷ $80m = 60%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l7-g-2",
+    "concept": "buyback",
+    "qtype": "numeric",
+    "prompt": "Profit $30m, 60m shares. EPS?",
+    "answer": 0.5,
+    "prefix": "$",
+    "calc": "30 / 60",
+    "hint": "Profit ÷ shares.",
+    "explanation": "$30m ÷ 60m = $0.50.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l7-g-3",
+    "concept": "buyback",
+    "qtype": "numeric",
+    "prompt": "Same profit after 10m shares are cancelled (50m left). New EPS?",
+    "answer": 0.6,
+    "prefix": "$",
+    "calc": "30 / 50",
+    "hint": "Divide by the new share count.",
+    "explanation": "$30m ÷ 50m = $0.60.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l7-g-4",
+    "concept": "return-cash",
+    "qtype": "mcq",
+    "prompt": "A company expects high growth and many projects. Which payout suits it?",
+    "options": [
+     {
+      "text": "Low payout, reinvest"
+     },
+     {
+      "text": "High payout",
+      "why": "It would starve growth."
+     }
+    ],
+    "answer": 0,
+    "hint": "Where is the cash needed?",
+    "explanation": "Growth businesses keep cash.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l7-i-1",
+    "concept": "payout-ratio",
+    "qtype": "numeric",
+    "prompt": "Net profit $120m, dividends $30m. Payout ratio?",
+    "answer": 25.0,
+    "suffix": "%",
+    "calc": "30 / 120 * 100",
+    "explanation": "$30m ÷ $120m = 25%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l7-i-2",
+    "concept": "buyback",
+    "qtype": "numeric",
+    "prompt": "Profit $90m, 150m shares. EPS?",
+    "answer": 0.6,
+    "prefix": "$",
+    "calc": "90 / 150",
+    "explanation": "$90m ÷ 150m = $0.60.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l7-i-3",
+    "concept": "buyback",
+    "qtype": "numeric",
+    "prompt": "After a buy-back leaves 120m shares at the same profit. New EPS?",
+    "answer": 0.75,
+    "prefix": "$",
+    "calc": "90 / 120",
+    "explanation": "$90m ÷ 120m = $0.75.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Find the payout",
+   "body": "Pick an ASX company. Find its dividends and net profit.",
+   "action": "Write its payout ratio."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Companies return cash by dividends or buy-backs.",
+    "Payout ratio is dividends ÷ profit.",
+    "Buy-backs lift EPS but do not create value alone."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u11l7-r-1",
+   "concept": "payout-ratio",
+   "qtype": "numeric",
+   "prompt": "Profit $40m, dividends $10m. Payout?",
+   "answer": 25.0,
+   "suffix": "%",
+   "calc": "10 / 40 * 100",
+   "explanation": "$10m ÷ $40m = 25%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l7-r-2",
+   "concept": "payout-ratio",
+   "qtype": "truefalse",
+   "prompt": "True or false: a payout ratio over 100% is sustainable forever.",
+   "answer": false,
+   "explanation": "It pays out more than it earns.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l7-r-3",
+   "concept": "buyback",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "A buy-back reduces the number of ___.",
+   "options": [
+    "shares",
+    "dividends"
+   ],
+   "answer": 0,
+   "explanation": "Shares on issue.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l7-r-4",
+   "concept": "return-cash",
+   "qtype": "mcq",
+   "prompt": "Which can lift earnings per share?",
+   "options": [
+    {
+     "text": "A buy-back"
+    },
+    {
+     "text": "A bigger audit",
+     "why": "No."
+    },
+    {
+     "text": "New shares",
+     "why": "It lowers EPS."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Fewer shares share the profit.",
+   "difficulty": 1
+  }
+ ]
+}

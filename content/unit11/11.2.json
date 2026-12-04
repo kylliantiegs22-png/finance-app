@@ -1,0 +1,327 @@
+{
+ "id": "11.2",
+ "unit": 11,
+ "title": "Cost of capital",
+ "objective": "Explain cost of debt, cost of equity and WACC",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "CFA Institute: Cost of capital",
+   "url": "https://www.cfainstitute.org/"
+  },
+  {
+   "name": "RBA: Table F2 Capital market yields",
+   "url": "https://www.rba.gov.au/statistics/tables/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u11l2-hook",
+    "concept": "wacc",
+    "qtype": "slider",
+    "prompt": "Guess: debt costs 6% and equity costs 10%. A business is funded half by each. What is the blended cost?",
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "answer": 8.0,
+    "tolerance": 0.5,
+    "suffix": "%",
+    "calc": "0.5 * 6 + 0.5 * 10",
+    "explanation": "8%: the weighted average of 6% and 10%.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u11l2-try-1",
+    "concept": "cost-of-debt",
+    "qtype": "truefalse",
+    "prompt": "True or false: interest is tax-deductible, so debt costs less after tax.",
+    "answer": true,
+    "explanation": "The tax saving lowers the after-tax cost of debt.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Money has a price",
+   "body": "Funding is never free. Lenders want interest ([[cost of debt]]). Shareholders want a return that compensates their risk ([[cost of equity]]). A project only creates value if it earns more than the cost of the money that funded it.",
+   "visual": {
+    "type": "stat",
+    "value": "Return must beat cost",
+    "label": "of the funding"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "After-tax debt",
+   "body": "Interest reduces taxable profit, so debt's real cost is lower. After-tax cost of debt = interest rate × (1 − tax rate). At {{companyTaxRate}} tax, a 7% loan costs 7% × 0.70 = 4.9% after tax.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Interest rate",
+     "× (1 − tax rate)",
+     "= after-tax cost"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Blend: WACC",
+   "body": "[[WACC]] is the weighted average of the after-tax cost of debt and the cost of equity, using the proportions of each. It works as the [[hurdle rate]]: projects must beat it to add value.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Debt",
+      "points": [
+       "Cheaper, after tax"
+      ]
+     },
+     {
+      "title": "Equity",
+      "points": [
+       "Dearer, more risk"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Delta Ltd",
+   "body": "Delta is **40%** debt at **7%** and **60%** equity costing **11%**. Tax is **30%**. Find the after-tax cost of debt and WACC.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "After-tax debt: 7% × 0.7 = **4.9%**",
+     "Weights: 0.4 × 4.9 + 0.6 × 11",
+     "= 1.96 + 6.6 = **8.56%**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l2-g-1",
+    "concept": "cost-of-debt",
+    "qtype": "numeric",
+    "prompt": "Loan rate 8%, tax 30%. After-tax cost of debt?",
+    "answer": 5.6,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "8 * (1 - 0.3)",
+    "hint": "Multiply by 0.70.",
+    "explanation": "8% × 0.70 = 5.6%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l2-g-2",
+    "concept": "wacc",
+    "qtype": "numeric",
+    "prompt": "50% debt at 5% after tax, 50% equity at 9%. WACC?",
+    "answer": 7.0,
+    "suffix": "%",
+    "calc": "0.5 * 5 + 0.5 * 9",
+    "hint": "Weighted average.",
+    "explanation": "2.5 + 4.5 = 7%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l2-g-3",
+    "concept": "wacc",
+    "qtype": "numeric",
+    "prompt": "30% debt at 4% after tax, 70% equity at 10%. WACC?",
+    "answer": 8.2,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "0.3 * 4 + 0.7 * 10",
+    "hint": "Weights times costs.",
+    "explanation": "1.2 + 7 = 8.2%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l2-g-4",
+    "concept": "wacc",
+    "qtype": "mcq",
+    "prompt": "A project returns 7% and WACC is 8.5%. Does it add value?",
+    "options": [
+     {
+      "text": "No, it earns less than its funding cost"
+     },
+     {
+      "text": "Yes, any profit is good",
+      "why": "It must beat the cost of capital."
+     }
+    ],
+    "answer": 0,
+    "hint": "Compare with the hurdle.",
+    "explanation": "Return must beat WACC.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l2-i-1",
+    "concept": "cost-of-debt",
+    "qtype": "numeric",
+    "prompt": "Loan rate 6.5%, tax 30%. After-tax cost of debt?",
+    "answer": 4.55,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "6.5 * 0.7",
+    "explanation": "6.5% × 0.70 = 4.55%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l2-i-2",
+    "concept": "wacc",
+    "qtype": "numeric",
+    "prompt": "25% debt at 4.2% after tax, 75% equity at 9.6%. WACC?",
+    "answer": 8.25,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "0.25 * 4.2 + 0.75 * 9.6",
+    "explanation": "1.05 + 7.2 = 8.25%.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l2-i-3",
+    "concept": "wacc",
+    "qtype": "sort",
+    "prompt": "Cheaper or dearer than equity?",
+    "buckets": [
+     "Cheaper",
+     "Dearer"
+    ],
+    "items": [
+     {
+      "text": "Debt after tax",
+      "bucket": 0
+     },
+     {
+      "text": "Safer lender claim",
+      "bucket": 0
+     },
+     {
+      "text": "Equity cost",
+      "bucket": 1
+     },
+     {
+      "text": "Residual owner claim",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Debt is paid first, so it is cheaper.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Estimate yours",
+   "body": "Pick a company and guess its debt and equity split and costs.",
+   "action": "Write its approximate WACC."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Funding has a cost, and returns must beat it.",
+    "Debt is cheaper after tax.",
+    "WACC blends the two by their weights."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u11l2-r-1",
+   "concept": "cost-of-debt",
+   "qtype": "numeric",
+   "prompt": "5% loan, 30% tax. After-tax cost?",
+   "answer": 3.5,
+   "tolerance": 0.01,
+   "suffix": "%",
+   "calc": "5 * 0.7",
+   "explanation": "5% × 0.70 = 3.5%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l2-r-2",
+   "concept": "wacc",
+   "qtype": "truefalse",
+   "prompt": "True or false: WACC is a weighted average.",
+   "answer": true,
+   "explanation": "Weighted by debt and equity proportions.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l2-r-3",
+   "concept": "cost-of-debt",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The return shareholders expect is the cost of ___.",
+   "options": [
+    "equity",
+    "debt"
+   ],
+   "answer": 0,
+   "explanation": "Cost of equity.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l2-r-4",
+   "concept": "wacc",
+   "qtype": "mcq",
+   "prompt": "WACC is often used as the…",
+   "options": [
+    {
+     "text": "Hurdle rate"
+    },
+    {
+     "text": "Dividend",
+     "why": "No."
+    },
+    {
+     "text": "Tax rate",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Projects must beat it.",
+   "difficulty": 1
+  }
+ ]
+}

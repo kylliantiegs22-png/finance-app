@@ -1,0 +1,339 @@
+{
+ "id": "11.6",
+ "unit": 11,
+ "title": "Capital structure",
+ "objective": "Explain how leverage changes risk and return for shareholders",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "CFA Institute: Capital structure",
+   "url": "https://www.cfainstitute.org/"
+  },
+  {
+   "name": "ASIC: Company finance",
+   "url": "https://asic.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u11l6-hook",
+    "concept": "leverage-risk",
+    "qtype": "mcq",
+    "prompt": "Guess: a company borrows more to expand. If profits fall, what happens to risk for shareholders?",
+    "options": [
+     {
+      "text": "It rises, since interest must still be paid"
+     },
+     {
+      "text": "It falls",
+      "why": "Fixed interest adds risk."
+     }
+    ],
+    "answer": 0,
+    "explanation": "[[Financial leverage]] magnifies bad years too.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u11l6-try-1",
+    "concept": "leverage-return",
+    "qtype": "truefalse",
+    "prompt": "True or false: borrowing can lift return on equity when the business earns more than the interest rate.",
+    "answer": true,
+    "explanation": "That is the upside of leverage.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The mix",
+   "body": "The [[capital structure]] is the mix of debt and equity. More debt means cheaper funding and tax savings on interest. But debt must be serviced in good and bad years, so it raises the risk of distress.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "More debt",
+      "points": [
+       "Cheaper funding",
+       "Higher risk"
+      ]
+     },
+     {
+      "title": "More equity",
+      "points": [
+       "Safer",
+       "Dearer, dilutes"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Magnifying returns",
+   "body": "Say a business earns 10% on its assets. Funded all by equity, shareholders earn 10%. If half is borrowed at 5%, shareholders earn more: the extra return above the interest rate goes to them. In a bad year it works against them.",
+   "visual": {
+    "type": "stat",
+    "value": "Return above interest",
+    "label": "goes to shareholders"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Coverage",
+   "body": "[[Interest cover]] = EBIT ÷ interest. A figure of 8 means profit covers interest eight times: comfortable. A figure near 1 leaves no room. Lenders and investors watch it. Cyclical businesses need more room than steady ones.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "EBIT",
+     "÷ interest",
+     "= cover"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: two funding mixes",
+   "body": "Assets **$1,000,000** earn **10%** ($100,000). A: all equity. B: **$500,000** debt at **5%** ($25,000 interest), the rest equity. Compare ROE (ignore tax).",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "A: $100,000 ÷ $1,000,000 = **10%**",
+     "B: ($100,000 − $25,000) ÷ $500,000 = **15%**",
+     "Leverage lifted ROE, but a bad year hurts B more"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l6-g-1",
+    "concept": "leverage-return",
+    "qtype": "numeric",
+    "prompt": "Assets $800,000 earn 9% ($72,000). All equity. ROE?",
+    "answer": 9.0,
+    "suffix": "%",
+    "calc": "72000 / 800000 * 100",
+    "hint": "Profit ÷ equity.",
+    "explanation": "$72,000 ÷ $800,000 = 9%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l6-g-2",
+    "concept": "leverage-return",
+    "qtype": "numeric",
+    "prompt": "Same assets, but $400,000 is debt at 4% ($16,000). ROE on the other $400,000?",
+    "answer": 14.0,
+    "suffix": "%",
+    "calc": "(72000 - 16000) / 400000 * 100",
+    "hint": "Profit after interest ÷ equity.",
+    "explanation": "$56,000 ÷ $400,000 = 14%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l6-g-3",
+    "concept": "interest-cover",
+    "qtype": "numeric",
+    "prompt": "EBIT $240,000, interest $60,000. Interest cover?",
+    "answer": 4.0,
+    "calc": "240000 / 60000",
+    "hint": "EBIT ÷ interest.",
+    "explanation": "$240,000 ÷ $60,000 = 4.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l6-g-4",
+    "concept": "leverage-risk",
+    "qtype": "mcq",
+    "prompt": "In a bad year EBIT falls to near interest. What does that mean?",
+    "options": [
+     {
+      "text": "Little room for error"
+     },
+     {
+      "text": "Safe",
+      "why": "Cover near 1 is thin."
+     }
+    ],
+    "answer": 0,
+    "hint": "Cover near 1?",
+    "explanation": "Low cover signals risk.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l6-i-1",
+    "concept": "leverage-return",
+    "qtype": "numeric",
+    "prompt": "Assets $600,000 earn 8% ($48,000), all equity. ROE?",
+    "answer": 8.0,
+    "suffix": "%",
+    "calc": "48000 / 600000 * 100",
+    "explanation": "$48,000 ÷ $600,000 = 8%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l6-i-2",
+    "concept": "leverage-return",
+    "qtype": "numeric",
+    "prompt": "$300,000 is debt at 5% ($15,000). ROE on the $300,000 of equity?",
+    "answer": 11.0,
+    "suffix": "%",
+    "calc": "(48000 - 15000) / 300000 * 100",
+    "explanation": "$33,000 ÷ $300,000 = 11%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l6-i-3",
+    "concept": "interest-cover",
+    "qtype": "numeric",
+    "prompt": "EBIT $90,000, interest $45,000. Interest cover?",
+    "answer": 2.0,
+    "calc": "90000 / 45000",
+    "explanation": "$90,000 ÷ $45,000 = 2.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l6-i-4",
+    "concept": "leverage-risk",
+    "qtype": "sort",
+    "prompt": "More or less risk for shareholders?",
+    "buckets": [
+     "More risk",
+     "Less risk"
+    ],
+    "items": [
+     {
+      "text": "Much more debt",
+      "bucket": 0
+     },
+     {
+      "text": "Interest cover near 1",
+      "bucket": 0
+     },
+     {
+      "text": "More equity funding",
+      "bucket": 1
+     },
+     {
+      "text": "High interest cover",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Debt and thin cover add risk.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Check the cover",
+   "body": "Find EBIT and interest expense in a real company's report. Work out interest cover.",
+   "action": "Write it and say if it looks comfortable."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Debt is cheaper but adds risk.",
+    "Leverage magnifies returns up and down.",
+    "Interest cover shows the safety margin."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u11l6-r-1",
+   "concept": "interest-cover",
+   "qtype": "numeric",
+   "prompt": "EBIT $200,000, interest $50,000. Cover?",
+   "answer": 4.0,
+   "calc": "200000 / 50000",
+   "explanation": "$200,000 ÷ $50,000 = 4.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l6-r-2",
+   "concept": "leverage-risk",
+   "qtype": "truefalse",
+   "prompt": "True or false: leverage only magnifies gains.",
+   "answer": false,
+   "explanation": "It magnifies losses too.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l6-r-3",
+   "concept": "leverage-return",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Using borrowed money to boost equity returns is ___.",
+   "options": [
+    "leverage",
+    "diversification"
+   ],
+   "answer": 0,
+   "explanation": "Leverage means borrowing to invest.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l6-r-4",
+   "concept": "interest-cover",
+   "qtype": "mcq",
+   "prompt": "Low interest cover means…",
+   "options": [
+    {
+     "text": "Little room if profits fall"
+    },
+    {
+     "text": "Lots of safety",
+     "why": "No."
+    },
+    {
+     "text": "No debt",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Profit barely covers interest.",
+   "difficulty": 1
+  }
+ ]
+}

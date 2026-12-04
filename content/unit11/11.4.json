@@ -1,0 +1,328 @@
+{
+ "id": "11.4",
+ "unit": 11,
+ "title": "NPV",
+ "objective": "Decide whether to accept a project using net present value",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "CFA Institute: Capital budgeting",
+   "url": "https://www.cfainstitute.org/"
+  },
+  {
+   "name": "MIT OpenCourseWare: Finance theory",
+   "url": "https://ocw.mit.edu/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u11l4-hook",
+    "concept": "discounting",
+    "qtype": "slider",
+    "prompt": "Guess: at a 10% discount rate, what is **$1,100** received in one year worth today?",
+    "min": 0,
+    "max": 1500,
+    "step": 50,
+    "answer": 1000.0,
+    "tolerance": 50,
+    "prefix": "$",
+    "calc": "1100 / 1.1",
+    "explanation": "$1,000: $1,100 ÷ 1.10.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u11l4-try-1",
+    "concept": "npv-decision",
+    "qtype": "truefalse",
+    "prompt": "True or false: a positive [[NPV]] means the project earns more than its cost of capital.",
+    "answer": true,
+    "explanation": "It adds value after funding costs.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Today's dollars",
+   "body": "A dollar tomorrow is worth less than a dollar today, because you could earn a return meanwhile. [[Discounting]] converts future cash into [[present value]]: PV = cash ÷ (1 + rate)^years.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Future cash",
+     "÷ (1 + rate)^years",
+     "= present value"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "NPV",
+   "body": "[[NPV]] adds up the present values of all future cash flows, then subtracts the upfront cost. Use the project's discount rate, often the WACC. Positive NPV: accept. Negative: reject.",
+   "visual": {
+    "type": "stat",
+    "value": "NPV = Σ PV − cost",
+    "label": "positive means accept"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Why it works",
+   "body": "NPV tells you the dollars of value a project adds today, after paying for the money it uses. It handles timing and risk. Its weakness is the inputs: forecasts and the discount rate are estimates.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Strength",
+      "points": [
+       "Dollar value added",
+       "Uses time value"
+      ]
+     },
+     {
+      "title": "Weakness",
+      "points": [
+       "Forecasts are guesses"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Priya's oven",
+   "body": "A bakery pays **$10,000** for an oven. It brings **$4,000**, **$5,000** and **$6,000** over three years. The discount rate is **10%**. NPV?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "PV: 4,000 ÷ 1.1 = 3,636; 5,000 ÷ 1.21 = 4,132; 6,000 ÷ 1.331 = 4,508",
+     "Total PV ≈ **$12,276**",
+     "NPV = 12,276 − 10,000 ≈ **+$2,276**: accept"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l4-g-1",
+    "concept": "discounting",
+    "qtype": "numeric",
+    "prompt": "$2,200 in two years at 10%. Present value?",
+    "answer": 1818.181818,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "2200 / 1.1^2",
+    "hint": "Divide by 1.1 twice.",
+    "explanation": "$2,200 ÷ 1.21 ≈ $1,818.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l4-g-2",
+    "concept": "discounting",
+    "qtype": "numeric",
+    "prompt": "$5,000 in three years at 8%. Present value (nearest dollar)?",
+    "answer": 3969.161205,
+    "tolerance": 2,
+    "prefix": "$",
+    "calc": "5000 / 1.08^3",
+    "hint": "Divide by 1.08 three times.",
+    "explanation": "$5,000 ÷ 1.2597 ≈ $3,969.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l4-g-3",
+    "concept": "npv",
+    "qtype": "numeric",
+    "prompt": "Cost $1,000. One cash flow of $1,150 in a year, rate 10%. NPV?",
+    "answer": 45.454545,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "1150 / 1.1 - 1000",
+    "hint": "Discount first, then subtract the cost.",
+    "explanation": "$1,045.45 − $1,000 ≈ $45.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l4-g-4",
+    "concept": "npv-decision",
+    "qtype": "mcq",
+    "prompt": "A project has NPV −$300. What should the company do?",
+    "options": [
+     {
+      "text": "Reject it"
+     },
+     {
+      "text": "Accept it",
+      "why": "Negative NPV destroys value."
+     }
+    ],
+    "answer": 0,
+    "hint": "Sign of NPV.",
+    "explanation": "It earns less than its cost of capital.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l4-i-1",
+    "concept": "discounting",
+    "qtype": "numeric",
+    "prompt": "$6,600 in 2 years at 10%. Present value (nearest dollar)?",
+    "answer": 5454.545455,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "6600 / 1.1^2",
+    "explanation": "$6,600 ÷ 1.21 ≈ $5,455.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l4-i-2",
+    "concept": "npv",
+    "qtype": "numeric",
+    "prompt": "Cost $5,000. Cash flows $2,200 and $3,630 in years 1 and 2. Rate 10%. NPV?",
+    "answer": -0.0,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "2200 / 1.1 + 3630 / 1.1^2 - 5000",
+    "explanation": "$2,000 + $3,000 − $5,000 = $0.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l4-i-3",
+    "concept": "npv-decision",
+    "qtype": "sort",
+    "prompt": "Accept or reject?",
+    "buckets": [
+     "Accept",
+     "Reject"
+    ],
+    "items": [
+     {
+      "text": "NPV +$1,200",
+      "bucket": 0
+     },
+     {
+      "text": "NPV +$50",
+      "bucket": 0
+     },
+     {
+      "text": "NPV −$400",
+      "bucket": 1
+     },
+     {
+      "text": "NPV −$10",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Positive adds value; negative destroys it.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Run an NPV",
+   "body": "Pick a purchase that would bring in cash (tools, equipment). Estimate three years of cash and a rate.",
+   "action": "Write the NPV."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Money today beats money later.",
+    "NPV = present value of inflows minus cost.",
+    "Positive NPV: accept."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u11l4-r-1",
+   "concept": "discounting",
+   "qtype": "numeric",
+   "prompt": "$1,210 in 2 years at 10%. Present value?",
+   "answer": 1000.0,
+   "prefix": "$",
+   "calc": "1210 / 1.1^2",
+   "explanation": "$1,210 ÷ 1.21 = $1,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l4-r-2",
+   "concept": "npv-decision",
+   "qtype": "truefalse",
+   "prompt": "True or false: negative NPV means accept.",
+   "answer": false,
+   "explanation": "Negative NPV destroys value.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l4-r-3",
+   "concept": "discounting",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Converting future cash into today's value is ___.",
+   "options": [
+    "discounting",
+    "compounding"
+   ],
+   "answer": 0,
+   "explanation": "Discounting.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l4-r-4",
+   "concept": "npv",
+   "qtype": "mcq",
+   "prompt": "NPV subtracts…",
+   "options": [
+    {
+     "text": "The upfront cost"
+    },
+    {
+     "text": "Revenue",
+     "why": "No."
+    },
+    {
+     "text": "Dividends",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Present value of inflows minus cost.",
+   "difficulty": 1
+  }
+ ]
+}

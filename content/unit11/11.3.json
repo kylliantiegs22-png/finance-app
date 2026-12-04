@@ -1,0 +1,327 @@
+{
+ "id": "11.3",
+ "unit": 11,
+ "title": "CAPM",
+ "objective": "Estimate cost of equity from the risk-free rate, beta and equity risk premium",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "CFA Institute: CAPM",
+   "url": "https://www.cfainstitute.org/"
+  },
+  {
+   "name": "RBA: Table F2 Capital market yields",
+   "url": "https://www.rba.gov.au/statistics/tables/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u11l3-hook",
+    "concept": "capm",
+    "qtype": "slider",
+    "prompt": "Guess: risk-free rate 4%, beta 1, equity risk premium 5%. Expected return?",
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "answer": 9,
+    "tolerance": 1,
+    "suffix": "%",
+    "calc": "4 + 1 * 5",
+    "explanation": "9%: 4% + 1 × 5%.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u11l3-try-1",
+    "concept": "beta",
+    "qtype": "truefalse",
+    "prompt": "True or false: a [[beta]] above 1 means the share tends to swing more than the market.",
+    "answer": true,
+    "explanation": "Higher beta, bigger swings.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The formula",
+   "body": "[[CAPM]]: expected return = [[risk-free rate]] + [[beta]] × [[equity risk premium]]. The risk-free rate pays you for waiting. The beta part pays you for market risk. Higher beta, higher required return.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Risk-free rate",
+     "+ beta × equity risk premium",
+     "= required return"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Pick the inputs",
+   "body": "A common risk-free rate is the 10-year government bond yield. At the time of writing it was {{govBond10y}} (RBA table F2, 25 Nov 2026). The equity risk premium is an estimate; lessons here assume 5%. Beta comes from past share price moves.",
+   "visual": {
+    "type": "stat",
+    "value": "{{govBond10y}} + beta × 5%",
+    "label": "with the stated assumptions"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Limits",
+   "body": "CAPM is a tidy model, not a law. Beta is backward looking, the premium is a guess, and small changes in inputs move the answer a lot. Use it as a reasoned estimate, then sanity check.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Strength",
+      "points": [
+       "Simple",
+       "Links risk to return"
+      ]
+     },
+     {
+      "title": "Weakness",
+      "points": [
+       "Inputs are estimates",
+       "Beta changes"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: a miner and a utility",
+   "body": "Risk-free rate **4.8%**, premium **5%**. Miner beta **1.4**, utility beta **0.6**. What does each need to return?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Miner: 4.8 + 1.4 × 5 = **11.8%**",
+     "Utility: 4.8 + 0.6 × 5 = **7.8%**",
+     "Riskier business, higher required return"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l3-g-1",
+    "concept": "capm",
+    "qtype": "numeric",
+    "prompt": "Risk-free 4%, beta 1.2, premium 5%. Expected return?",
+    "answer": 10.0,
+    "suffix": "%",
+    "calc": "4 + 1.2 * 5",
+    "hint": "Beta × premium first.",
+    "explanation": "4% + 6% = 10%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l3-g-2",
+    "concept": "capm",
+    "qtype": "numeric",
+    "prompt": "Risk-free 4.5%, beta 0.8, premium 5%. Expected return?",
+    "answer": 8.5,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "4.5 + 0.8 * 5",
+    "hint": "Same method.",
+    "explanation": "4.5% + 4% = 8.5%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l3-g-3",
+    "concept": "risk-premium",
+    "qtype": "numeric",
+    "prompt": "The 10-year yield is {{govBond10y}}, beta 1.1, premium 5%. Expected return?",
+    "answer": 10.32,
+    "tolerance": 0.02,
+    "suffix": "%",
+    "calc": "4.82 + 1.1 * 5",
+    "hint": "Add the premium part to the risk-free rate.",
+    "explanation": "{{govBond10y}} + 5.5% = 10.32%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l3-g-4",
+    "concept": "beta",
+    "qtype": "mcq",
+    "prompt": "Which share tends to need a higher required return?",
+    "options": [
+     {
+      "text": "One with beta 1.5"
+     },
+     {
+      "text": "One with beta 0.5",
+      "why": "Lower beta, lower required return."
+     }
+    ],
+    "answer": 0,
+    "hint": "More risk, more return needed.",
+    "explanation": "Higher beta means more market risk.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l3-i-1",
+    "concept": "capm",
+    "qtype": "numeric",
+    "prompt": "Risk-free 4%, beta 1.5, premium 6%. Expected return?",
+    "answer": 13.0,
+    "suffix": "%",
+    "calc": "4 + 1.5 * 6",
+    "explanation": "4% + 9% = 13%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l3-i-2",
+    "concept": "capm",
+    "qtype": "numeric",
+    "prompt": "Risk-free 5%, beta 0.5, premium 5%. Expected return?",
+    "answer": 7.5,
+    "tolerance": 0.01,
+    "suffix": "%",
+    "calc": "5 + 0.5 * 5",
+    "explanation": "5% + 2.5% = 7.5%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l3-i-3",
+    "concept": "beta",
+    "qtype": "sort",
+    "prompt": "Higher or lower than the market?",
+    "buckets": [
+     "More volatile",
+     "Less volatile"
+    ],
+    "items": [
+     {
+      "text": "Beta 1.4",
+      "bucket": 0
+     },
+     {
+      "text": "Beta 1.2",
+      "bucket": 0
+     },
+     {
+      "text": "Beta 0.7",
+      "bucket": 1
+     },
+     {
+      "text": "Beta 0.5",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Above 1 swings more. Below 1 swings less.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Try it",
+   "body": "Pick a company. Find its beta on a free data site. Use the stated risk-free rate and a 5% premium.",
+   "action": "Write its required return."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "CAPM: risk-free + beta × premium.",
+    "Beta measures sensitivity to the market.",
+    "Inputs are estimates, so treat it as a guide."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u11l3-r-1",
+   "concept": "capm",
+   "qtype": "numeric",
+   "prompt": "Risk-free 3%, beta 1, premium 5%. Expected return?",
+   "answer": 8,
+   "suffix": "%",
+   "calc": "3 + 5",
+   "explanation": "3% + 5% = 8%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l3-r-2",
+   "concept": "beta",
+   "qtype": "truefalse",
+   "prompt": "True or false: beta looks at past share price moves.",
+   "answer": true,
+   "explanation": "It is backward looking.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l3-r-3",
+   "concept": "risk-premium",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The extra return for taking market risk is the equity risk ___.",
+   "options": [
+    "premium",
+    "discount"
+   ],
+   "answer": 0,
+   "explanation": "Equity risk premium.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l3-r-4",
+   "concept": "beta",
+   "qtype": "mcq",
+   "prompt": "A beta of 1 means the share…",
+   "options": [
+    {
+     "text": "Moves about with the market"
+    },
+    {
+     "text": "Never moves",
+     "why": "No."
+    },
+    {
+     "text": "Moves opposite",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "It tracks the market.",
+   "difficulty": 1
+  }
+ ]
+}

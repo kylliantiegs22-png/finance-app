@@ -1,0 +1,174 @@
+{
+ "id": "11.check",
+ "unit": 11,
+ "title": "Unit 11 check: Corporate finance",
+ "passPct": 80,
+ "questions": [
+  {
+   "id": "u11c-01",
+   "concept": "debt-vs-equity",
+   "qtype": "mcq",
+   "prompt": "Which funding requires fixed repayments?",
+   "options": [
+    {
+     "text": "Debt"
+    },
+    {
+     "text": "Equity",
+     "why": "Equity holders share in profits instead."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Debt has fixed repayments.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11c-02",
+   "concept": "dilution",
+   "qtype": "numeric",
+   "prompt": "You own 1,000,000 of 40,000,000 shares and 10,000,000 new shares are issued. New ownership %?",
+   "answer": 2.0,
+   "suffix": "%",
+   "calc": "1000000 / 50000000 * 100",
+   "explanation": "1m ÷ 50m = 2%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u11c-03",
+   "concept": "cost-of-debt",
+   "qtype": "numeric",
+   "prompt": "Loan rate 9%, tax 30%. After-tax cost of debt?",
+   "answer": 6.3,
+   "tolerance": 0.01,
+   "suffix": "%",
+   "calc": "9 * 0.7",
+   "explanation": "9% × 0.70 = 6.3%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u11c-04",
+   "concept": "wacc",
+   "qtype": "numeric",
+   "prompt": "40% debt at 4% after tax, 60% equity at 10%. WACC?",
+   "answer": 7.6,
+   "tolerance": 0.01,
+   "suffix": "%",
+   "calc": "0.4 * 4 + 0.6 * 10",
+   "explanation": "1.6 + 6 = 7.6%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u11c-05",
+   "concept": "capm",
+   "qtype": "numeric",
+   "prompt": "Risk-free 4%, beta 1.3, premium 5%. Expected return?",
+   "answer": 10.5,
+   "tolerance": 0.01,
+   "suffix": "%",
+   "calc": "4 + 1.3 * 5",
+   "explanation": "4% + 6.5% = 10.5%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u11c-06",
+   "concept": "beta",
+   "qtype": "truefalse",
+   "prompt": "True or false: a beta above 1 means a share swings more than the market.",
+   "answer": true,
+   "explanation": "Higher beta, bigger swings.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11c-07",
+   "concept": "discounting",
+   "qtype": "numeric",
+   "prompt": "$3,300 in 2 years at 10%. Present value?",
+   "answer": 2727.272727,
+   "tolerance": 1,
+   "prefix": "$",
+   "calc": "3300 / 1.1^2",
+   "explanation": "$3,300 ÷ 1.21 ≈ $2,727.",
+   "difficulty": 2
+  },
+  {
+   "id": "u11c-08",
+   "concept": "npv",
+   "qtype": "numeric",
+   "prompt": "Cost $2,000. One cash flow of $2,420 in 2 years at 10%. NPV?",
+   "answer": -0.0,
+   "tolerance": 1,
+   "prefix": "$",
+   "calc": "2420 / 1.1^2 - 2000",
+   "explanation": "$2,000 − $2,000 = $0.",
+   "difficulty": 3
+  },
+  {
+   "id": "u11c-09",
+   "concept": "npv-decision",
+   "qtype": "mcq",
+   "prompt": "A project has a positive NPV. The company should…",
+   "options": [
+    {
+     "text": "Accept it"
+    },
+    {
+     "text": "Reject it",
+     "why": "It adds value."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Positive NPV adds value.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11c-10",
+   "concept": "payback",
+   "qtype": "numeric",
+   "prompt": "Cost $36,000, yearly cash $9,000. Payback in years?",
+   "answer": 4.0,
+   "calc": "36000 / 9000",
+   "explanation": "$36,000 ÷ $9,000 = 4.",
+   "difficulty": 2
+  },
+  {
+   "id": "u11c-11",
+   "concept": "interest-cover",
+   "qtype": "numeric",
+   "prompt": "EBIT $150,000, interest $50,000. Interest cover?",
+   "answer": 3.0,
+   "calc": "150000 / 50000",
+   "explanation": "$150,000 ÷ $50,000 = 3.",
+   "difficulty": 2
+  },
+  {
+   "id": "u11c-12",
+   "concept": "payout-ratio",
+   "qtype": "numeric",
+   "prompt": "Net profit $60m, dividends $15m. Payout ratio?",
+   "answer": 25.0,
+   "suffix": "%",
+   "calc": "15 / 60 * 100",
+   "explanation": "$15m ÷ $60m = 25%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u11c-13",
+   "concept": "ccc",
+   "qtype": "numeric",
+   "prompt": "Stock 45 days, receivable 35 days, payable 30 days. Cash conversion cycle?",
+   "answer": 50,
+   "calc": "45 + 35 - 30",
+   "explanation": "45 + 35 − 30 = 50 days.",
+   "difficulty": 2
+  },
+  {
+   "id": "u11c-14",
+   "concept": "cash-crunch",
+   "qtype": "truefalse",
+   "prompt": "True or false: a profitable business can still run out of cash.",
+   "answer": true,
+   "explanation": "Timing of cash can fail a profitable firm.",
+   "difficulty": 1
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "id": "11.8",
+ "unit": 11,
+ "title": "Working capital",
+ "objective": "Explain the cash conversion cycle and why profitable firms can run out of cash",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "CFA Institute: Working capital management",
+   "url": "https://www.cfainstitute.org/"
+  },
+  {
+   "name": "ASIC: Insolvency basics",
+   "url": "https://asic.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u11l8-hook",
+    "concept": "cash-crunch",
+    "qtype": "mcq",
+    "prompt": "Guess: can a profitable business run out of cash?",
+    "options": [
+     {
+      "text": "Yes, if customers pay late and bills fall due"
+     },
+     {
+      "text": "No, profit is cash",
+      "why": "Profit and cash differ."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Timing of cash can sink a profitable firm.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u11l8-try-1",
+    "concept": "working-capital",
+    "qtype": "truefalse",
+    "prompt": "True or false: [[working capital]] is current assets minus current liabilities.",
+    "answer": true,
+    "explanation": "It measures cash tied up in daily operations.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Cash tied up",
+   "body": "A business buys stock, sells on credit and pays suppliers later. Between paying out and getting paid, cash is tied up in stock and receivables. That is [[working capital]]. Growing fast ties up more cash, even while profits rise.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Pay for stock",
+     "Sell on credit",
+     "Wait for customers to pay",
+     "Cash returns"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The cycle",
+   "body": "The [[cash conversion cycle]] = days of stock + days customers take to pay − days the business takes to pay suppliers. A shorter cycle frees cash. A longer one needs more funding. Negotiating faster customer payment or later supplier payment helps.",
+   "visual": {
+    "type": "stat",
+    "value": "Stock + receivable days − payable days",
+    "label": "= cycle in days"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "How firms fail",
+   "body": "A firm can show a profit while customers pay late and suppliers want cash now. If it cannot pay bills as they fall due, it is [[insolvent]]. Cash flow forecasts and a buffer matter as much as profit.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Healthy",
+      "points": [
+       "Cash arrives before bills",
+       "Short cycle"
+      ]
+     },
+     {
+      "title": "Strained",
+      "points": [
+       "Late customers",
+       "Long cycle"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Fresh Foods",
+   "body": "Fresh Foods holds stock **30 days**, customers pay in **45 days**, and it pays suppliers in **20 days**. What is its cycle?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Cycle: 30 + 45 − 20 = **55 days**",
+     "Cash is tied up for 55 days",
+     "Cutting customer terms by 10 days frees 10 days of cash"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l8-g-1",
+    "concept": "ccc",
+    "qtype": "numeric",
+    "prompt": "Stock 40 days, receivable 30 days, payable 25 days. Cycle?",
+    "answer": 45,
+    "calc": "40 + 30 - 25",
+    "hint": "Add, then subtract.",
+    "explanation": "40 + 30 − 25 = 45 days.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l8-g-2",
+    "concept": "working-capital",
+    "qtype": "numeric",
+    "prompt": "Current assets $300,000, current liabilities $220,000. Working capital?",
+    "answer": 80000,
+    "prefix": "$",
+    "calc": "300000 - 220000",
+    "hint": "Subtract.",
+    "explanation": "$300,000 − $220,000 = $80,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l8-g-3",
+    "concept": "ccc",
+    "qtype": "numeric",
+    "prompt": "Customers now pay 10 days faster. Cycle was 45. New cycle?",
+    "answer": 35,
+    "calc": "45 - 10",
+    "hint": "Take off the 10 days.",
+    "explanation": "45 − 10 = 35 days.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u11l8-g-4",
+    "concept": "cash-crunch",
+    "qtype": "mcq",
+    "prompt": "Which change helps cash soonest?",
+    "options": [
+     {
+      "text": "Customers paying faster"
+     },
+     {
+      "text": "Customers paying slower",
+      "why": "That ties up more cash."
+     }
+    ],
+    "answer": 0,
+    "hint": "Cash in sooner.",
+    "explanation": "Faster receipts free cash.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l8-i-1",
+    "concept": "ccc",
+    "qtype": "numeric",
+    "prompt": "Stock 60 days, receivable 50 days, payable 30 days. Cycle?",
+    "answer": 80,
+    "calc": "60 + 50 - 30",
+    "explanation": "60 + 50 − 30 = 80 days.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l8-i-2",
+    "concept": "working-capital",
+    "qtype": "numeric",
+    "prompt": "Current assets $480,000, current liabilities $510,000. Working capital?",
+    "answer": -30000,
+    "prefix": "$",
+    "calc": "480000 - 510000",
+    "explanation": "$480,000 − $510,000 = −$30,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u11l8-i-3",
+    "concept": "cash-crunch",
+    "qtype": "sort",
+    "prompt": "Frees cash or ties up cash?",
+    "buckets": [
+     "Frees cash",
+     "Ties up cash"
+    ],
+    "items": [
+     {
+      "text": "Customers pay faster",
+      "bucket": 0
+     },
+     {
+      "text": "Suppliers give longer terms",
+      "bucket": 0
+     },
+     {
+      "text": "Holding more stock",
+      "bucket": 1
+     },
+     {
+      "text": "Customers pay late",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Receipts sooner and payments later free cash.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Cash check",
+   "body": "Estimate stock days, customer days and supplier days for a business you know.",
+   "action": "Write its cash conversion cycle."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Working capital is cash tied up in daily operations.",
+    "The cycle = stock + receivable − payable days.",
+    "Profitable firms can still fail on cash."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u11l8-r-1",
+   "concept": "ccc",
+   "qtype": "numeric",
+   "prompt": "Stock 20, receivable 40, payable 30 days. Cycle?",
+   "answer": 30,
+   "calc": "20 + 40 - 30",
+   "explanation": "20 + 40 − 30 = 30 days.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l8-r-2",
+   "concept": "cash-crunch",
+   "qtype": "truefalse",
+   "prompt": "True or false: profit guarantees enough cash to pay bills.",
+   "answer": false,
+   "explanation": "Cash timing can fail.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l8-r-3",
+   "concept": "working-capital",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Current assets minus current liabilities is ___ capital.",
+   "options": [
+    "working",
+    "share"
+   ],
+   "answer": 0,
+   "explanation": "Working capital.",
+   "difficulty": 1
+  },
+  {
+   "id": "u11l8-r-4",
+   "concept": "ccc",
+   "qtype": "mcq",
+   "prompt": "A shorter cash conversion cycle means…",
+   "options": [
+    {
+     "text": "Cash returns sooner"
+    },
+    {
+     "text": "More cash tied up",
+     "why": "The reverse."
+    },
+    {
+     "text": "Higher tax",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Less funding needed.",
+   "difficulty": 1
+  }
+ ]
+}

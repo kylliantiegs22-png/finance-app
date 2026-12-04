@@ -495,6 +495,17 @@
         "url": "https://www.rba.gov.au/statistics/"
       },
       "verified": "Read from the RBA statistical table CSV on 2026-12-04 (table H1, published 3 Dec 2026). A snapshot: the lesson says \"at the time of writing\" and tells learners where to see the latest."
+    },
+    "govBond10y": {
+      "value": 4.82,
+      "display": "4.82%",
+      "label": "Australian Government 10-year bond yield (a common \"risk-free rate\" for Australian valuations)",
+      "fy": "as at 25 Nov 2026",
+      "source": {
+        "name": "RBA: Table F2 Capital market yields, government bonds",
+        "url": "https://www.rba.gov.au/statistics/tables/"
+      },
+      "verified": "Read from the RBA table F2 CSV on 2026-12-04 (25 Nov 2026 value 4.823%, rounded to 4.82). A daily snapshot: lessons say \"at the time of writing\"."
     }
   },
   "sourceAccess": {
@@ -508,7 +519,7 @@
       "www.asx.com.au (read 2026-12-04: CHESS is the system settlement runs on and records ownership; broker-sponsored holdings give a HIN and legal title in the investor's own name, issuer-sponsored holdings are the alternative)",
       "qro.qld.gov.au (read 2026-12-04: transfer duty rates, home concession rates, first home concession and grant eligibility)",
       "www.housingaustralia.gov.au (loads; confirms the 5% Deposit Scheme and Help to Buy exist; scheme caps and eligibility pages not reached)",
-      "www.rba.gov.au statistical tables A2, G1, H1, H5 (CSV, read 2026-12-04: cash rate target, CPI, GDP growth, unemployment). The RBA web pages need JavaScript for figures, so the CSV tables are the source."
+      "www.rba.gov.au statistical tables A2, G1, H1, H5 (CSV, read 2026-12-04: cash rate target, CPI, GDP growth, unemployment). The RBA web pages need JavaScript for figures, so the CSV tables are the source. Table F2 (10-year bond yield) also read."
     ],
     "blocked": [
       "moneysmart.gov.au (403 to automated requests)",
@@ -533,7 +544,8 @@
       "Unit 7: general claim that most active managers lag their index after fees (SPIVA scorecard not reachable; lesson tells learners to check the latest scorecard)",
       "Unit 7: bond, REIT and rental-yield mechanics are conceptual, no yearly figures",
       "Unit 8: 5% Deposit Scheme described in principle only (no price caps), LMI, mortgage types, insurance types and wills are concepts; Scamwatch red flags are general knowledge (scamwatch.gov.au returns 403)",
-      "Units 9 to 12 are concept lessons: supply and demand, the business cycle, budgets, the AUD, accounting and corporate finance carry no yearly figures. Figures from the ABS website itself were not read; the RBA tables carry the ABS series."
+      "Units 9 to 12 are concept lessons: supply and demand, the business cycle, budgets, the AUD, accounting and corporate finance carry no yearly figures. Figures from the ABS website itself were not read; the RBA tables carry the ABS series.",
+      "Unit 11-12 equity risk premium, beta and growth examples are labelled as assumptions inside the lessons, not as facts"
     ]
   }
 }
