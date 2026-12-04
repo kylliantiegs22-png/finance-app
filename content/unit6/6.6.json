@@ -1,0 +1,311 @@
+{
+ "id": "6.6",
+ "unit": 6,
+ "title": "Fees matter",
+ "objective": "Calculate how a 1% fee difference compounds over 30 years",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Managed fund fee calculator",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "MIT OpenCourseWare 15.401 Finance Theory I",
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u6l6-hook",
+    "concept": "fee-compounding",
+    "qtype": "slider",
+    "prompt": "Guess: $10,000 grows at 7% a year for 30 years. A fund charging **1% a year** leaves it growing at 6%. About how many dollars does that 1% cost you over the 30 years?",
+    "min": 0,
+    "max": 30000,
+    "step": 1000,
+    "answer": 18687.638697,
+    "tolerance": 3000,
+    "prefix": "$",
+    "calc": "10000 * 1.07^30 - 10000 * 1.06^30",
+    "explanation": "About $18,700. The 1% fee takes nearly a quarter of the final balance, because the fee compounds too.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u6l6-try-1",
+    "concept": "fee-types",
+    "qtype": "truefalse",
+    "prompt": "True or false: you always see investment fees as a separate bill.",
+    "answer": false,
+    "explanation": "Most are taken straight out of the fund, so the unit price and returns are already lower. You rarely get an invoice.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Small percentages, big dollars",
+   "body": "A yearly fee is a percentage of your **whole balance**, every year, not just your returns. Over decades the lost growth also stops compounding. A 1% difference can cost a fifth or more of your final balance, so it deserves a close look.",
+   "visual": {
+    "type": "stat",
+    "value": "1% less a year",
+    "label": "≈ 25% less after 30 years: $76,123 vs $57,435"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "What to look for",
+   "body": "Look for the total yearly cost, the [[expense ratio]] or [[management fee]], plus any entry, exit or performance fees and brokerage. Lower is not automatically better, but you need clear reasons for any extra cost. Compare like with like.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Total yearly cost (% of balance)",
+     "Entry, exit, performance fees",
+     "Brokerage and other charges"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Regular saving feels it too",
+   "body": "Fees also bite when you add money monthly. $300 a month for 30 years at 7% grows to about $366,000, but at 6% only about $301,000. The same deposits, a $65,000 gap, just from a 1% yearly fee difference.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "7% (low fee)",
+      "points": [
+       "≈ $366,000"
+      ]
+     },
+     {
+      "title": "6% (1% higher fee)",
+      "points": [
+       "≈ $301,000"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Mei's lump sum",
+   "body": "Mei, a young professional, invests **$10,000** for 30 years. Fund A grows 7% after fees. Fund B grows 6% after fees. These are examples, not forecasts.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "A: $10,000 × 1.07^30 = **$76,123**",
+     "B: $10,000 × 1.06^30 = **$57,435**",
+     "Gap: **$18,688**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l6-g-1",
+    "concept": "fee-compounding",
+    "qtype": "numeric",
+    "prompt": "What is $10,000 worth after 30 years at 7% a year, to the nearest dollar?",
+    "answer": 76122.550427,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "10000 * 1.07^30",
+    "hint": "Multiply by 1.07 thirty times.",
+    "explanation": "$10,000 × 1.07^30 ≈ $76,123.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l6-g-2",
+    "concept": "fee-compounding",
+    "qtype": "numeric",
+    "prompt": "And at 6% a year?",
+    "answer": 57434.911729,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "10000 * 1.06^30",
+    "hint": "Same calculation at 1.06.",
+    "explanation": "$10,000 × 1.06^30 ≈ $57,435.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l6-g-3",
+    "concept": "fee-percent",
+    "qtype": "numeric",
+    "prompt": "A fund charges 0.85% on a $40,000 balance. Yearly fee in dollars?",
+    "answer": 340.0,
+    "prefix": "$",
+    "calc": "40000 * 0.0085",
+    "hint": "0.85% of $40,000.",
+    "explanation": "$40,000 × 0.85% = $340.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l6-g-4",
+    "concept": "fee-types",
+    "qtype": "mcq",
+    "prompt": "Where do most fund fees come from?",
+    "options": [
+     {
+      "text": "Out of the fund, reducing your returns"
+     },
+     {
+      "text": "A separate bill each month",
+      "why": "They are usually taken from the fund."
+     },
+     {
+      "text": "Only when you sell",
+      "why": "Many are ongoing."
+     }
+    ],
+    "answer": 0,
+    "hint": "Look at how returns are quoted.",
+    "explanation": "Fees are typically deducted inside the fund.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l6-i-1",
+    "concept": "fee-compounding",
+    "qtype": "numeric",
+    "prompt": "Difference in final value between 7% and 6% on $10,000 over 30 years?",
+    "answer": 18687.638697,
+    "tolerance": 2,
+    "prefix": "$",
+    "calc": "10000 * 1.07^30 - 10000 * 1.06^30",
+    "explanation": "$76,123 − $57,435 ≈ $18,688.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l6-i-2",
+    "concept": "fee-compounding",
+    "qtype": "numeric",
+    "prompt": "That gap as a percentage of the $76,123 low-fee balance, to the nearest whole number?",
+    "answer": 24.549412,
+    "tolerance": 1,
+    "suffix": "%",
+    "calc": "(10000 * 1.07^30 - 10000 * 1.06^30) / (10000 * 1.07^30) * 100",
+    "explanation": "$18,688 ÷ $76,123 ≈ 25%.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l6-i-3",
+    "concept": "fee-percent",
+    "qtype": "numeric",
+    "prompt": "A 0.2% fee vs a 1.2% fee on a $100,000 balance. How many dollars more per year?",
+    "answer": 1000.0,
+    "prefix": "$",
+    "calc": "100000 * 0.012 - 100000 * 0.002",
+    "explanation": "$1,200 − $200 = $1,000 a year.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Find your fees",
+   "body": "Find the total yearly cost of one fund you hold, in its product disclosure statement or online. Put it as a percentage and a dollar figure.",
+   "action": "Note your **dollar fee** for a year."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Fees are a percentage of your whole balance, every year.",
+    "A 1% gap can cost about a quarter of the final balance over 30 years.",
+    "Compare total cost, not headline returns."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u6l6-r-1",
+   "concept": "fee-percent",
+   "qtype": "numeric",
+   "prompt": "0.5% fee on $60,000?",
+   "answer": 300.0,
+   "prefix": "$",
+   "calc": "60000 * 0.005",
+   "explanation": "$60,000 × 0.5% = $300.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l6-r-2",
+   "concept": "fee-compounding",
+   "qtype": "truefalse",
+   "prompt": "True or false: lost fees also lose their own future growth.",
+   "answer": true,
+   "explanation": "Money paid in fees cannot compound for you.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l6-r-3",
+   "concept": "fee-types",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The total yearly cost of a fund as a percentage is its ___ ratio.",
+   "options": [
+    "expense",
+    "happiness"
+   ],
+   "answer": 0,
+   "explanation": "The expense ratio summarises running costs.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l6-r-4",
+   "concept": "fee-compounding",
+   "qtype": "mcq",
+   "prompt": "Over decades, a small fee difference becomes…",
+   "options": [
+    {
+     "text": "A large dollar difference"
+    },
+    {
+     "text": "Irrelevant",
+     "why": "It compounds."
+    },
+    {
+     "text": "Tax-free",
+     "why": "Unrelated."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Compounding magnifies it.",
+   "difficulty": 1
+  }
+ ]
+}

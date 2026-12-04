@@ -1,0 +1,333 @@
+{
+ "id": "6.2",
+ "unit": 6,
+ "title": "Asset classes",
+ "objective": "Describe cash, bonds, property and shares by risk, return and income",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASX: Learn about investing",
+   "url": "https://www.asx.com.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Investment types",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u6l2-hook",
+    "concept": "asset-classes",
+    "qtype": "mcq",
+    "prompt": "Which main asset class has, over long periods, usually offered the **highest** growth and the **biggest** ups and downs?",
+    "options": [
+     {
+      "text": "Shares"
+     },
+     {
+      "text": "Cash",
+      "why": "Cash is the steadiest and lowest-return."
+     },
+     {
+      "text": "Bonds",
+      "why": "Bonds sit between cash and shares."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Shares have usually grown most over the long run, and swung most along the way. Risk and return travel together.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u6l2-try-1",
+    "concept": "income-vs-growth",
+    "qtype": "truefalse",
+    "prompt": "True or false: an investment can pay you in two ways, income and growth in value.",
+    "answer": true,
+    "explanation": "Income comes as interest, dividends or rent. Growth is the price rising. Together they make the [[total return]].",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Four main building blocks",
+   "body": "Most investments fall into four groups, from steadiest to most volatile. A [[bond]] is a loan that pays interest. Shares are part-ownership of companies.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "**Cash:** lowest risk, lowest return",
+     "**Bonds:** interest income, medium risk",
+     "**Property:** rent + growth, hard to sell",
+     "**Shares:** biggest swings, highest expected return"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Income and growth",
+   "body": "Each asset pays you in two ways. **Income** is cash paid out: interest, rent, dividends. **Growth** is the rise in price. Cash and bonds lean on income; shares and property combine both. [[total return]] adds the two together.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Income: interest, rent, dividends",
+     "Growth: price goes up (or down)",
+     "Total return = income + growth"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "No free lunch",
+   "body": "Higher expected return comes with bigger swings and a greater chance of loss. Cash rarely falls, but rarely beats inflation. Shares have grown more, but can drop sharply. Most people hold a **mix** matched to their goal and time horizon.",
+   "visual": {
+    "type": "stat",
+    "value": "Higher return ≈ higher risk",
+    "label": "the core trade-off across asset classes"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Priya's share",
+   "body": "Priya buys a share at **$10.00**. A year later it is **$10.60** and it paid **$0.40** in dividends. What is her total return?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Growth: $10.60 − $10.00 = **$0.60**",
+     "Income: **$0.40** dividends",
+     "Total: $1.00 ÷ $10.00 = **10%**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l2-g-1",
+    "concept": "total-return",
+    "qtype": "numeric",
+    "prompt": "A share bought at $10.00 is now $10.60 and paid $0.40 in dividends. Total gain in dollars?",
+    "answer": 1.0,
+    "prefix": "$",
+    "calc": "10.6 - 10 + 0.4",
+    "hint": "Add growth and dividends.",
+    "explanation": "$0.60 growth + $0.40 income = $1.00.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l2-g-2",
+    "concept": "total-return",
+    "qtype": "numeric",
+    "prompt": "What is that as a percentage of the $10.00 cost?",
+    "answer": 10.0,
+    "suffix": "%",
+    "calc": "(10.6 - 10 + 0.4) / 10 * 100",
+    "hint": "Gain ÷ cost × 100.",
+    "explanation": "$1.00 ÷ $10.00 = 10%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l2-g-3",
+    "concept": "asset-classes",
+    "qtype": "match",
+    "prompt": "Match each asset class to its key feature.",
+    "pairs": [
+     [
+      "Cash",
+      "Stable, low return"
+     ],
+     [
+      "Bond",
+      "Fixed interest payments"
+     ],
+     [
+      "Property",
+      "Rent plus growth"
+     ],
+     [
+      "Shares",
+      "Part-ownership of companies"
+     ]
+    ],
+    "hint": "Think what each one pays.",
+    "explanation": "Each class has a different mix of income, growth and risk.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l2-g-4",
+    "concept": "income-vs-growth",
+    "qtype": "sort",
+    "prompt": "Sort each by how it pays you.",
+    "buckets": [
+     "Income",
+     "Growth"
+    ],
+    "items": [
+     {
+      "text": "Interest on a term deposit",
+      "bucket": 0
+     },
+     {
+      "text": "Rent from a property",
+      "bucket": 0
+     },
+     {
+      "text": "A share price rising",
+      "bucket": 1
+     },
+     {
+      "text": "A dividend",
+      "bucket": 0
+     },
+     {
+      "text": "A home rising in value",
+      "bucket": 1
+     }
+    ],
+    "hint": "Is it paid to you, or a price change?",
+    "explanation": "Income is paid out as cash; growth is a rise in value you realise when you sell.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l2-i-1",
+    "concept": "income-vs-growth",
+    "qtype": "numeric",
+    "prompt": "A $400,000 rental property earns $18,000 rent a year. What is the rent as a percentage of the price?",
+    "answer": 4.5,
+    "suffix": "%",
+    "calc": "18000 / 400000 * 100",
+    "explanation": "$18,000 ÷ $400,000 = 4.5%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l2-i-2",
+    "concept": "total-return",
+    "qtype": "numeric",
+    "prompt": "Bought at $25. Now $26.50, with $1.00 in dividends. Total return, in percent?",
+    "answer": 10.0,
+    "suffix": "%",
+    "calc": "(26.5 - 25 + 1) / 25 * 100",
+    "explanation": "$2.50 ÷ $25 = 10%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l2-i-3",
+    "concept": "total-return",
+    "qtype": "numeric",
+    "prompt": "A bond bought at $100 pays $4 interest, but the price falls to $98. Total return in dollars?",
+    "answer": 2,
+    "prefix": "$",
+    "calc": "4 + (98 - 100)",
+    "explanation": "$4 income − $2 price fall = $2.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Map your assets",
+   "body": "List the money you have: cash, super, any shares or property. Beside each write its asset class.",
+   "action": "Note your **biggest** class."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Cash, bonds, property and shares differ in risk and return.",
+    "Returns come as income plus growth.",
+    "Most people hold a mix."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u6l2-r-1",
+   "concept": "total-return",
+   "qtype": "numeric",
+   "prompt": "Bought $50, now $52, dividend $1. Total gain?",
+   "answer": 3,
+   "prefix": "$",
+   "calc": "52 - 50 + 1",
+   "explanation": "$2 growth + $1 income = $3.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l2-r-2",
+   "concept": "asset-classes",
+   "qtype": "truefalse",
+   "prompt": "True or false: shares usually have the lowest risk of the main asset classes.",
+   "answer": false,
+   "explanation": "Shares have the biggest swings of the four.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l2-r-3",
+   "concept": "asset-classes",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "A ___ is a loan to a government or company.",
+   "options": [
+    "bond",
+    "share"
+   ],
+   "answer": 0,
+   "explanation": "Bonds pay interest and return your money at a set date.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l2-r-4",
+   "concept": "income-vs-growth",
+   "qtype": "mcq",
+   "prompt": "Rent from a property is…",
+   "options": [
+    {
+     "text": "Income"
+    },
+    {
+     "text": "Growth",
+     "why": "Growth is a price rise."
+    },
+    {
+     "text": "A fee",
+     "why": "It is paid to you."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Rent is income.",
+   "difficulty": 1
+  }
+ ]
+}

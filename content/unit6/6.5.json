@@ -1,0 +1,334 @@
+{
+ "id": "6.5",
+ "unit": 6,
+ "title": "Your investor profile",
+ "objective": "Set a time horizon and risk tolerance for a goal",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Risk profile",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Investing for a goal",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u6l5-hook",
+    "concept": "time-horizon",
+    "qtype": "mcq",
+    "prompt": "Which goal usually calls for the **safest** place for the money?",
+    "options": [
+     {
+      "text": "A house deposit you need in 18 months"
+     },
+     {
+      "text": "Retirement in 35 years",
+      "why": "A long horizon can ride out bad years."
+     },
+     {
+      "text": "A far-off goal in 15 years",
+      "why": "More time allows more growth assets."
+     }
+    ],
+    "answer": 0,
+    "explanation": "The shorter the [[time horizon]], the less time to recover from a fall, so stable money fits better.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u6l5-try-1",
+    "concept": "risk-tolerance",
+    "qtype": "truefalse",
+    "prompt": "True or false: your [[risk tolerance]] is only about how much money you can afford to lose.",
+    "answer": false,
+    "explanation": "It is also about how you react. If a 20% fall would make you sell in a panic, a calmer mix suits you better.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Time horizon",
+   "body": "Match each goal to its own date. **Under about two years**: keep it stable. **Five to ten years**: a mix can fit. **More than ten years**: more growth assets can be reasonable. One person can have several horizons at once.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Under ~2 years → stable",
+     "5–10 years → a mix",
+     "10+ years → can accept more growth"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Risk tolerance",
+   "body": "Ask two questions. **Can** you afford a loss: does a fall threaten your rent, bills or goal date? **Would** you hold on through one: would you panic and sell? Your answer is the lower of the two. Be honest, since a plan you abandon in a crash is worse than a calmer one you keep.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Ability",
+      "points": [
+       "Can I afford a fall?",
+       "Income, goals, savings"
+      ]
+     },
+     {
+      "title": "Willingness",
+      "points": [
+       "Would I hold on?",
+       "Temperament"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "From profile to plan",
+   "body": "Combine horizon and tolerance into a simple target mix for each goal. Then work out the **saving needed** to reach it, using the maths from Unit 2. This is general education, not a recommendation, and a licensed adviser can give personal advice.",
+   "visual": {
+    "type": "stat",
+    "value": "Goal + date + comfort = a plan",
+    "label": "general education, not personal advice"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Ana's deposit",
+   "body": "Ana, a young professional, wants **$30,000** for a house deposit in **3 years**, earning 4% on stable savings. How much a month?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Rate per month: 4% ÷ 12 = 0.333%",
+     "Payments needed: about **$786** a month",
+     "Without interest it would be $833"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l5-g-1",
+    "concept": "time-horizon",
+    "qtype": "sort",
+    "prompt": "Sort each goal by its horizon.",
+    "buckets": [
+     "Short (under 2 years)",
+     "Long (10+ years)"
+    ],
+    "items": [
+     {
+      "text": "Holiday next year",
+      "bucket": 0
+     },
+     {
+      "text": "Car in 18 months",
+      "bucket": 0
+     },
+     {
+      "text": "Retirement",
+      "bucket": 1
+     },
+     {
+      "text": "A child's education in 15 years",
+      "bucket": 1
+     }
+    ],
+    "hint": "How soon is the money needed?",
+    "explanation": "The date drives how much risk the money can take.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l5-g-2",
+    "concept": "goal-saving-amount",
+    "qtype": "numeric",
+    "prompt": "Ignoring interest, how much a month to save $30,000 in 36 months?",
+    "answer": 833.333333,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "30000 / 36",
+    "hint": "Goal ÷ months.",
+    "explanation": "$30,000 ÷ 36 ≈ $833 a month.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l5-g-3",
+    "concept": "risk-tolerance",
+    "qtype": "mcq",
+    "prompt": "What is the best test of your risk tolerance?",
+    "options": [
+     {
+      "text": "Both what you can afford and what you would actually do in a fall"
+     },
+     {
+      "text": "How you feel when markets are calm",
+      "why": "Calm is easy. Test it against a fall."
+     },
+     {
+      "text": "What a friend does",
+      "why": "Your situation is your own."
+     }
+    ],
+    "answer": 0,
+    "hint": "Think about a 20% drop.",
+    "explanation": "Combine your capacity with your real behaviour.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l5-g-4",
+    "concept": "time-horizon",
+    "qtype": "truefalse",
+    "prompt": "True or false: you should use one risk level for every goal.",
+    "answer": false,
+    "hint": "Is a house deposit like retirement?",
+    "explanation": "Each goal has its own date and its own right amount of risk.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l5-i-1",
+    "concept": "goal-saving-amount",
+    "qtype": "numeric",
+    "prompt": "A $6,000 goal in 24 months, ignoring interest. How much a month?",
+    "answer": 250.0,
+    "prefix": "$",
+    "calc": "6000 / 24",
+    "explanation": "$6,000 ÷ 24 = $250.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l5-i-2",
+    "concept": "goal-saving-amount",
+    "qtype": "numeric",
+    "prompt": "Savings of $500 a month for 5 years, ignoring interest. How much?",
+    "answer": 30000,
+    "prefix": "$",
+    "calc": "500 * 60",
+    "explanation": "$500 × 60 = $30,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l5-i-3",
+    "concept": "time-horizon",
+    "qtype": "numeric",
+    "prompt": "A goal is dated 1 March 2031. Today is 1 March 2026. How many years?",
+    "answer": 5,
+    "suffix": " years",
+    "calc": "2031 - 2026",
+    "explanation": "2031 − 2026 = 5 years, so a mix may fit.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Write a profile",
+   "body": "Pick one goal. Write the date, the amount, and what fall you could cope with. Add one word for how you would react.",
+   "action": "Complete **one line** of your profile."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Match each goal's date to how much risk it can take.",
+    "Risk tolerance is capacity and willingness.",
+    "The profile then guides the plan and the saving."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u6l5-r-1",
+   "concept": "goal-saving-amount",
+   "qtype": "numeric",
+   "prompt": "$12,000 in 48 months, ignoring interest: monthly saving?",
+   "answer": 250.0,
+   "prefix": "$",
+   "calc": "12000 / 48",
+   "explanation": "$12,000 ÷ 48 = $250.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l5-r-2",
+   "concept": "time-horizon",
+   "qtype": "truefalse",
+   "prompt": "True or false: short horizons usually suit steadier investments.",
+   "answer": true,
+   "explanation": "There is little time to recover from a fall.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l5-r-3",
+   "concept": "risk-tolerance",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "If a fall would make you sell in a panic, a ___ mix may suit you better.",
+   "options": [
+    "calmer",
+    "riskier"
+   ],
+   "answer": 0,
+   "explanation": "Choose a mix you can hold.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l5-r-4",
+   "concept": "time-horizon",
+   "qtype": "mcq",
+   "prompt": "A 10+ year horizon usually allows…",
+   "options": [
+    {
+     "text": "More growth assets"
+    },
+    {
+     "text": "Only cash",
+     "why": "That would be overly cautious for a long horizon."
+    },
+    {
+     "text": "No risk at all",
+     "why": "Risk is never zero."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Time allows more growth and recovery.",
+   "difficulty": 1
+  }
+ ]
+}

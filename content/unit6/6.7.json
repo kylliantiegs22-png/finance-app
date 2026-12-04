@@ -1,0 +1,301 @@
+{
+ "id": "6.7",
+ "unit": 6,
+ "title": "Investing vs paying debt",
+ "objective": "Compare an investment's expected return with a debt's guaranteed cost",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Pay off debt or invest",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Paying off debt",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u6l7-hook",
+    "concept": "guaranteed-return",
+    "qtype": "slider",
+    "prompt": "Guess: you put **$10,000** of spare cash on a card charging **20%** a year. About how much interest do you avoid in a year?",
+    "min": 0,
+    "max": 4000,
+    "step": 250,
+    "answer": 2000.0,
+    "tolerance": 400,
+    "prefix": "$",
+    "calc": "10000 * 0.2",
+    "explanation": "About $2,000, and it is certain. Repaying debt gives a [[guaranteed return]] equal to the interest rate. An investment's return is only expected.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u6l7-try-1",
+    "concept": "debt-vs-invest",
+    "qtype": "truefalse",
+    "prompt": "True or false: an investment expected to earn 7% always beats paying off a 20% debt.",
+    "answer": false,
+    "explanation": "The debt costs 20% for certain. The investment's 7% is only an expectation and could be negative.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "A guaranteed saving",
+   "body": "Repaying a debt saves you its interest rate, for certain. If you owe at 20%, every dollar repaid is a 20% return with no market risk. An investment's expected return is uncertain, and you may also owe tax on gains. For high-rate debt, paying it off is usually the stronger move.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Pay a 20% debt",
+      "points": [
+       "Saves 20%, certain"
+      ]
+     },
+     {
+      "title": "Invest at 7%",
+      "points": [
+       "Expected, not certain",
+       "May be taxed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "When it is closer",
+   "body": "A cheap debt, such as a low-rate home loan, is a closer call. If the debt costs 6% and a diversified investment is expected to earn more, you accept risk to try for the gap. Many people split: some extra on the debt, some invested. It depends on your comfort.",
+   "visual": {
+    "type": "stat",
+    "value": "6% certain vs ~7% expected",
+    "label": "close: risk and comfort decide"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "A sensible order",
+   "body": "A common order for spare cash: build an **emergency fund**, clear **high-rate debt**, then invest for the long term, with an eye on tax and any employer benefits. Adjust it for your own situation, since this is general education, not advice.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "1. Emergency fund",
+     "2. High-rate debt",
+     "3. Invest for long-term goals"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Leo's $5,000",
+   "body": "Leo has **$5,000** spare. His card costs 20%. An investment might earn 7% before tax, and his marginal rate is 30%. Compare a year of each.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Pay card: saves **$1,000** (certain)",
+     "Invest: $5,000 × 7% = $350 expected",
+     "After 30% tax: **$245**, and not certain"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l7-g-1",
+    "concept": "guaranteed-return",
+    "qtype": "numeric",
+    "prompt": "Repaying $5,000 of a 20% debt saves how much interest in a year?",
+    "answer": 1000.0,
+    "prefix": "$",
+    "calc": "5000 * 0.2",
+    "hint": "20% of $5,000.",
+    "explanation": "$5,000 × 20% = $1,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l7-g-2",
+    "concept": "debt-vs-invest",
+    "qtype": "numeric",
+    "prompt": "A 7% investment of $5,000 earns how much before tax, in an average year?",
+    "answer": 350.0,
+    "prefix": "$",
+    "calc": "5000 * 0.07",
+    "hint": "7% of $5,000.",
+    "explanation": "$5,000 × 7% = $350.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l7-g-3",
+    "concept": "after-tax-return",
+    "qtype": "numeric",
+    "prompt": "After 30% tax on that $350, how much is left?",
+    "answer": 245.0,
+    "prefix": "$",
+    "calc": "350 * 0.7",
+    "hint": "Keep 70%.",
+    "explanation": "$350 × 70% = $245.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l7-g-4",
+    "concept": "money-order",
+    "qtype": "order",
+    "prompt": "Put a common order for spare cash in sequence.",
+    "items": [
+     "Build an emergency fund",
+     "Clear high-rate debt",
+     "Invest for long-term goals"
+    ],
+    "hint": "What protects you first?",
+    "explanation": "Safety first, then costly debt, then investing.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l7-i-1",
+    "concept": "guaranteed-return",
+    "qtype": "numeric",
+    "prompt": "Repaying $8,000 at 18% saves how many dollars a year?",
+    "answer": 1440.0,
+    "prefix": "$",
+    "calc": "8000 * 0.18",
+    "explanation": "$8,000 × 18% = $1,440.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l7-i-2",
+    "concept": "after-tax-return",
+    "qtype": "numeric",
+    "prompt": "A 6% investment taxed at 30%: what is the after-tax return, in percent?",
+    "answer": 4.2,
+    "tolerance": 0.05,
+    "suffix": "%",
+    "calc": "6 * 0.7",
+    "explanation": "6% × 70% = 4.2%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l7-i-3",
+    "concept": "debt-vs-invest",
+    "qtype": "numeric",
+    "prompt": "A home loan costs 6%. A taxable investment is expected to earn 7% before 30% tax. After tax, how many points does the investment earn above the loan's 6%?",
+    "answer": -1.1,
+    "tolerance": 0.05,
+    "suffix": " points",
+    "calc": "7 * 0.7 - 6",
+    "explanation": "7% × 70% = 4.9%, which is 1.1 points below 6%.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Rank your options",
+   "body": "List your debts with their rates, and any investment you are considering with its expected return. Mark any debt costing more than you could reasonably earn.",
+   "action": "Circle your **highest-rate** debt."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Repaying debt is a guaranteed return equal to its rate.",
+    "Investment returns are expected, taxable and uncertain.",
+    "Emergency fund, then costly debt, then invest."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u6l7-r-1",
+   "concept": "guaranteed-return",
+   "qtype": "numeric",
+   "prompt": "$3,000 repaid on a 15% debt saves how much a year?",
+   "answer": 450.0,
+   "prefix": "$",
+   "calc": "3000 * 0.15",
+   "explanation": "$3,000 × 15% = $450.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l7-r-2",
+   "concept": "debt-vs-invest",
+   "qtype": "truefalse",
+   "prompt": "True or false: an investment return is certain, like repaying a debt.",
+   "answer": false,
+   "explanation": "Investment returns are expected, not guaranteed.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l7-r-3",
+   "concept": "money-order",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "First build an ___ fund.",
+   "options": [
+    "emergency",
+    "holiday"
+   ],
+   "answer": 0,
+   "explanation": "Safety first.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l7-r-4",
+   "concept": "after-tax-return",
+   "qtype": "mcq",
+   "prompt": "Investment gains may be…",
+   "options": [
+    {
+     "text": "Taxed"
+    },
+    {
+     "text": "Always tax-free",
+     "why": "Usually taxed."
+    },
+    {
+     "text": "Refunded",
+     "why": "Not refunded."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Tax reduces what you keep.",
+   "difficulty": 1
+  }
+ ]
+}

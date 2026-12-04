@@ -69,5 +69,21 @@
   "co-contribution": "Extra money the government adds to your super if you are a lower-income earner who makes an after-tax personal contribution, up to a limit.",
   "fhss": "First Home Super Saver Scheme: lets you save for a first home by making voluntary contributions to super and later releasing them, with their earnings, for a deposit.",
   "account-based pension": "A retirement income stream paid from your super balance. The rest stays invested, and you choose how much to draw above a yearly minimum.",
-  "age pension": "A government payment for older Australians, reduced by income and assets tests, as a safety net rather than a replacement for savings."
+  "age pension": "A government payment for older Australians, reduced by income and assets tests, as a safety net rather than a replacement for savings.",
+  "investing": "Putting money into assets such as shares, property or bonds in the hope they grow in value or pay income over time. Returns are not guaranteed.",
+  "bond": "A loan you make to a government or company. It pays regular interest and returns your money on a set date.",
+  "total return": "Everything an investment gives you in a period: income such as dividends or interest, plus any change in its price.",
+  "volatility": "How much and how fast an investment's value moves up and down. Bigger swings mean higher volatility.",
+  "drawdown": "The fall from a peak value to a later low, usually as a percentage of the peak.",
+  "sequencing risk": "The danger that poor returns arrive just as you start taking money out, so losses bite harder and recovery is slower.",
+  "diversification": "Spreading money across different investments so that one bad result does not sink the whole portfolio.",
+  "portfolio": "Your whole collection of investments, treated as one.",
+  "time horizon": "How long until you need the money. A longer horizon can ride out more ups and downs.",
+  "risk tolerance": "How much of a fall you can stomach without panicking or changing plans. It is partly about money and partly about temperament.",
+  "management fee": "A yearly percentage of your balance charged by a fund for running it. It comes out of returns, so you rarely see a bill.",
+  "expense ratio": "The total yearly running cost of a fund as a percentage of its assets.",
+  "guaranteed return": "The saving you lock in by repaying a debt: it equals the interest rate on that debt, with no market risk.",
+  "loss aversion": "People feel a loss roughly twice as strongly as an equal gain, so they avoid selling losers and can hold on too long, or panic.",
+  "recency bias": "Giving too much weight to what happened recently and assuming it will continue.",
+  "herd behaviour": "Copying what everyone else does, such as buying because prices are rising or selling because others are."
 }

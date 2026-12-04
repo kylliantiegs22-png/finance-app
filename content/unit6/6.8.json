@@ -1,0 +1,321 @@
+{
+ "id": "6.8",
+ "unit": 6,
+ "title": "Behavioural biases",
+ "objective": "Spot loss aversion, recency bias, overconfidence and herd behaviour",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Investing mistakes",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "Khan Academy: Behavioural finance",
+   "url": "https://www.khanacademy.org/economics-finance-domain/core-finance"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u6l8-hook",
+    "concept": "loss-aversion",
+    "qtype": "mcq",
+    "prompt": "A coin flip: heads you win **$200**, tails you lose **$100**. Most people refuse. Why is that interesting?",
+    "options": [
+     {
+      "text": "The average result is +$50, but a loss feels worse than a gain feels good"
+     },
+     {
+      "text": "The coin is unfair",
+      "why": "The coin is fair."
+     },
+     {
+      "text": "Winning always feels the same as losing",
+      "why": "People feel losses more strongly."
+     }
+    ],
+    "answer": 0,
+    "explanation": "On average you gain $50 per flip. Many still refuse because of [[loss aversion]].",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u6l8-try-1",
+    "concept": "recency-bias",
+    "qtype": "truefalse",
+    "prompt": "True or false: because shares rose strongly last year, they are guaranteed to rise again.",
+    "answer": false,
+    "explanation": "That is [[recency bias]]: giving too much weight to the recent past. Past returns do not predict future ones.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Our brains are not built for investing",
+   "body": "Four habits trip us up: [[loss aversion]], [[recency bias]], overconfidence and [[herd behaviour]]. Together they can push people to buy high and sell low, the opposite of the goal.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Loss aversion → panic selling",
+     "Recency bias → chasing last year's winners",
+     "Overconfidence → too much on one idea",
+     "Herd → buying at the peak"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "What it costs",
+   "body": "Selling after a fall locks in the loss and misses the recovery. Chasing a hot investment often means buying near the top. Frequent trading also adds fees and tax.",
+   "visual": {
+    "type": "stat",
+    "value": "Buy high, sell low",
+    "label": "a common cost of emotional investing"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Simple defences",
+   "body": "Decide your plan in advance and write it down. Invest regularly rather than trying to time the market. Keep a mix you can hold through a fall. Wait a day before any big move, and ask: am I acting on a plan or on a feeling?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Write the plan before the fall",
+     "Invest regularly",
+     "Pause before big moves"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Priya's panic",
+   "body": "Priya invests **$10,000**. It falls 20% to **$8,000**. She panics and sells. The market then recovers 25%, which would have taken her back to $10,000.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Held: $8,000 × 1.25 = **$10,000**",
+     "Sold at $8,000 and stayed out: **$8,000**",
+     "Panic cost her **$2,000**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l8-g-1",
+    "concept": "loss-aversion",
+    "qtype": "numeric",
+    "prompt": "The coin flip: 50% chance of +$200 and 50% chance of −$100. What is the average result per flip?",
+    "answer": 50.0,
+    "prefix": "$",
+    "calc": "0.5 * 200 - 0.5 * 100",
+    "hint": "Half the time +200, half the time −100.",
+    "explanation": "$100 − $50 = +$50 on average.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l8-g-2",
+    "concept": "loss-aversion",
+    "qtype": "match",
+    "prompt": "Match each bias to what it looks like.",
+    "pairs": [
+     [
+      "Loss aversion",
+      "Selling in a panic after a fall"
+     ],
+     [
+      "Recency bias",
+      "Assuming last year's trend will continue"
+     ],
+     [
+      "Overconfidence",
+      "Putting too much into one idea"
+     ],
+     [
+      "Herd behaviour",
+      "Buying because everyone else is"
+     ]
+    ],
+    "hint": "Which is fear, which is the crowd?",
+    "explanation": "Each bias is a shortcut that misleads: fear, recent memory, certainty or the crowd.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l8-g-3",
+    "concept": "loss-aversion",
+    "qtype": "numeric",
+    "prompt": "Priya's $8,000 recovers 25%. What would it have been worth if she had held?",
+    "answer": 10000.0,
+    "prefix": "$",
+    "calc": "8000 * 1.25",
+    "hint": "Multiply by 1.25.",
+    "explanation": "$8,000 × 1.25 = $10,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u6l8-g-4",
+    "concept": "herd-behaviour",
+    "qtype": "mcq",
+    "prompt": "Everyone you know is buying a hot investment that has doubled this year. What is the best first step?",
+    "options": [
+     {
+      "text": "Pause, check it against your plan and risk tolerance"
+     },
+     {
+      "text": "Buy straight away before it rises more",
+      "why": "That is herd behaviour."
+     },
+     {
+      "text": "Sell everything else to buy it",
+      "why": "A big bet from FOMO is risky."
+     }
+    ],
+    "answer": 0,
+    "hint": "What should drive your decision?",
+    "explanation": "A plan protects you from the crowd's mood.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l8-i-1",
+    "concept": "loss-aversion",
+    "qtype": "numeric",
+    "prompt": "A balance falls from $50,000 to $40,000 and the holder sells. It then recovers 25%. What would it have been worth if held?",
+    "answer": 50000.0,
+    "prefix": "$",
+    "calc": "40000 * 1.25",
+    "explanation": "$40,000 × 1.25 = $50,000. Selling gave up the recovery.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l8-i-2",
+    "concept": "overconfidence",
+    "qtype": "numeric",
+    "prompt": "Someone puts 70% of $20,000 into one company's shares. How many dollars is that?",
+    "answer": 14000.0,
+    "prefix": "$",
+    "calc": "20000 * 0.7",
+    "explanation": "$20,000 × 70% = $14,000, a very concentrated bet.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u6l8-i-3",
+    "concept": "recency-bias",
+    "qtype": "numeric",
+    "prompt": "A fund returned +30% last year. Someone expects +30% next year. If it actually returns +5%, how many percentage points short are they?",
+    "answer": 25,
+    "suffix": " points",
+    "calc": "30 - 5",
+    "explanation": "30 − 5 = 25 percentage points short.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Write your rule",
+   "body": "Write one rule for what you will do if your investments fall 20%. Share it with someone you trust.",
+   "action": "Put your **rule** in your phone notes."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Loss aversion, recency bias, overconfidence and herding trip up investors.",
+    "Panic selling and chasing trends lock in poor timing.",
+    "A written plan and regular investing are the defences."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u6l8-r-1",
+   "concept": "loss-aversion",
+   "qtype": "numeric",
+   "prompt": "A $20,000 balance falls 20%. What is it worth?",
+   "answer": 16000.0,
+   "prefix": "$",
+   "calc": "20000 * 0.8",
+   "explanation": "$20,000 × 80% = $16,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l8-r-2",
+   "concept": "herd-behaviour",
+   "qtype": "truefalse",
+   "prompt": "True or false: buying because everyone is buying is a sound reason on its own.",
+   "answer": false,
+   "explanation": "Prices can already be high, and the crowd can turn.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l8-r-3",
+   "concept": "recency-bias",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Recency bias overweights the ___ past.",
+   "options": [
+    "recent",
+    "distant"
+   ],
+   "answer": 0,
+   "explanation": "It treats recent events as the trend.",
+   "difficulty": 1
+  },
+  {
+   "id": "u6l8-r-4",
+   "concept": "overconfidence",
+   "qtype": "mcq",
+   "prompt": "Overconfidence can lead to…",
+   "options": [
+    {
+     "text": "Too much money in one idea"
+    },
+    {
+     "text": "Better diversification",
+     "why": "The opposite."
+    },
+    {
+     "text": "Lower fees",
+     "why": "Unrelated."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Believing you know more than you do concentrates bets.",
+   "difficulty": 1
+  }
+ ]
+}
