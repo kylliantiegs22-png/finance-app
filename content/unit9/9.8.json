@@ -1,0 +1,325 @@
+{
+ "id": "9.8",
+ "unit": 9,
+ "title": "How macro moves markets",
+ "objective": "Link rates, inflation and growth to share and bond prices, including the yield curve",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "RBA: Education",
+   "url": "https://www.rba.gov.au/education/"
+  },
+  {
+   "name": "RBA: Statistical tables",
+   "url": "https://www.rba.gov.au/statistics/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u9l8-hook",
+    "concept": "rates-and-prices",
+    "qtype": "mcq",
+    "prompt": "Guess: rates rise sharply. What tends to happen to bond prices?",
+    "options": [
+     {
+      "text": "They fall"
+     },
+     {
+      "text": "They rise",
+      "why": "Existing bonds pay less than new ones, so they lose value."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Existing bonds become less attractive.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u9l8-try-1",
+    "concept": "rates-and-prices",
+    "qtype": "truefalse",
+    "prompt": "True or false: higher interest rates tend to lower the value of future company profits today.",
+    "answer": true,
+    "explanation": "A higher [[discount rate]] shrinks present values.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Rates and prices",
+   "body": "Higher rates make borrowing dearer, savings more attractive and future profits worth less today (a higher [[discount rate]]). Share and bond prices often dip when rates rise. When rates fall, they tend to rise. It is a tendency, not a rule.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Rates up",
+      "points": [
+       "Bond prices down",
+       "Shares often dip"
+      ]
+     },
+     {
+      "title": "Rates down",
+      "points": [
+       "Bond prices up",
+       "Shares often rise"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Inflation and growth",
+   "body": "Surprise inflation pushes rate fears and can hurt both shares and bonds. Strong growth helps profits but may bring higher rates. Weak growth hurts profits but may bring cuts. Markets react to surprises versus expectations, not to good or bad news alone.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Data surprises",
+     "Rate expectations shift",
+     "Prices adjust fast"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The yield curve",
+   "body": "The [[yield curve]] plots [[bond yield]] against maturity. Normally it slopes up: longer loans pay more. When short rates exceed long rates the curve \"inverts\", a pattern that has often come before slowdowns. It is a clue, not a forecast.",
+   "visual": {
+    "type": "stat",
+    "value": "Inverted curve",
+    "label": "short yields above long yields"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Leo's bond",
+   "body": "Leo holds a **$1,000** bond paying **4%** ($40 a year). New bonds now pay **5%**. If buyers want a 5% yield, what is the bond worth roughly?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "$40 ÷ 5% = **$800**",
+     "The price fell to about $800",
+     "Yield rose to 5%, price fell 20%"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l8-g-1",
+    "concept": "bond-yield",
+    "qtype": "numeric",
+    "prompt": "A bond pays $60 a year. The market yield is 4%. Fair price (nearest dollar)?",
+    "answer": 1500.0,
+    "prefix": "$",
+    "calc": "60 / 0.04",
+    "hint": "Coupon ÷ yield.",
+    "explanation": "$60 ÷ 0.04 = $1,500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l8-g-2",
+    "concept": "bond-yield",
+    "qtype": "numeric",
+    "prompt": "Same bond, market yield rises to 6%. New fair price?",
+    "answer": 1000.0,
+    "prefix": "$",
+    "calc": "60 / 0.06",
+    "hint": "Same method, higher yield.",
+    "explanation": "$60 ÷ 0.06 = $1,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l8-g-3",
+    "concept": "yield-curve",
+    "qtype": "mcq",
+    "prompt": "Short-term yields are above long-term yields. The curve is…",
+    "options": [
+     {
+      "text": "Inverted"
+     },
+     {
+      "text": "Normal",
+      "why": "Normal slopes upward."
+     }
+    ],
+    "answer": 0,
+    "hint": "Which is higher?",
+    "explanation": "That shape is called inverted.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l8-g-4",
+    "concept": "macro-markets",
+    "qtype": "truefalse",
+    "prompt": "True or false: markets react to the news itself, not to how it compares with expectations.",
+    "answer": false,
+    "hint": "Expected news is already priced in.",
+    "explanation": "Surprises versus expectations move prices.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l8-i-1",
+    "concept": "bond-yield",
+    "qtype": "numeric",
+    "prompt": "A bond pays $30 a year. Market yield 3%. Fair price?",
+    "answer": 1000.0,
+    "prefix": "$",
+    "calc": "30 / 0.03",
+    "explanation": "$30 ÷ 0.03 = $1,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l8-i-2",
+    "concept": "bond-yield",
+    "qtype": "numeric",
+    "prompt": "Same bond when yield rises to 5%. New fair price?",
+    "answer": 600.0,
+    "prefix": "$",
+    "calc": "30 / 0.05",
+    "explanation": "$30 ÷ 0.05 = $600.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l8-i-3",
+    "concept": "rates-and-prices",
+    "qtype": "sort",
+    "prompt": "Tends to lift or lower bond prices?",
+    "buckets": [
+     "Lifts bond prices",
+     "Lowers bond prices"
+    ],
+    "items": [
+     {
+      "text": "Rate cuts",
+      "bucket": 0
+     },
+     {
+      "text": "Falling inflation",
+      "bucket": 0
+     },
+     {
+      "text": "Rate rises",
+      "bucket": 1
+     },
+     {
+      "text": "Surprise inflation",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Bond prices move opposite to yields.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Watch a headline",
+   "body": "Find a news item about a rate decision or CPI release. Note what the market expected.",
+   "action": "Write whether it was a surprise."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Higher rates tend to lower share and bond prices.",
+    "Markets react to surprises.",
+    "An inverted curve is a warning clue."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u9l8-r-1",
+   "concept": "bond-yield",
+   "qtype": "numeric",
+   "prompt": "$50 coupon, market yield 5%. Fair price?",
+   "answer": 1000.0,
+   "prefix": "$",
+   "calc": "50 / 0.05",
+   "explanation": "$50 ÷ 0.05 = $1,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l8-r-2",
+   "concept": "yield-curve",
+   "qtype": "truefalse",
+   "prompt": "True or false: an inverted curve has often come before slowdowns.",
+   "answer": true,
+   "explanation": "A clue, not a forecast.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l8-r-3",
+   "concept": "rates-and-prices",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "When rates rise, bond prices tend to ___.",
+   "options": [
+    "fall",
+    "rise"
+   ],
+   "answer": 0,
+   "explanation": "Bond prices fall.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l8-r-4",
+   "concept": "macro-markets",
+   "qtype": "mcq",
+   "prompt": "Which moves prices most?",
+   "options": [
+    {
+     "text": "News that differs from expectations"
+    },
+    {
+     "text": "Expected news",
+     "why": "Already priced in."
+    },
+    {
+     "text": "Old news",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Surprises matter.",
+   "difficulty": 1
+  }
+ ]
+}

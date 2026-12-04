@@ -1,0 +1,325 @@
+{
+ "id": "9.6",
+ "unit": 9,
+ "title": "Jobs and wages",
+ "objective": "Read the unemployment rate and judge pay rises against inflation",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ABS: Labour Force, Australia",
+   "url": "https://www.abs.gov.au/"
+  },
+  {
+   "name": "RBA Table H5: Labour force",
+   "url": "https://www.rba.gov.au/statistics/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u9l6-hook",
+    "concept": "unemployment",
+    "qtype": "slider",
+    "prompt": "Guess: 1,000 people are in the labour force and 49 are looking for work. What is the unemployment rate?",
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "answer": 4.9,
+    "tolerance": 1,
+    "suffix": "%",
+    "calc": "49 / 1000 * 100",
+    "explanation": "4.9%. Unemployed ÷ labour force.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u9l6-try-1",
+    "concept": "unemployment",
+    "qtype": "truefalse",
+    "prompt": "True or false: someone who is not looking for work counts as unemployed.",
+    "answer": false,
+    "explanation": "The [[unemployment rate]] only counts people actively looking.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The unemployment rate",
+   "body": "The [[unemployment rate]] is people looking for work as a share of the [[labour force]]. It was {{unemploymentRate}} in October 2026 (seasonally adjusted, ABS data via RBA table H5). It lags the economy and leads to wage pressure.",
+   "visual": {
+    "type": "stat",
+    "value": "Unemployed ÷ labour force",
+    "label": "ABS, monthly"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Tight versus slack",
+   "body": "When unemployment is low, workers have more bargaining power and wages tend to rise faster, which can push inflation. When it is high, wage growth slows and spending weakens. The RBA watches jobs and wages for this reason.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Tight labour market",
+      "points": [
+       "Low unemployment",
+       "Faster wage growth"
+      ]
+     },
+     {
+      "title": "Slack labour market",
+      "points": [
+       "High unemployment",
+       "Slower wage growth"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Wages versus prices",
+   "body": "A pay rise matters after prices. [[Real wages]] ≈ wage growth minus inflation. If your pay rises 3% and prices rise {{cpiAnnual}}, you can buy less than before. Negotiate with inflation in mind.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Pay rise %",
+     "Minus inflation %",
+     "= Real pay change"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Sam's raise",
+   "body": "Sam earns **$70,000** and gets a **3%** raise, while prices rise **3.9%**. What is the dollar raise, and the approximate real change?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Raise: $70,000 × 3% = **$2,100**",
+     "Real: 3% − 3.9% = **−0.9%**",
+     "Pay rose, but buying power fell"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l6-g-1",
+    "concept": "unemployment",
+    "qtype": "numeric",
+    "prompt": "40 people are unemployed in a labour force of 800. Rate?",
+    "answer": 5.0,
+    "suffix": "%",
+    "calc": "40 / 800 * 100",
+    "hint": "Unemployed ÷ labour force.",
+    "explanation": "40 ÷ 800 = 5%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l6-g-2",
+    "concept": "wage-growth",
+    "qtype": "numeric",
+    "prompt": "A $60,000 salary gets a 4% raise. Dollar raise?",
+    "answer": 2400.0,
+    "prefix": "$",
+    "calc": "60000 * 0.04",
+    "hint": "Salary × rate.",
+    "explanation": "4% of $60,000 = $2,400.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l6-g-3",
+    "concept": "wage-growth",
+    "qtype": "numeric",
+    "prompt": "Pay rises 5%, inflation is 3.5%. Approximate real change?",
+    "answer": 1.5,
+    "tolerance": 0.05,
+    "suffix": "%",
+    "calc": "5 - 3.5",
+    "hint": "Subtract inflation.",
+    "explanation": "5% − 3.5% = 1.5%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l6-g-4",
+    "concept": "labour-market",
+    "qtype": "mcq",
+    "prompt": "Unemployment is very low. What tends to happen to wage growth?",
+    "options": [
+     {
+      "text": "It tends to rise"
+     },
+     {
+      "text": "It tends to fall",
+      "why": "Workers have more power, so pay rises."
+     }
+    ],
+    "answer": 0,
+    "hint": "Who has bargaining power?",
+    "explanation": "Tight markets lift wages.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l6-i-1",
+    "concept": "unemployment",
+    "qtype": "numeric",
+    "prompt": "36 unemployed in a labour force of 900. Rate?",
+    "answer": 4.0,
+    "suffix": "%",
+    "calc": "36 / 900 * 100",
+    "explanation": "36 ÷ 900 = 4%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l6-i-2",
+    "concept": "wage-growth",
+    "qtype": "numeric",
+    "prompt": "$85,000 salary, 2.8% rise. Dollar raise (nearest dollar)?",
+    "answer": 2380.0,
+    "prefix": "$",
+    "calc": "85000 * 0.028",
+    "explanation": "2.8% of $85,000 = $2,380.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l6-i-3",
+    "concept": "labour-market",
+    "qtype": "sort",
+    "prompt": "Tight or slack?",
+    "buckets": [
+     "Tight",
+     "Slack"
+    ],
+    "items": [
+     {
+      "text": "Low unemployment",
+      "bucket": 0
+     },
+     {
+      "text": "Employers struggle to hire",
+      "bucket": 0
+     },
+     {
+      "text": "Many job seekers per vacancy",
+      "bucket": 1
+     },
+     {
+      "text": "Slow wage growth",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Tight markets favour workers.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Check your raise",
+   "body": "Compare your last pay rise (%) with inflation over the same year.",
+   "action": "Write whether your real pay rose or fell."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Unemployment is the share of job seekers in the labour force.",
+    "Tight labour markets lift wages.",
+    "Real pay is pay growth minus inflation."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u9l6-r-1",
+   "concept": "wage-growth",
+   "qtype": "numeric",
+   "prompt": "$50,000 salary, 3% raise. Dollar raise?",
+   "answer": 1500.0,
+   "prefix": "$",
+   "calc": "50000 * 0.03",
+   "explanation": "3% of $50,000 = $1,500.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l6-r-2",
+   "concept": "unemployment",
+   "qtype": "truefalse",
+   "prompt": "True or false: the unemployment rate only counts people looking for work.",
+   "answer": true,
+   "explanation": "Not-looking people are outside the labour force.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l6-r-3",
+   "concept": "wage-growth",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Pay rise minus inflation gives ___ wage change.",
+   "options": [
+    "real",
+    "nominal"
+   ],
+   "answer": 0,
+   "explanation": "Real wage change.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l6-r-4",
+   "concept": "labour-market",
+   "qtype": "mcq",
+   "prompt": "A slack labour market means…",
+   "options": [
+    {
+     "text": "Plenty of people looking for work"
+    },
+    {
+     "text": "Lots of vacancies",
+     "why": "That is tight."
+    },
+    {
+     "text": "High wage growth",
+     "why": "Usually slower."
+    }
+   ],
+   "answer": 0,
+   "explanation": "More job seekers than jobs.",
+   "difficulty": 1
+  }
+ ]
+}

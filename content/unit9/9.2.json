@@ -1,0 +1,311 @@
+{
+ "id": "9.2",
+ "unit": 9,
+ "title": "GDP and the business cycle",
+ "objective": "Name the cycle's phases and what markets tend to do in each",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ABS: Australian National Accounts",
+   "url": "https://www.abs.gov.au/"
+  },
+  {
+   "name": "RBA: Education: The business cycle",
+   "url": "https://www.rba.gov.au/education/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u9l2-hook",
+    "concept": "gdp",
+    "qtype": "slider",
+    "prompt": "Guess: if an economy of $2,000 billion grows 3%, how many billions does it add?",
+    "min": 0,
+    "max": 200,
+    "step": 10,
+    "answer": 60.0,
+    "tolerance": 10,
+    "prefix": "$",
+    "suffix": "b",
+    "calc": "2000 * 0.03",
+    "explanation": "$60 billion: 3% of $2,000 billion.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u9l2-try-1",
+    "concept": "gdp",
+    "qtype": "truefalse",
+    "prompt": "True or false: [[GDP]] measures the value of what a country produces.",
+    "answer": true,
+    "explanation": "It adds up goods and services produced in a period.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "GDP in one line",
+   "body": "[[GDP]] is the value of goods and services produced in a country over a period. The ABS publishes it every quarter. \"Real\" GDP strips out price rises, so it shows growth in actual output. Year-ended real GDP growth was {{gdpGrowthYear}} in the September quarter 2026.",
+   "visual": {
+    "type": "stat",
+    "value": "Output, adjusted for prices",
+    "label": "real GDP"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The cycle",
+   "body": "Economies cycle: **expansion** (growth, jobs), **peak**, **contraction** (slowdown), **trough**, then recovery. A [[recession]] is a sustained fall in output. Cycles are not regular, and no one calls the turn reliably.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Expansion",
+     "Peak",
+     "Contraction",
+     "Trough → recovery"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Cycle and markets",
+   "body": "Share markets look ahead. They often fall before the economy does, and recover before the data does. Defensive businesses (food, utilities) hold up better in slowdowns, cyclical ones (travel, building) swing more.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Cyclical",
+      "points": [
+       "Travel, building",
+       "Swings with growth"
+      ]
+     },
+     {
+      "title": "Defensive",
+      "points": [
+       "Food, utilities",
+       "Steadier"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Jo and the slowdown",
+   "body": "Real GDP growth goes **+0.5%**, then **−0.2%**, then **−0.4%** over three quarters. Is this a recession by the rule of thumb?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Quarter 1: +0.5% (growing)",
+     "Quarters 2 and 3: **−0.2%, −0.4%**",
+     "Two quarters in a row of decline: **yes**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l2-g-1",
+    "concept": "gdp",
+    "qtype": "numeric",
+    "prompt": "An economy of $1,500 billion grows 2.4%. How many billions added?",
+    "answer": 36.0,
+    "prefix": "$",
+    "suffix": "b",
+    "calc": "1500 * 0.024",
+    "hint": "Size × rate.",
+    "explanation": "2.4% of $1,500b = $36b.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l2-g-2",
+    "concept": "gdp",
+    "qtype": "numeric",
+    "prompt": "Nominal growth is 6%, inflation is 4%. Approximate real growth?",
+    "answer": 2,
+    "suffix": "%",
+    "calc": "6 - 4",
+    "hint": "Take off the price rises.",
+    "explanation": "6% − 4% ≈ 2%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l2-g-3",
+    "concept": "business-cycle",
+    "qtype": "mcq",
+    "prompt": "Which comes right after a peak?",
+    "options": [
+     {
+      "text": "Contraction"
+     },
+     {
+      "text": "Expansion",
+      "why": "Expansion comes before the peak."
+     }
+    ],
+    "answer": 0,
+    "hint": "Think of the order.",
+    "explanation": "Peak, then contraction.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l2-g-4",
+    "concept": "recession",
+    "qtype": "truefalse",
+    "prompt": "True or false: a recession always lasts a full year.",
+    "answer": false,
+    "hint": "Check the rule of thumb.",
+    "explanation": "The rule of thumb is two quarters, not a fixed year.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l2-i-1",
+    "concept": "gdp",
+    "qtype": "numeric",
+    "prompt": "$1,800 billion grows 2.5%. How many billions added?",
+    "answer": 45.0,
+    "prefix": "$",
+    "suffix": "b",
+    "calc": "1800 * 0.025",
+    "explanation": "2.5% of $1,800b = $45b.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l2-i-2",
+    "concept": "gdp",
+    "qtype": "numeric",
+    "prompt": "Nominal growth 7.5%, inflation 3.5%. Approximate real growth?",
+    "answer": 4.0,
+    "suffix": "%",
+    "calc": "7.5 - 3.5",
+    "explanation": "7.5% − 3.5% ≈ 4%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l2-i-3",
+    "concept": "business-cycle",
+    "qtype": "order",
+    "prompt": "Order the cycle.",
+    "items": [
+     "Expansion",
+     "Peak",
+     "Contraction",
+     "Trough"
+    ],
+    "explanation": "Up, top, down, bottom.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Find the latest",
+   "body": "Look up the latest GDP release from the ABS. Note the quarter and year-ended growth.",
+   "action": "Write them down."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "GDP is the value of what a country produces.",
+    "The cycle: expansion, peak, contraction, trough.",
+    "Markets look ahead of the data."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u9l2-r-1",
+   "concept": "gdp",
+   "qtype": "numeric",
+   "prompt": "3% of a $1,000 billion economy, in billions?",
+   "answer": 30.0,
+   "prefix": "$",
+   "suffix": "b",
+   "calc": "1000 * 0.03",
+   "explanation": "3% of $1,000b = $30b.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l2-r-2",
+   "concept": "gdp",
+   "qtype": "truefalse",
+   "prompt": "True or false: real GDP strips out price rises.",
+   "answer": true,
+   "explanation": "That shows actual output growth.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l2-r-3",
+   "concept": "recession",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "A common rule of thumb for a recession is two quarters of ___ real GDP.",
+   "options": [
+    "falling",
+    "rising"
+   ],
+   "answer": 0,
+   "explanation": "Falling output.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l2-r-4",
+   "concept": "business-cycle",
+   "qtype": "mcq",
+   "prompt": "A trough is the…",
+   "options": [
+    {
+     "text": "Low point before recovery"
+    },
+    {
+     "text": "High point",
+     "why": "That is the peak."
+    },
+    {
+     "text": "Inflation target",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "The bottom of the cycle.",
+   "difficulty": 1
+  }
+ ]
+}

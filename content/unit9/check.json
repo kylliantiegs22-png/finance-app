@@ -1,0 +1,176 @@
+{
+ "id": "9.check",
+ "unit": 9,
+ "title": "Unit 9 check: Economics for investors",
+ "passPct": 80,
+ "questions": [
+  {
+   "id": "u9c-01",
+   "concept": "price-shifts",
+   "qtype": "mcq",
+   "prompt": "A drought wipes out much of a crop. All else equal, its price…",
+   "options": [
+    {
+     "text": "Rises"
+    },
+    {
+     "text": "Falls",
+     "why": "Less supply pushes price up."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Lower supply lifts prices.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9c-02",
+   "concept": "equilibrium",
+   "qtype": "numeric",
+   "prompt": "At $30, buyers want 900 and sellers offer 600. Shortage?",
+   "answer": 300,
+   "calc": "900 - 600",
+   "explanation": "900 − 600 = 300.",
+   "difficulty": 2
+  },
+  {
+   "id": "u9c-03",
+   "concept": "supply-demand",
+   "qtype": "truefalse",
+   "prompt": "True or false: more supply with the same demand lowers price.",
+   "answer": true,
+   "explanation": "Sellers compete harder.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9c-04",
+   "concept": "gdp",
+   "qtype": "numeric",
+   "prompt": "A $2,200 billion economy grows 2%. Billions added?",
+   "answer": 44.0,
+   "prefix": "$",
+   "suffix": "b",
+   "calc": "2200 * 0.02",
+   "explanation": "2% of $2,200b = $44b.",
+   "difficulty": 2
+  },
+  {
+   "id": "u9c-05",
+   "concept": "business-cycle",
+   "qtype": "order",
+   "prompt": "Order the cycle.",
+   "items": [
+    "Expansion",
+    "Peak",
+    "Contraction",
+    "Trough"
+   ],
+   "explanation": "Up, top, down, bottom.",
+   "difficulty": 2
+  },
+  {
+   "id": "u9c-06",
+   "concept": "cpi",
+   "qtype": "numeric",
+   "prompt": "A $80 bill rises 5%. New amount?",
+   "answer": 84.0,
+   "prefix": "$",
+   "calc": "80 * 1.05",
+   "explanation": "$80 × 1.05 = $84.",
+   "difficulty": 2
+  },
+  {
+   "id": "u9c-07",
+   "concept": "real-vs-nominal",
+   "qtype": "numeric",
+   "prompt": "Savings rate 3%, inflation 3.9%. Approximate real return?",
+   "answer": -0.9,
+   "tolerance": 0.05,
+   "suffix": "%",
+   "calc": "3 - 3.9",
+   "explanation": "3% − 3.9% = −0.9%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u9c-08",
+   "concept": "cash-rate",
+   "qtype": "mcq",
+   "prompt": "Inflation is well above target. The RBA would tend to…",
+   "options": [
+    {
+     "text": "Raise the cash rate"
+    },
+    {
+     "text": "Cut the cash rate",
+     "why": "That would add to inflation."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Higher rates cool demand.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9c-09",
+   "concept": "rate-pass-through",
+   "qtype": "numeric",
+   "prompt": "A $500,000 variable loan, rate up 0.25 points. Extra interest a year?",
+   "answer": 1250.0,
+   "prefix": "$",
+   "calc": "500000 * 0.0025",
+   "explanation": "0.25% of $500,000 = $1,250.",
+   "difficulty": 2
+  },
+  {
+   "id": "u9c-10",
+   "concept": "fiscal-vs-monetary",
+   "qtype": "truefalse",
+   "prompt": "True or false: tax and spending decisions are fiscal policy.",
+   "answer": true,
+   "explanation": "Fiscal covers tax and spending.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9c-11",
+   "concept": "deficit-surplus",
+   "qtype": "numeric",
+   "prompt": "Deficit $50b in a $2,500b economy. Percent of GDP?",
+   "answer": 2.0,
+   "suffix": "%",
+   "calc": "50 / 2500 * 100",
+   "explanation": "$50b ÷ $2,500b = 2%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u9c-12",
+   "concept": "unemployment",
+   "qtype": "numeric",
+   "prompt": "45 unemployed in a labour force of 900. Rate?",
+   "answer": 5.0,
+   "suffix": "%",
+   "calc": "45 / 900 * 100",
+   "explanation": "45 ÷ 900 = 5%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u9c-13",
+   "concept": "exchange-rate",
+   "qtype": "numeric",
+   "prompt": "A US$130 item at 0.65 USD per AUD. Cost in AUD?",
+   "answer": 200.0,
+   "prefix": "A$",
+   "calc": "130 / 0.65",
+   "explanation": "$130 ÷ 0.65 = A$200.",
+   "difficulty": 2
+  },
+  {
+   "id": "u9c-14",
+   "concept": "bond-yield",
+   "qtype": "numeric",
+   "prompt": "A $40 coupon bond when market yield is 5%. Fair price?",
+   "answer": 800.0,
+   "prefix": "$",
+   "calc": "40 / 0.05",
+   "explanation": "$40 ÷ 0.05 = $800.",
+   "difficulty": 2
+  }
+ ]
+}

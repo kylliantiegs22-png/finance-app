@@ -1,0 +1,329 @@
+{
+ "id": "9.5",
+ "unit": 9,
+ "title": "Government budgets",
+ "objective": "Tell fiscal from monetary policy and read a deficit figure",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "Australian Treasury: Budget basics",
+   "url": "https://treasury.gov.au/"
+  },
+  {
+   "name": "RBA: Education",
+   "url": "https://www.rba.gov.au/education/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u9l5-hook",
+    "concept": "fiscal-vs-monetary",
+    "qtype": "mcq",
+    "prompt": "Guess: which body sets interest rates, and which sets taxes and spending?",
+    "options": [
+     {
+      "text": "RBA sets rates; government sets tax and spending"
+     },
+     {
+      "text": "Government sets rates; RBA sets tax",
+      "why": "The other way round."
+     },
+     {
+      "text": "The ATO sets both",
+      "why": "No."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Monetary policy sits with the RBA. [[Fiscal policy]] sits with government.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u9l5-try-1",
+    "concept": "deficit-surplus",
+    "qtype": "truefalse",
+    "prompt": "True or false: a [[budget deficit]] means spending exceeded revenue.",
+    "answer": true,
+    "explanation": "The gap is funded by borrowing.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Two levers",
+   "body": "[[Fiscal policy]] is taxing and spending, decided by government. Monetary policy is interest rates, decided by the RBA. Both steer the economy: government can spend more to lift it, the RBA can cut rates.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Fiscal",
+      "points": [
+       "Taxes and spending",
+       "Government"
+      ]
+     },
+     {
+      "title": "Monetary",
+      "points": [
+       "Interest rates",
+       "RBA"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Deficits and surpluses",
+   "body": "Each budget has revenue (taxes) and spending. Revenue minus spending is the balance. A negative balance is a [[budget deficit]]. A positive balance is a [[budget surplus]]. Yearly deficits add up as [[government debt]].",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Revenue − spending",
+     "Negative → deficit",
+     "Positive → surplus",
+     "Deficits add to debt"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Reading a deficit",
+   "body": "A deficit figure alone means little. Compare it with the size of the economy: deficit ÷ GDP. A $30b deficit in a $2,000b economy is 1.5% of GDP. Also ask why: recession, one-off spending or a lasting gap.",
+   "visual": {
+    "type": "stat",
+    "value": "Deficit ÷ GDP",
+    "label": "the useful ratio"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: the budget bottom line",
+   "body": "Revenue is **$700b**, spending **$740b**. GDP is **$2,500b**. What is the balance and the share of GDP?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Balance: $700b − $740b = **−$40b** (deficit)",
+     "Share: $40b ÷ $2,500b = **1.6%**",
+     "Debt rises by about $40b"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l5-g-1",
+    "concept": "deficit-surplus",
+    "qtype": "numeric",
+    "prompt": "Revenue $650b, spending $620b. Balance in billions? (negative = deficit)",
+    "answer": 30,
+    "prefix": "$",
+    "suffix": "b",
+    "calc": "650 - 620",
+    "hint": "Revenue minus spending.",
+    "explanation": "$650b − $620b = +$30b surplus.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l5-g-2",
+    "concept": "deficit-surplus",
+    "qtype": "numeric",
+    "prompt": "Deficit $45b in a $2,250b economy. Percent of GDP?",
+    "answer": 2.0,
+    "suffix": "%",
+    "calc": "45 / 2250 * 100",
+    "hint": "Deficit ÷ GDP.",
+    "explanation": "$45b ÷ $2,250b = 2%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l5-g-3",
+    "concept": "fiscal-vs-monetary",
+    "qtype": "mcq",
+    "prompt": "The government cuts income tax to lift spending. That is…",
+    "options": [
+     {
+      "text": "Fiscal policy"
+     },
+     {
+      "text": "Monetary policy",
+      "why": "That is interest rates."
+     }
+    ],
+    "answer": 0,
+    "hint": "Taxes or interest rates?",
+    "explanation": "Tax and spending is fiscal.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l5-g-4",
+    "concept": "deficit-surplus",
+    "qtype": "truefalse",
+    "prompt": "True or false: a deficit and debt are the same thing.",
+    "answer": false,
+    "hint": "Flow versus stock.",
+    "explanation": "A deficit is one year's gap. Debt is the total owed.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l5-i-1",
+    "concept": "deficit-surplus",
+    "qtype": "numeric",
+    "prompt": "Revenue $710b, spending $758b. Deficit in billions?",
+    "answer": 48,
+    "prefix": "$",
+    "suffix": "b",
+    "calc": "758 - 710",
+    "explanation": "$758b − $710b = $48b deficit.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l5-i-2",
+    "concept": "deficit-surplus",
+    "qtype": "numeric",
+    "prompt": "Deficit $36b, GDP $2,400b. Percent of GDP?",
+    "answer": 1.5,
+    "suffix": "%",
+    "calc": "36 / 2400 * 100",
+    "explanation": "$36b ÷ $2,400b = 1.5%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l5-i-3",
+    "concept": "fiscal-vs-monetary",
+    "qtype": "match",
+    "prompt": "Match each term to its meaning.",
+    "pairs": [
+     [
+      "Tax rates",
+      "Fiscal policy"
+     ],
+     [
+      "Cash rate",
+      "Monetary policy"
+     ],
+     [
+      "Budget deficit",
+      "Spending above revenue"
+     ],
+     [
+      "Government debt",
+      "Total owed from past borrowing"
+     ]
+    ],
+    "explanation": "Tax is fiscal, the cash rate is monetary, and deficit and debt differ.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Read a budget",
+   "body": "Open the latest Budget overview from Treasury. Find the balance and GDP.",
+   "action": "Write the balance as a share of GDP."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Fiscal is tax and spending. Monetary is rates.",
+    "A deficit is one year's gap; debt is the total.",
+    "Compare a deficit with GDP."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u9l5-r-1",
+   "concept": "deficit-surplus",
+   "qtype": "numeric",
+   "prompt": "Revenue $600b, spending $630b. Deficit?",
+   "answer": 30,
+   "prefix": "$",
+   "suffix": "b",
+   "calc": "630 - 600",
+   "explanation": "$630b − $600b = $30b.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l5-r-2",
+   "concept": "fiscal-vs-monetary",
+   "qtype": "truefalse",
+   "prompt": "True or false: the RBA sets tax rates.",
+   "answer": false,
+   "explanation": "The government sets taxes.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l5-r-3",
+   "concept": "deficit-surplus",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Spending more than revenue is a ___.",
+   "options": [
+    "deficit",
+    "surplus"
+   ],
+   "answer": 0,
+   "explanation": "A deficit.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l5-r-4",
+   "concept": "deficit-surplus",
+   "qtype": "mcq",
+   "prompt": "Debt grows when…",
+   "options": [
+    {
+     "text": "Deficits add to what is owed"
+    },
+    {
+     "text": "Surpluses add debt",
+     "why": "Surpluses reduce it."
+    },
+    {
+     "text": "GDP rises",
+     "why": "Not directly."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Deficits are funded by borrowing.",
+   "difficulty": 1
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "id": "9.4",
+ "unit": 9,
+ "title": "The RBA and interest rates",
+ "objective": "Explain the cash rate, the inflation target and how a rate move reaches your loan",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "RBA: Cash rate and monetary policy",
+   "url": "https://www.rba.gov.au/monetary-policy/"
+  },
+  {
+   "name": "RBA Table A2: Changes in monetary policy",
+   "url": "https://www.rba.gov.au/statistics/cash-rate/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u9l4-hook",
+    "concept": "cash-rate",
+    "qtype": "mcq",
+    "prompt": "Guess: who sets the [[cash rate]] target in Australia?",
+    "options": [
+     {
+      "text": "The RBA board"
+     },
+     {
+      "text": "Your bank",
+      "why": "Banks set their own loan rates."
+     },
+     {
+      "text": "The Treasurer",
+      "why": "The RBA is independent for this."
+     }
+    ],
+    "answer": 0,
+    "explanation": "The Reserve Bank Board sets the cash rate target.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u9l4-try-1",
+    "concept": "inflation-target",
+    "qtype": "truefalse",
+    "prompt": "True or false: the RBA raises rates when inflation is too high.",
+    "answer": true,
+    "explanation": "Higher rates slow spending and cool prices.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The cash rate",
+   "body": "The RBA board sets a target for the [[cash rate]], the rate on overnight loans between banks. At the time of writing it is {{rbaCashRate}} after a rise on 4 November 2026 (RBA table A2). Check the RBA site for the latest.",
+   "visual": {
+    "type": "stat",
+    "value": "Cash rate target",
+    "label": "the base price of money"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Why they move it",
+   "body": "[[Monetary policy]] aims to keep inflation at {{rbaInflationTarget}} while supporting jobs. If inflation runs hot, the RBA raises the rate to cool spending. If the economy is weak, it lowers it. Higher rates mean borrowers pay more and savers earn more.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Rates up",
+      "points": [
+       "Dearer loans",
+       "Cooler spending"
+      ]
+     },
+     {
+      "title": "Rates down",
+      "points": [
+       "Cheaper loans",
+       "More spending"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Reaching your loan",
+   "body": "Banks usually pass a variable-rate change on within weeks, but they set their own rates. A rise of 0.25 percentage points on a $500,000 variable loan adds about $1,250 a year in interest, or about $104 a month.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "RBA moves cash rate",
+     "Banks adjust variable rates",
+     "Your repayment changes"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Kim's repayments",
+   "body": "Kim owes **$600,000** on a variable loan. The cash rate rises **0.25** points and her bank passes it on. How much extra interest in a year, and a month?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Extra: $600,000 × 0.25% = **$1,500** a year",
+     "Per month: $1,500 ÷ 12 = **$125**",
+     "Before any change in loan balance"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l4-g-1",
+    "concept": "rate-pass-through",
+    "qtype": "numeric",
+    "prompt": "A $400,000 loan, rate up 0.5 points. Extra interest in a year?",
+    "answer": 2000.0,
+    "prefix": "$",
+    "calc": "400000 * 0.005",
+    "hint": "Balance × rise.",
+    "explanation": "0.5% of $400,000 = $2,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l4-g-2",
+    "concept": "rate-pass-through",
+    "qtype": "numeric",
+    "prompt": "That is how much extra per month?",
+    "answer": 166.666667,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "2000 / 12",
+    "hint": "Divide the yearly figure by 12.",
+    "explanation": "$2,000 ÷ 12 ≈ $167.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l4-g-3",
+    "concept": "cash-rate",
+    "qtype": "mcq",
+    "prompt": "Inflation is well above target. What would the RBA tend to do?",
+    "options": [
+     {
+      "text": "Raise the cash rate"
+     },
+     {
+      "text": "Cut the cash rate",
+      "why": "That would add spending and inflation."
+     }
+    ],
+    "answer": 0,
+    "hint": "Cool or heat?",
+    "explanation": "Raise rates to cool demand.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l4-g-4",
+    "concept": "cash-rate",
+    "qtype": "truefalse",
+    "prompt": "True or false: banks must pass on every RBA move exactly.",
+    "answer": false,
+    "hint": "They are separate firms.",
+    "explanation": "Banks set their own rates, though they usually follow.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l4-i-1",
+    "concept": "rate-pass-through",
+    "qtype": "numeric",
+    "prompt": "$750,000 loan, rate rises 0.25 points. Extra interest a year?",
+    "answer": 1875.0,
+    "prefix": "$",
+    "calc": "750000 * 0.0025",
+    "explanation": "0.25% of $750,000 = $1,875.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l4-i-2",
+    "concept": "rate-pass-through",
+    "qtype": "numeric",
+    "prompt": "Rate falls 0.5 points on a $300,000 loan. Yearly saving?",
+    "answer": 1500.0,
+    "prefix": "$",
+    "calc": "300000 * 0.005",
+    "explanation": "0.5% of $300,000 = $1,500.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l4-i-3",
+    "concept": "cash-rate",
+    "qtype": "sort",
+    "prompt": "Rates rising or falling?",
+    "buckets": [
+     "Raise rates",
+     "Cut rates"
+    ],
+    "items": [
+     {
+      "text": "Inflation well above target",
+      "bucket": 0
+     },
+     {
+      "text": "Economy overheating",
+      "bucket": 0
+     },
+     {
+      "text": "Unemployment rising sharply",
+      "bucket": 1
+     },
+     {
+      "text": "Inflation below target",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Cool an overheating economy, support a weak one.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Check the cash rate",
+   "body": "Open the RBA's cash rate page. Note the current rate and the last change.",
+   "action": "Work out the dollar effect on a **$500,000** loan."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "The RBA sets the cash rate target.",
+    "Higher rates cool inflation; lower rates support growth.",
+    "Banks usually pass changes to variable loans."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u9l4-r-1",
+   "concept": "rate-pass-through",
+   "qtype": "numeric",
+   "prompt": "$200,000 loan, rate up 1 point. Extra interest a year?",
+   "answer": 2000.0,
+   "prefix": "$",
+   "calc": "200000 * 0.01",
+   "explanation": "1% of $200,000 = $2,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l4-r-2",
+   "concept": "inflation-target",
+   "qtype": "truefalse",
+   "prompt": "True or false: the RBA targets inflation of 2–3% on average over time.",
+   "answer": true,
+   "explanation": "That is the stated target.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l4-r-3",
+   "concept": "cash-rate",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The RBA sets a target for the ___ rate.",
+   "options": [
+    "cash",
+    "tax"
+   ],
+   "answer": 0,
+   "explanation": "The cash rate.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l4-r-4",
+   "concept": "rate-pass-through",
+   "qtype": "mcq",
+   "prompt": "Higher rates mean borrowers…",
+   "options": [
+    {
+     "text": "Pay more interest"
+    },
+    {
+     "text": "Pay less interest",
+     "why": "The reverse."
+    },
+    {
+     "text": "Pay no change",
+     "why": "Variable loans move."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Variable borrowers pay more.",
+   "difficulty": 1
+  }
+ ]
+}

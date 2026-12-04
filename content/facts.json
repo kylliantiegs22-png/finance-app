@@ -440,6 +440,61 @@
         "url": "https://qro.qld.gov.au/property-concessions-grants/first-home-grant/eligibility/"
       },
       "verified": "Read on qro.qld.gov.au 2026-12-04 (first home owner grant eligibility page)."
+    },
+    "rbaCashRate": {
+      "value": 4.85,
+      "display": "4.85%",
+      "label": "RBA cash rate target after the latest change (+0.25 on 4 Nov 2026)",
+      "fy": "as at 4 Nov 2026",
+      "source": {
+        "name": "RBA: Table A2 Changes in monetary policy",
+        "url": "https://www.rba.gov.au/statistics/cash-rate/"
+      },
+      "verified": "Read from the RBA statistical table CSV on 2026-12-04 (table A2). A snapshot: the lesson says \"at the time of writing\" and tells learners where to see the latest."
+    },
+    "cpiAnnual": {
+      "value": 3.9,
+      "display": "3.9%",
+      "label": "Year-ended consumer price inflation, September quarter 2026",
+      "fy": "Sep quarter 2026",
+      "source": {
+        "name": "RBA: Table G1 Consumer price inflation (ABS data)",
+        "url": "https://www.rba.gov.au/inflation/measures-cpi.html"
+      },
+      "verified": "Read from the RBA statistical table CSV on 2026-12-04 (table G1, published 29 Oct 2026). A snapshot: the lesson says \"at the time of writing\" and tells learners where to see the latest."
+    },
+    "cpiTrimmedMean": {
+      "value": 3.7,
+      "display": "3.7%",
+      "label": "Year-ended trimmed mean inflation, September quarter 2026",
+      "fy": "Sep quarter 2026",
+      "source": {
+        "name": "RBA: Table G1 Consumer price inflation (ABS data)",
+        "url": "https://www.rba.gov.au/inflation/measures-cpi.html"
+      },
+      "verified": "Read from the RBA statistical table CSV on 2026-12-04 (table G1, published 29 Oct 2026). A snapshot: the lesson says \"at the time of writing\" and tells learners where to see the latest."
+    },
+    "unemploymentRate": {
+      "value": 4.9,
+      "display": "4.9%",
+      "label": "Unemployment rate, October 2026 (seasonally adjusted)",
+      "fy": "Oct 2026",
+      "source": {
+        "name": "RBA: Table H5 Labour force (ABS data)",
+        "url": "https://www.rba.gov.au/statistics/"
+      },
+      "verified": "Read from the RBA statistical table CSV on 2026-12-04 (table H5, published 20 Nov 2026). A snapshot: the lesson says \"at the time of writing\" and tells learners where to see the latest."
+    },
+    "gdpGrowthYear": {
+      "value": 1.9,
+      "display": "1.9%",
+      "label": "Year-ended real GDP growth, September quarter 2026",
+      "fy": "Sep quarter 2026",
+      "source": {
+        "name": "RBA: Table H1 Gross domestic product and income (ABS data)",
+        "url": "https://www.rba.gov.au/statistics/"
+      },
+      "verified": "Read from the RBA statistical table CSV on 2026-12-04 (table H1, published 3 Dec 2026). A snapshot: the lesson says \"at the time of writing\" and tells learners where to see the latest."
     }
   },
   "sourceAccess": {
@@ -452,7 +507,8 @@
       "www.apra.gov.au (read earlier for the FCS facts)",
       "www.asx.com.au (read 2026-12-04: CHESS is the system settlement runs on and records ownership; broker-sponsored holdings give a HIN and legal title in the investor's own name, issuer-sponsored holdings are the alternative)",
       "qro.qld.gov.au (read 2026-12-04: transfer duty rates, home concession rates, first home concession and grant eligibility)",
-      "www.housingaustralia.gov.au (loads; confirms the 5% Deposit Scheme and Help to Buy exist; scheme caps and eligibility pages not reached)"
+      "www.housingaustralia.gov.au (loads; confirms the 5% Deposit Scheme and Help to Buy exist; scheme caps and eligibility pages not reached)",
+      "www.rba.gov.au statistical tables A2, G1, H1, H5 (CSV, read 2026-12-04: cash rate target, CPI, GDP growth, unemployment). The RBA web pages need JavaScript for figures, so the CSV tables are the source."
     ],
     "blocked": [
       "moneysmart.gov.au (403 to automated requests)",
@@ -476,7 +532,8 @@
       "Company tax rate of 30% behind franking credits",
       "Unit 7: general claim that most active managers lag their index after fees (SPIVA scorecard not reachable; lesson tells learners to check the latest scorecard)",
       "Unit 7: bond, REIT and rental-yield mechanics are conceptual, no yearly figures",
-      "Unit 8: 5% Deposit Scheme described in principle only (no price caps), LMI, mortgage types, insurance types and wills are concepts; Scamwatch red flags are general knowledge (scamwatch.gov.au returns 403)"
+      "Unit 8: 5% Deposit Scheme described in principle only (no price caps), LMI, mortgage types, insurance types and wills are concepts; Scamwatch red flags are general knowledge (scamwatch.gov.au returns 403)",
+      "Units 9 to 12 are concept lessons: supply and demand, the business cycle, budgets, the AUD, accounting and corporate finance carry no yearly figures. Figures from the ABS website itself were not read; the RBA tables carry the ABS series."
     ]
   }
 }

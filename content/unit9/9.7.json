@@ -1,0 +1,333 @@
+{
+ "id": "9.7",
+ "unit": 9,
+ "title": "The Australian dollar",
+ "objective": "Explain what moves the AUD and how it affects imports and global shares",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "RBA: Exchange rates",
+   "url": "https://www.rba.gov.au/statistics/frequency/exchange-rates.html"
+  },
+  {
+   "name": "RBA: Education",
+   "url": "https://www.rba.gov.au/education/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u9l7-hook",
+    "concept": "exchange-rate",
+    "qtype": "mcq",
+    "prompt": "Guess: if the [[AUD]] falls against the US dollar, what happens to an imported US gadget priced in USD?",
+    "options": [
+     {
+      "text": "It costs more in Australian dollars"
+     },
+     {
+      "text": "It costs less",
+      "why": "A weaker dollar makes imports dearer."
+     },
+     {
+      "text": "No change",
+      "why": "The price you pay in AUD changes."
+     }
+    ],
+    "answer": 0,
+    "explanation": "A weaker AUD makes imports dearer.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u9l7-try-1",
+    "concept": "exchange-rate",
+    "qtype": "truefalse",
+    "prompt": "True or false: an [[exchange rate]] is the price of one currency in another.",
+    "answer": true,
+    "explanation": "For example, how many USD one AUD buys.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "What it is",
+   "body": "The [[AUD]] is priced against other currencies, such as 0.65 USD per AUD. When the AUD rises, Australian buyers get more foreign goods for each dollar. When it falls, imports cost more and exports earn more AUD.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "AUD rises",
+      "points": [
+       "Imports cheaper",
+       "Exports less competitive"
+      ]
+     },
+     {
+      "title": "AUD falls",
+      "points": [
+       "Imports dearer",
+       "Exports more competitive"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "What moves it",
+   "body": "Commodity prices and the [[terms of trade]], interest rate gaps with other countries, and global mood. When investors worry, they often sell the AUD and buy \"safe\" currencies, so the AUD tends to fall in global scares.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Export prices up → AUD up",
+     "Higher local rates → AUD up",
+     "Global fear → AUD down"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Your shares and travel",
+   "body": "If you hold global shares in an unhedged fund, a falling AUD lifts your AUD value. A rising AUD does the opposite. Overseas trips and online shopping cost more when the AUD is weak. You cannot predict it reliably.",
+   "visual": {
+    "type": "stat",
+    "value": "AUD down: imports and travel up",
+    "label": "overseas assets worth more in AUD"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Zara's US shares",
+   "body": "Zara holds **US$5,000** of shares. The AUD is **0.65 USD**. What is that in AUD, and what if the AUD drops to **0.60 USD**?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "AUD value = US$5,000 ÷ 0.65 ≈ **A$7,692**",
+     "At 0.60: US$5,000 ÷ 0.60 ≈ **A$8,333**",
+     "A weaker AUD lifted her holding by about **A$641**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l7-g-1",
+    "concept": "exchange-rate",
+    "qtype": "numeric",
+    "prompt": "A US$100 jacket when 1 AUD buys 0.65 USD. Cost in AUD (nearest dollar)?",
+    "answer": 153.846154,
+    "tolerance": 1,
+    "prefix": "A$",
+    "calc": "100 / 0.65",
+    "hint": "Divide USD by the rate.",
+    "explanation": "$100 ÷ 0.65 ≈ A$154.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l7-g-2",
+    "concept": "exchange-rate",
+    "qtype": "numeric",
+    "prompt": "The AUD falls to 0.60 USD. Same jacket in AUD (nearest dollar)?",
+    "answer": 166.666667,
+    "tolerance": 1,
+    "prefix": "A$",
+    "calc": "100 / 0.60",
+    "hint": "Divide by 0.60.",
+    "explanation": "$100 ÷ 0.60 ≈ A$167.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l7-g-3",
+    "concept": "aud-drivers",
+    "qtype": "mcq",
+    "prompt": "Iron ore prices surge. What tends to happen to the AUD?",
+    "options": [
+     {
+      "text": "It tends to rise"
+     },
+     {
+      "text": "It tends to fall",
+      "why": "Higher export income lifts demand for AUD."
+     }
+    ],
+    "answer": 0,
+    "hint": "Who earns more export income?",
+    "explanation": "Higher commodity prices tend to lift the AUD.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u9l7-g-4",
+    "concept": "fx-effects",
+    "qtype": "truefalse",
+    "prompt": "True or false: a weaker AUD makes overseas holidays cheaper.",
+    "answer": false,
+    "hint": "Your dollars buy less.",
+    "explanation": "It makes them dearer.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l7-i-1",
+    "concept": "exchange-rate",
+    "qtype": "numeric",
+    "prompt": "A US$250 purchase at 0.62 USD per AUD. Cost in AUD (nearest dollar)?",
+    "answer": 403.225806,
+    "tolerance": 1,
+    "prefix": "A$",
+    "calc": "250 / 0.62",
+    "explanation": "$250 ÷ 0.62 ≈ A$403.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l7-i-2",
+    "concept": "fx-effects",
+    "qtype": "numeric",
+    "prompt": "Rate goes from 0.70 to 0.65. A US$3,500 holding: how many AUD more is it worth (nearest dollar)?",
+    "answer": 384.615385,
+    "tolerance": 2,
+    "prefix": "A$",
+    "calc": "3500 / 0.65 - 3500 / 0.70",
+    "explanation": "$5,385 − $5,000 = $385.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u9l7-i-3",
+    "concept": "aud-drivers",
+    "qtype": "sort",
+    "prompt": "AUD tends to rise or fall?",
+    "buckets": [
+     "AUD tends to rise",
+     "AUD tends to fall"
+    ],
+    "items": [
+     {
+      "text": "Commodity prices jump",
+      "bucket": 0
+     },
+     {
+      "text": "Local interest rates rise relative to others",
+      "bucket": 0
+     },
+     {
+      "text": "Global panic",
+      "bucket": 1
+     },
+     {
+      "text": "Commodity prices slump",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Commodities and rate gaps drive the AUD.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Watch the rate",
+   "body": "Find today's AUD/USD rate. Convert a US$100 item.",
+   "action": "Write the AUD cost."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "A weaker AUD makes imports and travel dearer.",
+    "Commodities, rate gaps and global mood move the AUD.",
+    "Unhedged overseas assets gain when the AUD falls."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u9l7-r-1",
+   "concept": "exchange-rate",
+   "qtype": "numeric",
+   "prompt": "US$130 at 0.65 USD per AUD. Cost in AUD?",
+   "answer": 200.0,
+   "prefix": "A$",
+   "calc": "130 / 0.65",
+   "explanation": "$130 ÷ 0.65 = A$200.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l7-r-2",
+   "concept": "aud-drivers",
+   "qtype": "truefalse",
+   "prompt": "True or false: global scares often weaken the AUD.",
+   "answer": true,
+   "explanation": "Investors favour safe-haven currencies.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l7-r-3",
+   "concept": "exchange-rate",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "An ___ rate is the price of one currency in another.",
+   "options": [
+    "exchange",
+    "interest"
+   ],
+   "answer": 0,
+   "explanation": "Exchange rate.",
+   "difficulty": 1
+  },
+  {
+   "id": "u9l7-r-4",
+   "concept": "fx-effects",
+   "qtype": "mcq",
+   "prompt": "A weaker AUD means exports earn…",
+   "options": [
+    {
+     "text": "More AUD"
+    },
+    {
+     "text": "Less AUD",
+     "why": "The reverse."
+    },
+    {
+     "text": "No change",
+     "why": "Revenue changes."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Foreign income converts to more AUD.",
+   "difficulty": 1
+  }
+ ]
+}
