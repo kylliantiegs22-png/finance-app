@@ -1,0 +1,325 @@
+{
+ "id": "3.4",
+ "unit": 3,
+ "title": "Personal and car loans",
+ "objective": "Compare loans by comparison rate, fees and total cost",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Personal loans",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Car loans",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u3l4-hook",
+    "concept": "loan-total-cost",
+    "qtype": "slider",
+    "prompt": "Guess: a **$20,000** car loan at 8% over 5 years costs **$405.53** a month. What do you pay back in total?",
+    "min": 20000,
+    "max": 30000,
+    "step": 500,
+    "answer": 24331.8,
+    "tolerance": 600,
+    "prefix": "$",
+    "calc": "405.53 * 60",
+    "explanation": "About $24,332. You repay $20,000 plus roughly $4,332 of interest, so the monthly payment hides the real price.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u3l4-try-1",
+    "concept": "loan-term",
+    "qtype": "truefalse",
+    "prompt": "True or false: a longer loan term lowers the monthly repayment but usually raises the total interest.",
+    "answer": true,
+    "explanation": "Spreading the debt out makes each payment smaller, but interest runs for more months, so the total goes up.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Judge a loan by its total cost",
+   "body": "A low monthly payment can hide a costly loan. **Total cost = repayments × months + fees.** Subtract what you borrowed to see what the loan really costs. Comparing the monthly payment alone is how people end up paying far more.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "$405.53 × 60 = $24,332",
+     "Minus $20,000 borrowed",
+     "= **$4,332** cost of borrowing"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The term trade-off",
+   "body": "A shorter term has a bigger payment but costs less overall. A longer term feels easier but costs more. On $20,000 at 8%, three years costs $22,562 in total and five years $24,332. That is **$1,769** extra for smaller payments.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "3 years",
+      "points": [
+       "$626.73 a month",
+       "$22,562 total"
+      ]
+     },
+     {
+      "title": "5 years",
+      "points": [
+       "$405.53 a month",
+       "$24,332 total"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Fees and the comparison rate",
+   "body": "Loans may add an upfront fee, monthly fees and early-repayment charges. A [[comparison rate]] folds most of them in, so a lower headline rate can lose to a slightly higher rate with no fees. A [[secured loan]] backed by the car usually costs less than an unsecured one.",
+   "visual": {
+    "type": "stat",
+    "value": "Rate + fees = true cost",
+    "label": "check the comparison rate and total repayments"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Dev's car loan",
+   "body": "Dev, 22, borrows **$20,000** over 5 years. Loan A: 7.5% with a **$395** fee. Loan B: 7.9%, no fee. These are example rates.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "A: $400.76 × 60 + $395 = **$24,441**",
+     "B: $404.57 × 60 = **$24,274**",
+     "B is **$167** cheaper despite the higher rate"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l4-g-1",
+    "concept": "loan-total-cost",
+    "qtype": "numeric",
+    "prompt": "A loan costs $405.53 a month for 60 months. What is the total repaid?",
+    "answer": 24331.8,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "405.53 * 60",
+    "hint": "Payment × number of months.",
+    "explanation": "$405.53 × 60 ≈ $24,332.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l4-g-2",
+    "concept": "loan-total-cost",
+    "qtype": "numeric",
+    "prompt": "How much of that is interest, if you borrowed $20,000?",
+    "answer": 4331.8,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "405.53 * 60 - 20000",
+    "hint": "Total repaid minus the amount borrowed.",
+    "explanation": "$24,332 − $20,000 ≈ $4,332 of interest.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l4-g-3",
+    "concept": "loan-fees-compare",
+    "qtype": "mcq",
+    "prompt": "Which loan did Dev find cheaper overall, and why?",
+    "options": [
+     {
+      "text": "Loan B, because the fee outweighs the lower rate on A"
+     },
+     {
+      "text": "Loan A, because it has the lower rate",
+      "why": "The $395 fee outweighs the small rate gain."
+     },
+     {
+      "text": "They cost the same",
+      "why": "The totals differ by about $167."
+     }
+    ],
+    "answer": 0,
+    "hint": "Compare the totals, not the rates.",
+    "explanation": "Add fees to repayments before comparing. A lower rate does not always win.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l4-g-4",
+    "concept": "loan-term",
+    "qtype": "match",
+    "prompt": "Match each term to what it means.",
+    "pairs": [
+     [
+      "Secured loan",
+      "Backed by an asset"
+     ],
+     [
+      "Comparison rate",
+      "Rate including most fees"
+     ],
+     [
+      "Term",
+      "Months you take to repay"
+     ]
+    ],
+    "hint": "Think asset, fees, time.",
+    "explanation": "Secured loans use an asset as backing, the comparison rate folds in fees, and the term is how long you repay over.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l4-i-1",
+    "concept": "loan-total-cost",
+    "qtype": "numeric",
+    "prompt": "$15,000 over 4 years at 9% costs $373.28 a month. How many dollars of interest in total?",
+    "answer": 2917.44,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "373.28 * 48 - 15000",
+    "explanation": "$373.28 × 48 = $17,917, minus $15,000 ≈ $2,917 interest.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l4-i-2",
+    "concept": "loan-fees-compare",
+    "qtype": "numeric",
+    "prompt": "Dev's Loan A costs $400.76 a month for 60 months plus a $395 fee. Total cost?",
+    "answer": 24440.6,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "400.76 * 60 + 395",
+    "explanation": "$400.76 × 60 = $24,046, plus $395 = about $24,441.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l4-i-3",
+    "concept": "loan-term",
+    "qtype": "numeric",
+    "prompt": "Extra cost of a 5-year loan over a 3-year loan? Use $405.53 × 60 and $626.73 × 36.",
+    "answer": 1769.52,
+    "tolerance": 2,
+    "prefix": "$",
+    "calc": "405.53 * 60 - 626.73 * 36",
+    "explanation": "$24,332 − $22,562 ≈ $1,770 more for the longer term.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Run the numbers",
+   "body": "Next time you see a loan ad, multiply the monthly repayment by the number of months, then add any fees. Subtract the amount borrowed.",
+   "action": "Write down the **total cost of borrowing**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Total cost = repayments × months + fees.",
+    "Longer terms cut the payment but raise total interest.",
+    "Compare comparison rates and total cost, not the headline rate."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u3l4-r-1",
+   "concept": "loan-total-cost",
+   "qtype": "numeric",
+   "prompt": "A loan costs $300 a month for 24 months plus a $100 fee. Total repaid?",
+   "answer": 7300,
+   "prefix": "$",
+   "calc": "300 * 24 + 100",
+   "explanation": "$300 × 24 = $7,200, plus $100 = $7,300.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l4-r-2",
+   "concept": "loan-term",
+   "qtype": "truefalse",
+   "prompt": "True or false: a shorter loan term usually costs less in total interest.",
+   "answer": true,
+   "explanation": "Fewer months of interest means lower total cost, with bigger payments.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l4-r-3",
+   "concept": "loan-fees-compare",
+   "qtype": "mcq",
+   "prompt": "Why can a lower headline rate still lose?",
+   "options": [
+    {
+     "text": "Fees can outweigh it"
+    },
+    {
+     "text": "Rates are always accurate",
+     "why": "The rate leaves out fees."
+    },
+    {
+     "text": "Lenders reverse it",
+     "why": "That is not how it works."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Add fees before comparing.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l4-r-4",
+   "concept": "loan-total-cost",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Borrowing cost = total repaid minus the amount ___.",
+   "options": [
+    "borrowed",
+    "earned"
+   ],
+   "answer": 0,
+   "explanation": "What you repay beyond what you borrowed is the cost.",
+   "difficulty": 1
+  }
+ ]
+}

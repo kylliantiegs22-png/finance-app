@@ -1,0 +1,342 @@
+{
+ "id": "3.5",
+ "unit": 3,
+ "title": "Credit scores and reports",
+ "objective": "Read an Australian credit report and list what raises or lowers your score",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Credit scores and reports",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "Office of the Australian Information Commissioner: Credit reporting",
+   "url": "https://www.oaic.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u3l5-hook",
+    "concept": "credit-score-drivers",
+    "qtype": "mcq",
+    "prompt": "Which habit does the most damage to a [[credit score]] over time?",
+    "options": [
+     {
+      "text": "Often missing repayments or defaulting on a debt"
+     },
+     {
+      "text": "Having a bank account",
+      "why": "Normal accounts do not hurt your score."
+     },
+     {
+      "text": "Checking your own score",
+      "why": "Checking your own report is safe and does not count against you."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Late and missed payments, and defaults, are the biggest negatives. Lenders care most whether you repay as agreed.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u3l5-try-1",
+    "concept": "credit-report",
+    "qtype": "truefalse",
+    "prompt": "True or false: you can ask for a free copy of your [[credit report]] from the credit reporting bodies.",
+    "answer": true,
+    "explanation": "In Australia you have a right to a free report, which is the best way to spot mistakes or fraud early.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "What a credit report holds",
+   "body": "A credit report lists your credit accounts (cards, loans, pay-later plans in some cases), your recent repayment history, the credit applications you made, and any defaults or court actions. Lenders read it to decide whether to lend to you, and on what terms.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Accounts and limits",
+     "Repayment history",
+     "Applications (enquiries)",
+     "Defaults and court judgments"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "What raises or lowers a score",
+   "body": "Paying on time, keeping balances well under limits and applying for credit only when needed all help. Late payments, defaults, maxed-out cards and many applications in a short time hurt. Each application leaves a mark, so shopping around by applying everywhere costs you.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Helps",
+      "points": [
+       "On-time repayments",
+       "Low balances"
+      ]
+     },
+     {
+      "title": "Hurts",
+      "points": [
+       "Missed payments",
+       "Many applications"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Check it and fix errors",
+   "body": "Mistakes happen: a wrong default, an account that isn't yours, or identity theft. Request your report from each credit reporting body, check every line, and ask the lender or the body to correct errors. Fixing a wrong default can unlock better rates.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Request your report",
+     "Check each line",
+     "Dispute errors in writing"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Kai's limit",
+   "body": "Kai, a young professional, has a card with a **$5,000** limit and a balance of **$1,500**. He also has 22 of his last 24 repayments on time.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Using $1,500 ÷ $5,000 = **30%** of his limit",
+     "On time: 22 ÷ 24 = **91.7%**",
+     "Aim: lower balance, fix the two late ones"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l5-g-1",
+    "concept": "credit-utilisation",
+    "qtype": "numeric",
+    "prompt": "A card has a $5,000 limit and a $1,500 balance. What percentage of the limit is used?",
+    "answer": 30.0,
+    "suffix": "%",
+    "calc": "1500 / 5000 * 100",
+    "hint": "Balance ÷ limit × 100.",
+    "explanation": "$1,500 ÷ $5,000 = 30%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l5-g-2",
+    "concept": "credit-score-drivers",
+    "qtype": "sort",
+    "prompt": "Sort each habit by its effect on a credit score.",
+    "buckets": [
+     "Helps",
+     "Hurts"
+    ],
+    "items": [
+     {
+      "text": "Paying every bill on time",
+      "bucket": 0
+     },
+     {
+      "text": "Keeping card balances low",
+      "bucket": 0
+     },
+     {
+      "text": "Missing repayments",
+      "bucket": 1
+     },
+     {
+      "text": "Applying for many cards at once",
+      "bucket": 1
+     },
+     {
+      "text": "Letting a debt go to default",
+      "bucket": 1
+     }
+    ],
+    "hint": "Does a lender see this as reliable or risky?",
+    "explanation": "Reliability and low use help your score. Missed payments, defaults and many applications hurt it.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l5-g-3",
+    "concept": "credit-report",
+    "qtype": "mcq",
+    "prompt": "You find a default on your report that you don't recognise. What first?",
+    "options": [
+     {
+      "text": "Ask the lender or credit reporting body to investigate and correct it"
+     },
+     {
+      "text": "Ignore it, it will vanish",
+      "why": "Errors can linger and hurt your applications."
+     },
+     {
+      "text": "Pay it without checking",
+      "why": "You could be paying a debt that is not yours."
+     }
+    ],
+    "answer": 0,
+    "hint": "Check it is really yours first.",
+    "explanation": "Dispute errors early and in writing so they can be corrected.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l5-g-4",
+    "concept": "credit-score-drivers",
+    "qtype": "truefalse",
+    "prompt": "True or false: applying for lots of credit in a short time can lower your score.",
+    "answer": true,
+    "hint": "Think of what many applications look like to a lender.",
+    "explanation": "Each application is recorded. Many in a short time can signal financial stress to lenders.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l5-i-1",
+    "concept": "credit-report",
+    "qtype": "numeric",
+    "prompt": "Kai made 22 of his last 24 repayments on time. What percentage were on time, to one decimal?",
+    "answer": 91.666667,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "22 / 24 * 100",
+    "explanation": "22 ÷ 24 = 91.7%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l5-i-2",
+    "concept": "credit-utilisation",
+    "qtype": "numeric",
+    "prompt": "A $4,000 limit has a $2,800 balance. What percentage of the limit is used?",
+    "answer": 70.0,
+    "suffix": "%",
+    "calc": "2800 / 4000 * 100",
+    "explanation": "$2,800 ÷ $4,000 = 70%, a high share lenders may read as stress.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l5-i-3",
+    "concept": "credit-utilisation",
+    "qtype": "numeric",
+    "prompt": "To get that card down to 30% of a $4,000 limit, how much must be repaid?",
+    "answer": 1600.0,
+    "prefix": "$",
+    "calc": "2800 - 4000 * 0.3",
+    "explanation": "30% of $4,000 = $1,200, so repay $2,800 − $1,200 = $1,600.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Get your report",
+   "body": "Look up how to request your free credit report from each credit reporting body. Request one and read every section.",
+   "action": "Note any **error** or surprise."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "A credit report records your accounts, repayments and applications.",
+    "On-time payments help; missed ones and many applications hurt.",
+    "Check your report and fix errors early."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u3l5-r-1",
+   "concept": "credit-utilisation",
+   "qtype": "numeric",
+   "prompt": "$600 balance on a $2,000 limit is what percent used?",
+   "answer": 30.0,
+   "suffix": "%",
+   "calc": "600 / 2000 * 100",
+   "explanation": "$600 ÷ $2,000 = 30%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l5-r-2",
+   "concept": "credit-report",
+   "qtype": "truefalse",
+   "prompt": "True or false: checking your own credit report counts against you.",
+   "answer": false,
+   "explanation": "Checking your own report is safe. It does not harm your score.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l5-r-3",
+   "concept": "credit-score-drivers",
+   "qtype": "mcq",
+   "prompt": "What helps a score most?",
+   "options": [
+    {
+     "text": "Paying on time, every time"
+    },
+    {
+     "text": "Maxing out cards",
+     "why": "High use signals stress."
+    },
+    {
+     "text": "Opening many accounts quickly",
+     "why": "Many applications hurt."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Reliable repayment is what lenders want to see.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l5-r-4",
+   "concept": "credit-report",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "A credit ___ lists your accounts, repayments and defaults.",
+   "options": [
+    "report",
+    "budget"
+   ],
+   "answer": 0,
+   "explanation": "The credit report is the record lenders read.",
+   "difficulty": 1
+  }
+ ]
+}

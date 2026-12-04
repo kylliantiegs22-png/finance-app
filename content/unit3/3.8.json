@@ -1,0 +1,328 @@
+{
+ "id": "3.8",
+ "unit": 3,
+ "title": "When debt goes wrong",
+ "objective": "Know hardship options and where to get free help (National Debt Helpline)",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "National Debt Helpline",
+   "url": "https://ndh.org.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Struggling with debt",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u3l8-hook",
+    "concept": "debt-early-action",
+    "qtype": "mcq",
+    "prompt": "You can see you will miss next month's loan repayment. What is the **best first step**?",
+    "options": [
+     {
+      "text": "Contact the lender before the due date and explain"
+     },
+     {
+      "text": "Wait and see if it sorts itself out",
+      "why": "Missed payments add fees and damage your credit report."
+     },
+     {
+      "text": "Ignore their letters",
+      "why": "Silence usually makes things worse."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Lenders have hardship options, but they work best when you ask before you fall behind.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u3l8-try-1",
+    "concept": "debt-free-help",
+    "qtype": "truefalse",
+    "prompt": "True or false: the National Debt Helpline gives free, confidential help from a [[financial counsellor]].",
+    "answer": true,
+    "explanation": "Call {{ndhPhone}}. The service is free and confidential, and you do not need to be in crisis to use it.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Warning signs",
+   "body": "Watch for: using a card to pay bills, borrowing to cover other debts, skipping meals or bills to make payments, ignoring letters, or lying awake about money. Spotting these early means more options and less damage. Everyone has a bad stretch sometimes.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Paying bills with credit",
+     "Borrowing to cover other debts",
+     "Dodging calls and letters"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Ask for hardship help",
+   "body": "Lenders can offer a [[hardship arrangement]]: lower payments, a pause, or a longer term. It is not free, because interest may keep building, but it can stop a crisis. Explain your situation, keep records, and get the new terms in writing.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Contact the lender early",
+     "Explain what changed",
+     "Agree new terms **in writing**"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Free, independent help",
+   "body": "Call the National Debt Helpline on {{ndhPhone}}: free and confidential. A counsellor can look at all your debts, talk to lenders for you, and help you plan. Be wary of anyone who charges upfront fees to \"fix\" your debts. Free help exists.",
+   "visual": {
+    "type": "stat",
+    "value": "{{ndhPhone}}",
+    "label": "National Debt Helpline: free and confidential"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Sam's hardship request",
+   "body": "Sam lost shifts and can't afford his **$400** monthly car loan. He asks his lender for hardship help and agrees **$250** a month for 6 months.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Saves $400 − $250 = **$150** a month",
+     "Over 6 months: **$900** of breathing room",
+     "Debt lasts longer, so interest may rise"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l8-g-1",
+    "concept": "debt-hardship",
+    "qtype": "numeric",
+    "prompt": "Sam's repayment drops from $400 to $250 a month. How much does he free up each month?",
+    "answer": 150,
+    "prefix": "$",
+    "calc": "400 - 250",
+    "hint": "Old payment minus new payment.",
+    "explanation": "$400 − $250 = $150.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l8-g-2",
+    "concept": "debt-hardship",
+    "qtype": "numeric",
+    "prompt": "Over 6 months, how much cash does that free up in total?",
+    "answer": 900,
+    "prefix": "$",
+    "calc": "150 * 6",
+    "hint": "Monthly saving × months.",
+    "explanation": "$150 × 6 = $900.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l8-g-3",
+    "concept": "debt-free-help",
+    "qtype": "mcq",
+    "prompt": "A firm offers to \"erase your debts\" for a big upfront fee. What is the safest response?",
+    "options": [
+     {
+      "text": "Call the free National Debt Helpline first"
+     },
+     {
+      "text": "Pay the fee quickly",
+      "why": "Upfront fees are a warning sign."
+     },
+     {
+      "text": "Give them your online banking login",
+      "why": "Never share logins."
+     }
+    ],
+    "answer": 0,
+    "hint": "Where is free help?",
+    "explanation": "Free, independent help exists, so you never need to pay upfront for it.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l8-g-4",
+    "concept": "debt-early-action",
+    "qtype": "sort",
+    "prompt": "Sort each into a good first move or a risky one when you are behind.",
+    "buckets": [
+     "Good move",
+     "Risky move"
+    ],
+    "items": [
+     {
+      "text": "Call the lender early",
+      "bucket": 0
+     },
+     {
+      "text": "Ring the free helpline",
+      "bucket": 0
+     },
+     {
+      "text": "Write a priority list of bills",
+      "bucket": 0
+     },
+     {
+      "text": "Ignore their letters",
+      "bucket": 1
+     },
+     {
+      "text": "Borrow from a payday lender",
+      "bucket": 1
+     }
+    ],
+    "hint": "Which choices open options, and which close them?",
+    "explanation": "Early contact and free advice protect you. Ignoring letters or borrowing at high cost deepens trouble.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l8-i-1",
+    "concept": "debt-hardship",
+    "qtype": "numeric",
+    "prompt": "A lender cuts Jess's $520 repayment to $300 for 4 months. How much does she free up in total?",
+    "answer": 880,
+    "prefix": "$",
+    "calc": "(520 - 300) * 4",
+    "explanation": "$220 a month × 4 = $880.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l8-i-2",
+    "concept": "debt-early-action",
+    "qtype": "numeric",
+    "prompt": "Jess's income is $3,100 a month and essentials (rent, food, bills) take $2,400. How much is left for debts?",
+    "answer": 700,
+    "prefix": "$",
+    "calc": "3100 - 2400",
+    "explanation": "$3,100 − $2,400 = $700 to share between debts.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l8-i-3",
+    "concept": "debt-early-action",
+    "qtype": "numeric",
+    "prompt": "Her debt repayments add up to $950 a month. By how much is she short of the $700 available?",
+    "answer": 250,
+    "prefix": "$",
+    "calc": "950 - 700",
+    "explanation": "$950 − $700 = $250 short, which is why she should call her lenders now.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Know the number",
+   "body": "Save the National Debt Helpline number in your phone today, even if you never need it. Tell a friend or family member it exists.",
+   "action": "Add **{{ndhPhone}}** to your contacts."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Act early: call lenders before you miss a payment.",
+    "Hardship arrangements can pause or reduce repayments.",
+    "Free, confidential help: National Debt Helpline."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u3l8-r-1",
+   "concept": "debt-hardship",
+   "qtype": "numeric",
+   "prompt": "A lender cuts $300 repayments to $200 for 6 months. Total freed?",
+   "answer": 600,
+   "prefix": "$",
+   "calc": "(300 - 200) * 6",
+   "explanation": "$100 × 6 = $600.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l8-r-2",
+   "concept": "debt-early-action",
+   "qtype": "truefalse",
+   "prompt": "True or false: ignoring lender letters tends to make debt trouble smaller.",
+   "answer": false,
+   "explanation": "Silence adds fees and removes options. Early contact keeps choices open.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l8-r-3",
+   "concept": "debt-free-help",
+   "qtype": "mcq",
+   "prompt": "Who offers free, confidential counselling for debt problems?",
+   "options": [
+    {
+     "text": "The National Debt Helpline"
+    },
+    {
+     "text": "A payday lender",
+     "why": "They charge high fees."
+    },
+    {
+     "text": "A random online ad",
+     "why": "Upfront fees are a warning sign."
+    }
+   ],
+   "answer": 0,
+   "explanation": "The helpline is free and confidential.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l8-r-4",
+   "concept": "debt-hardship",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Get any new repayment terms in ___.",
+   "options": [
+    "writing",
+    "secret"
+   ],
+   "answer": 0,
+   "explanation": "Written terms protect you if there is a dispute.",
+   "difficulty": 1
+  }
+ ]
+}

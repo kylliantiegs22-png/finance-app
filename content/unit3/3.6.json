@@ -1,0 +1,307 @@
+{
+ "id": "3.6",
+ "unit": 3,
+ "title": "HECS-HELP",
+ "objective": "Explain indexation and compulsory repayments and when paying extra makes sense",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "StudyAssist: HELP loans",
+   "url": "https://www.studyassist.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: HELP loans",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u3l6-hook",
+    "concept": "help-indexation",
+    "qtype": "slider",
+    "prompt": "Guess: a **$30,000** [[HELP debt]] is indexed by 3% (an example rate) and you repay nothing that year. What is the balance after indexation?",
+    "min": 30000,
+    "max": 32000,
+    "step": 100,
+    "answer": 30900.0,
+    "tolerance": 150,
+    "prefix": "$",
+    "calc": "30000 * 1.03",
+    "explanation": "$30,900. Indexation lifts the balance by 3%, so a debt you ignore keeps growing with prices.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u3l6-try-1",
+    "concept": "help-indexation",
+    "qtype": "truefalse",
+    "prompt": "True or false: a HELP debt is [[indexed|indexation]] with prices rather than charged interest like a bank loan.",
+    "answer": true,
+    "explanation": "It works like inflation for your balance, not a bank margin. It still raises what you owe if you do not repay.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "What a HELP debt is",
+   "body": "HECS-HELP lets eligible students study now and repay later through the tax system. No repayments start until income passes a threshold. Each year the balance is [[indexed|indexation]] to keep up with prices, so it keeps its real value.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Study now, repay later",
+     "No repayment until income passes the threshold",
+     "Balance indexed yearly"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Compulsory repayments",
+   "body": "Once your income passes the threshold, repayments are taken through the tax system, as a share of your income. The share rises in steps as income rises. A pay rise means a higher percentage, so check the current thresholds each year before you plan.",
+   "visual": {
+    "type": "stat",
+    "value": "Income-based",
+    "label": "repaid via your tax, rising as income rises"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Should you pay extra?",
+   "body": "Indexation is usually lower than the cost of a card or personal loan, and often lower than what some savings earn. So extra repayments usually come after your emergency fund and high-rate debts. The choice is yours: some people pay extra for peace of mind.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Usually first",
+      "points": [
+       "Emergency fund",
+       "High-rate debts"
+      ]
+     },
+     {
+      "title": "Usually later",
+      "points": [
+       "Extra HELP repayments"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Aaliyah, 26",
+   "body": "Aaliyah, a nurse, owes **$30,000** on her HELP debt. Take an example indexation rate of 3%, and suppose she repays **$1,800** through the tax year.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Indexed: $30,000 × 1.03 = **$30,900**",
+     "Repaid: $30,900 − $1,800 = **$29,100**",
+     "Net change: debt fell by $900"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l6-g-1",
+    "concept": "help-indexation",
+    "qtype": "numeric",
+    "prompt": "Indexation of 3% on a $24,000 HELP debt adds how many dollars?",
+    "answer": 720.0,
+    "prefix": "$",
+    "calc": "24000 * 0.03",
+    "hint": "3% of $24,000.",
+    "explanation": "$24,000 × 3% = $720.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l6-g-2",
+    "concept": "help-repayments",
+    "qtype": "numeric",
+    "prompt": "After 3% indexation, a $24,000 debt has $1,500 repaid. What is the balance?",
+    "answer": 23220.0,
+    "prefix": "$",
+    "calc": "24000 * 1.03 - 1500",
+    "hint": "Index first, then take off the repayment.",
+    "explanation": "$24,720 − $1,500 = $23,220.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l6-g-3",
+    "concept": "help-extra",
+    "qtype": "mcq",
+    "prompt": "You have a card at 20% and a HELP debt indexed at about 3%. Where should extra cash usually go first?",
+    "options": [
+     {
+      "text": "The card"
+     },
+     {
+      "text": "The HELP debt",
+      "why": "It costs less per dollar than the card."
+     },
+     {
+      "text": "Neither",
+      "why": "High-rate debt is expensive."
+     }
+    ],
+    "answer": 0,
+    "hint": "Compare the cost per dollar owed.",
+    "explanation": "Pay the dearer debt first. Indexation is usually far lower than a card rate.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l6-g-4",
+    "concept": "help-repayments",
+    "qtype": "truefalse",
+    "prompt": "True or false: compulsory HELP repayments are collected through the tax system once income passes a threshold.",
+    "answer": true,
+    "hint": "Who collects it?",
+    "explanation": "Your repayments are worked out from your income and collected with tax.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l6-i-1",
+    "concept": "help-indexation",
+    "qtype": "numeric",
+    "prompt": "A $40,000 HELP debt is indexed by 2.5% (an example). New balance?",
+    "answer": 41000.0,
+    "prefix": "$",
+    "calc": "40000 * 1.025",
+    "explanation": "$40,000 × 1.025 = $41,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l6-i-2",
+    "concept": "help-repayments",
+    "qtype": "numeric",
+    "prompt": "After that indexation, $2,000 is repaid. Balance?",
+    "answer": 39000.0,
+    "prefix": "$",
+    "calc": "40000 * 1.025 - 2000",
+    "explanation": "$41,000 − $2,000 = $39,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l6-i-3",
+    "concept": "help-indexation",
+    "qtype": "numeric",
+    "prompt": "A $30,000 debt is indexed by 3% each year for 2 years with no repayments. What is the balance, to the nearest dollar?",
+    "answer": 31827.0,
+    "tolerance": 1,
+    "prefix": "$",
+    "calc": "30000 * 1.03^2",
+    "explanation": "$30,000 × 1.03^2 ≈ $31,827.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Know your balance",
+   "body": "Log in to your myGov and ATO account to see your HELP balance and last indexation. Student? Check what the next repayment threshold is.",
+   "action": "Note your **balance** and your **threshold**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "HELP debt is indexed to prices, not charged bank-style interest.",
+    "Repayments are income-based and come through the tax system.",
+    "Extra payments usually come after the emergency fund and costly debts."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u3l6-r-1",
+   "concept": "help-indexation",
+   "qtype": "numeric",
+   "prompt": "A $20,000 HELP debt is indexed 4% (an example). What is added?",
+   "answer": 800.0,
+   "prefix": "$",
+   "calc": "20000 * 0.04",
+   "explanation": "$20,000 × 4% = $800.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l6-r-2",
+   "concept": "help-extra",
+   "qtype": "truefalse",
+   "prompt": "True or false: paying off a 20% card usually saves more than paying extra on HELP.",
+   "answer": true,
+   "explanation": "The card costs far more per dollar, so clearing it first saves more.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l6-r-3",
+   "concept": "help-indexation",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "HELP balances rise each year through ___.",
+   "options": [
+    "indexation",
+    "bonuses"
+   ],
+   "answer": 0,
+   "explanation": "Indexation keeps the balance in step with prices.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l6-r-4",
+   "concept": "help-repayments",
+   "qtype": "mcq",
+   "prompt": "When do compulsory HELP repayments start?",
+   "options": [
+    {
+     "text": "When income passes the threshold"
+    },
+    {
+     "text": "On graduation day",
+     "why": "Income decides when they start."
+    },
+    {
+     "text": "Never",
+     "why": "They are compulsory once income is high enough."
+    }
+   ],
+   "answer": 0,
+   "explanation": "The income threshold triggers repayments.",
+   "difficulty": 1
+  }
+ ]
+}

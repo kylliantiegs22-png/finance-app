@@ -1,0 +1,178 @@
+{
+ "id": "3.check",
+ "unit": 3,
+ "title": "Unit 3 check: Debt and credit",
+ "passPct": 80,
+ "questions": [
+  {
+   "id": "u3c-01",
+   "concept": "cost-of-debt",
+   "qtype": "numeric",
+   "prompt": "A $6,000 card balance at 20%. Interest for one year, ignoring compounding?",
+   "answer": 1200.0,
+   "prefix": "$",
+   "calc": "6000 * 0.2",
+   "explanation": "$6,000 × 20% = $1,200.",
+   "difficulty": 2
+  },
+  {
+   "id": "u3c-02",
+   "concept": "debt-purpose",
+   "qtype": "sort",
+   "prompt": "Sort each by what the debt buys.",
+   "buckets": [
+    "May build income or assets",
+    "Mostly consumption"
+   ],
+   "items": [
+    {
+     "text": "A course that raises your pay",
+     "bucket": 0
+    },
+    {
+     "text": "A home you will live in",
+     "bucket": 0
+    },
+    {
+     "text": "Concert tickets on a card",
+     "bucket": 1
+    },
+    {
+     "text": "Takeaway on pay-later",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Value-building borrowing can repay itself. Spending on things used up cannot.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3c-03",
+   "concept": "card-payoff-time",
+   "qtype": "numeric",
+   "prompt": "A $2,400 card balance at 15%. Interest in one month?",
+   "answer": 30.0,
+   "prefix": "$",
+   "calc": "2400 * 0.15 / 12",
+   "explanation": "$2,400 × 15% ÷ 12 = $30.",
+   "difficulty": 2
+  },
+  {
+   "id": "u3c-04",
+   "concept": "card-interest-free",
+   "qtype": "mcq",
+   "prompt": "How do you keep card purchases interest-free?",
+   "options": [
+    {
+     "text": "Pay the full statement balance by the due date"
+    },
+    {
+     "text": "Pay the minimum",
+     "why": "You lose the interest-free period."
+    },
+    {
+     "text": "Pay when you can",
+     "why": "Late or part payment costs interest."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Full, on-time payment keeps purchases interest-free.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3c-05",
+   "concept": "bnpl-fees",
+   "qtype": "numeric",
+   "prompt": "A $10 late fee on a $200 pay-later order is what percentage of the order?",
+   "answer": 5.0,
+   "suffix": "%",
+   "calc": "10 / 200 * 100",
+   "explanation": "$10 ÷ $200 = 5%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u3c-06",
+   "concept": "bnpl-stacking",
+   "qtype": "truefalse",
+   "prompt": "True or false: several pay-later plans at once can crowd out rent and bills.",
+   "answer": true,
+   "explanation": "Each instalment is a fixed claim on your pay.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3c-07",
+   "concept": "loan-total-cost",
+   "qtype": "numeric",
+   "prompt": "A loan costs $350 a month for 48 months plus a $200 fee. Total cost?",
+   "answer": 17000,
+   "prefix": "$",
+   "calc": "350 * 48 + 200",
+   "explanation": "$350 × 48 = $16,800, plus $200 = $17,000.",
+   "difficulty": 2
+  },
+  {
+   "id": "u3c-08",
+   "concept": "loan-fees-compare",
+   "qtype": "mcq",
+   "prompt": "Which number best compares two loans with different fees?",
+   "options": [
+    {
+     "text": "The comparison rate"
+    },
+    {
+     "text": "The monthly payment alone",
+     "why": "It ignores term and fees."
+    },
+    {
+     "text": "The brand",
+     "why": "Not a cost measure."
+    }
+   ],
+   "answer": 0,
+   "explanation": "The comparison rate folds most fees in.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3c-09",
+   "concept": "credit-utilisation",
+   "qtype": "numeric",
+   "prompt": "$1,800 owed on a $6,000 limit is what percent used?",
+   "answer": 30.0,
+   "suffix": "%",
+   "calc": "1800 / 6000 * 100",
+   "explanation": "$1,800 ÷ $6,000 = 30%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u3c-10",
+   "concept": "help-indexation",
+   "qtype": "numeric",
+   "prompt": "A $30,000 HELP debt is indexed 3% (an example). New balance?",
+   "answer": 30900.0,
+   "prefix": "$",
+   "calc": "30000 * 1.03",
+   "explanation": "$30,000 × 1.03 = $30,900.",
+   "difficulty": 2
+  },
+  {
+   "id": "u3c-11",
+   "concept": "debt-early-action",
+   "qtype": "truefalse",
+   "prompt": "True or false: asking a lender for hardship help works best before you miss payments.",
+   "answer": true,
+   "explanation": "Early contact keeps options open and limits fees.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3c-12",
+   "concept": "compound-interest",
+   "qtype": "numeric",
+   "prompt": "$2,000 at 5% compounding yearly for 2 years?",
+   "answer": 2205.0,
+   "tolerance": 0.5,
+   "prefix": "$",
+   "calc": "2000 * 1.05^2",
+   "explanation": "$2,000 × 1.1025 = $2,205.",
+   "difficulty": 2
+  }
+ ]
+}

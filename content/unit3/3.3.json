@@ -1,0 +1,320 @@
+{
+ "id": "3.3",
+ "unit": 3,
+ "title": "Buy now pay later",
+ "objective": "Describe how BNPL works, its fees and its regulation as credit",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Buy now pay later",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "ASIC: Buy now pay later",
+   "url": "https://asic.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u3l3-hook",
+    "concept": "bnpl-fees",
+    "qtype": "slider",
+    "prompt": "A $200 purchase is split into four $50 payments. You are late once and charged a **$10** fee. Guess: what extra % of the $200 did you pay?",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "answer": 5.0,
+    "tolerance": 1,
+    "suffix": "%",
+    "calc": "10 / 200 * 100",
+    "explanation": "5%. A single late fee is a real cost, even on a plan advertised as \"interest-free\".",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u3l3-try-1",
+    "concept": "bnpl-how",
+    "qtype": "truefalse",
+    "prompt": "True or false: \"interest-free\" means a [[buy now pay later]] plan can never cost you more than the item's price.",
+    "answer": false,
+    "explanation": "Plans can charge late fees and other fees. No interest does not mean no cost.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "How it works",
+   "body": "A [[buy now pay later]] plan splits a purchase into instalments, often four, paid fortnightly. You get the item now. The provider mostly earns from the shop, and from late fees, not interest.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "$240 jacket, 4 instalments",
+     "**$60** now, then three more every fortnight",
+     "Late fee if a payment is missed"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The costs and the risk",
+   "body": "Small payments feel painless, so it is easy to spend more than you planned. Late fees add up, and using several plans at once can crowd out rent and bills. The risk is not one plan, it is **stacking** many.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Looks good",
+      "points": [
+       "Item now",
+       "No interest"
+      ]
+     },
+     {
+      "title": "Watch for",
+      "points": [
+       "Late fees",
+       "Many plans at once"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Now treated as credit",
+   "body": "Pay-later plans are now regulated as credit in Australia, with licensing and responsible lending checks for providers, instead of sitting outside credit law. Regulation helps, but it does not remove your job: every instalment is still a debt you have promised to repay.",
+   "visual": {
+    "type": "stat",
+    "value": "Regulated as credit",
+    "label": "a debt is a debt, whatever the label"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Zoe's jacket",
+   "body": "Zoe, a uni student, buys a **$240** jacket in four fortnightly instalments. She misses one and pays a **$10** fee. Then she opens two more plans for other items.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "$240 ÷ 4 = **$60** each fortnight",
+     "Fee $10 ÷ $240 = **4.2%** extra",
+     "Three plans at $60 = **$180** every fortnight"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l3-g-1",
+    "concept": "bnpl-how",
+    "qtype": "numeric",
+    "prompt": "A $240 jacket is split into four equal payments. How much is each?",
+    "answer": 60.0,
+    "prefix": "$",
+    "calc": "240 / 4",
+    "hint": "Divide the price by the number of payments.",
+    "explanation": "$240 ÷ 4 = $60.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l3-g-2",
+    "concept": "bnpl-fees",
+    "qtype": "numeric",
+    "prompt": "Zoe pays a $10 late fee on that $240 purchase. What percentage of the price is that, to one decimal?",
+    "answer": 4.166667,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "10 / 240 * 100",
+    "hint": "Fee ÷ price × 100.",
+    "explanation": "$10 ÷ $240 = 4.17%, so about 4.2%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l3-g-3",
+    "concept": "bnpl-stacking",
+    "qtype": "numeric",
+    "prompt": "Zoe has three plans that each take $60 a fortnight. What is the total due each fortnight?",
+    "answer": 180,
+    "prefix": "$",
+    "calc": "60 * 3",
+    "hint": "Add the three instalments.",
+    "explanation": "3 × $60 = $180 a fortnight, before rent and bills.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l3-g-4",
+    "concept": "bnpl-how",
+    "qtype": "sort",
+    "prompt": "Sort each into a plus or a risk of pay-later plans.",
+    "buckets": [
+     "Plus",
+     "Risk"
+    ],
+    "items": [
+     {
+      "text": "Item now, pay over weeks",
+      "bucket": 0
+     },
+     {
+      "text": "Usually no interest",
+      "bucket": 0
+     },
+     {
+      "text": "Late fees if you slip",
+      "bucket": 1
+     },
+     {
+      "text": "Easy to overspend",
+      "bucket": 1
+     },
+     {
+      "text": "Many plans at once",
+      "bucket": 1
+     }
+    ],
+    "hint": "Does it help you, or can it hurt you?",
+    "explanation": "Spreading payments helps cash flow, but fees and over-spending are the real risks.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l3-i-1",
+    "concept": "bnpl-how",
+    "qtype": "numeric",
+    "prompt": "A $150 order is split into four equal instalments. How much each?",
+    "answer": 37.5,
+    "prefix": "$",
+    "calc": "150 / 4",
+    "explanation": "$150 ÷ 4 = $37.50.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l3-i-2",
+    "concept": "bnpl-fees",
+    "qtype": "numeric",
+    "prompt": "On that $150 order, two missed payments each draw a $10 fee. What percentage of the $150 is the total fees, to one decimal?",
+    "answer": 13.333333,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "20 / 150 * 100",
+    "explanation": "$20 ÷ $150 = 13.3%. That is a high price for a short delay.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l3-i-3",
+    "concept": "bnpl-stacking",
+    "qtype": "numeric",
+    "prompt": "Three plans take $45 a fortnight each from take-home pay of $1,500 a fortnight. What percentage of pay is that?",
+    "answer": 9.0,
+    "suffix": "%",
+    "calc": "45 * 3 / 1500 * 100",
+    "explanation": "$135 ÷ $1,500 = 9%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Count your plans",
+   "body": "Check your banking app and email receipts for any pay-later plans. Write down each plan, its next payment and the date.",
+   "action": "Add up what is **due this month**."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Pay-later splits a price into instalments, often fortnightly.",
+    "Late fees and stacking plans are the real cost.",
+    "It is regulated as credit, but it is still debt."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u3l3-r-1",
+   "concept": "bnpl-how",
+   "qtype": "numeric",
+   "prompt": "A $360 purchase split into four equal payments. Each payment?",
+   "answer": 90.0,
+   "prefix": "$",
+   "calc": "360 / 4",
+   "explanation": "$360 ÷ 4 = $90.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l3-r-2",
+   "concept": "bnpl-stacking",
+   "qtype": "truefalse",
+   "prompt": "True or false: several small plans at once can crowd out rent and bills.",
+   "answer": true,
+   "explanation": "Each instalment is a fixed claim on your pay. Stacking many can leave too little for essentials.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l3-r-3",
+   "concept": "bnpl-fees",
+   "qtype": "mcq",
+   "prompt": "How do many pay-later providers make money besides the shop's fee?",
+   "options": [
+    {
+     "text": "Late fees"
+    },
+    {
+     "text": "Annual rates over 100%",
+     "why": "That is not how most plans work."
+    },
+    {
+     "text": "Taxing your wages",
+     "why": "Providers cannot do that."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Missed payments trigger fees.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l3-r-4",
+   "concept": "bnpl-fees",
+   "qtype": "numeric",
+   "prompt": "A $12 late fee on an $80 order is what percentage of the order?",
+   "answer": 15.0,
+   "suffix": "%",
+   "calc": "12 / 80 * 100",
+   "explanation": "$12 ÷ $80 = 15%.",
+   "difficulty": 2
+  }
+ ]
+}

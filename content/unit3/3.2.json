@@ -1,0 +1,315 @@
+{
+ "id": "3.2",
+ "unit": 3,
+ "title": "Credit cards",
+ "objective": "Explain interest-free periods, minimum repayments and how long a balance takes to clear",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASIC Moneysmart: Credit cards",
+   "url": "https://moneysmart.gov.au/"
+  },
+  {
+   "name": "ASIC Moneysmart: Credit card calculator",
+   "url": "https://moneysmart.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u3l2-hook",
+    "concept": "card-payoff-time",
+    "qtype": "slider",
+    "prompt": "Guess: you owe **$3,000** on a card at 20% a year and pay **$60 a month**, adding nothing new. How many **years** until it is gone?",
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "answer": 9.0,
+    "tolerance": 2,
+    "suffix": " years",
+    "calc": "108 / 12",
+    "explanation": "About 9 years, and roughly $3,500 of interest on top of the $3,000. Small repayments barely beat the interest each month.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u3l2-try-1",
+    "concept": "card-interest-free",
+    "qtype": "truefalse",
+    "prompt": "True or false: a card's [[interest-free period]] usually only works if you pay the whole statement balance by the due date.",
+    "answer": true,
+    "explanation": "Pay in full and on time and purchases cost no interest. Carry a balance and you usually lose the interest-free days.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The interest-free period",
+   "body": "Pay the **full** statement balance by the due date and purchases cost no interest. Pay only part and interest usually runs from the purchase date. Cash advances typically charge interest from day one.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Full balance on time → **$0 interest**",
+     "Part payment → interest charged",
+     "Cash advance → interest from day one"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Minimum repayments are a trap",
+   "body": "The [[minimum repayment]] is set low so the card issuer keeps earning interest. Pay only that and a modest balance can take many years to clear, costing far more than you spent. The lower your repayment, the longer the interest runs.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "$60 a month",
+      "points": [
+       "About 9 years",
+       "≈ $3,500 interest"
+      ]
+     },
+     {
+      "title": "$150 a month",
+      "points": [
+       "About 2 years",
+       "≈ $680 interest"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "How a payment is split",
+   "body": "Each month interest is charged on what you owe, and your payment covers that first. Only the rest shrinks the debt. At 20%, $3,000 costs about $50 a month, so a $60 payment cuts it by just $10.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "$3,000 × 20% ÷ 12 = **$50** interest",
+     "$60 payment → only **$10** off the debt"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Mia's card",
+   "body": "Mia, a uni student, owes **$3,000** at 20% a year. Compare two repayment choices with no new spending.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "$100 a month: about **3.5 years**, ≈ $1,190 interest",
+     "$200 a month: about **1.5 years**, ≈ $480 interest",
+     "Doubling the payment cut interest by over half"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l2-g-1",
+    "concept": "card-payoff-time",
+    "qtype": "numeric",
+    "prompt": "A card at 20% a year has a $3,000 balance. About how many dollars of interest are charged in one month?",
+    "answer": 50.0,
+    "prefix": "$",
+    "calc": "3000 * 0.2 / 12",
+    "hint": "Yearly interest first, then split across 12 months.",
+    "explanation": "$3,000 × 20% = $600 a year, ÷ 12 = $50 a month.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l2-g-2",
+    "concept": "card-minimum",
+    "qtype": "numeric",
+    "prompt": "Mia pays $100 that month. How much of it actually reduces what she owes, after the $50 of interest?",
+    "answer": 50,
+    "prefix": "$",
+    "calc": "100 - 50",
+    "hint": "Payment minus interest charged.",
+    "explanation": "$100 − $50 = $50 goes off the balance.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l2-g-3",
+    "concept": "card-interest-free",
+    "qtype": "mcq",
+    "prompt": "Which habit keeps card purchases interest-free?",
+    "options": [
+     {
+      "text": "Paying the full statement balance by the due date"
+     },
+     {
+      "text": "Paying the minimum every month",
+      "why": "Carrying a balance usually costs interest."
+     },
+     {
+      "text": "Paying whatever is easy",
+      "why": "Only a full, on-time payment keeps the interest-free period."
+     }
+    ],
+    "answer": 0,
+    "hint": "What clears the whole bill?",
+    "explanation": "Full payment on time is the way to use a card without paying interest.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u3l2-g-4",
+    "concept": "card-payoff-time",
+    "qtype": "order",
+    "prompt": "Order what happens to a card payment each month.",
+    "items": [
+     "Interest is charged on the balance",
+     "Your payment arrives",
+     "Interest is covered first",
+     "The rest reduces the balance"
+    ],
+    "hint": "Interest is always taken before the balance shrinks.",
+    "explanation": "Interest is charged first, your payment covers it, and only what is left cuts the debt.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l2-i-1",
+    "concept": "card-payoff-time",
+    "qtype": "numeric",
+    "prompt": "A $2,400 balance at 15% a year. How many dollars of interest in one month?",
+    "answer": 30.0,
+    "prefix": "$",
+    "calc": "2400 * 0.15 / 12",
+    "explanation": "$2,400 × 15% ÷ 12 = $30.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l2-i-2",
+    "concept": "card-minimum",
+    "qtype": "numeric",
+    "prompt": "A $2,000 balance, 18% a year. One month's interest is $30. The minimum payment is $40. How many dollars go to the balance?",
+    "answer": 10.0,
+    "prefix": "$",
+    "calc": "40 - 2000 * 0.18 / 12",
+    "explanation": "$40 − $30 = $10. At that pace the debt barely moves.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u3l2-i-3",
+    "concept": "card-payoff-time",
+    "qtype": "numeric",
+    "prompt": "Paying $100 a month instead of $60 on a $3,000 balance saves about how many dollars of interest (≈ $3,504 versus ≈ $1,193)? Nearest hundred.",
+    "answer": 2311,
+    "tolerance": 100,
+    "prefix": "$",
+    "calc": "3504 - 1193",
+    "explanation": "$3,504 − $1,193 ≈ $2,311, so about $2,300 saved.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Check your card terms",
+   "body": "If you have a credit card (or a family member does), find the interest rate, the interest-free period and the minimum repayment on a recent statement.",
+   "action": "Work out one **month's interest** on its balance."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Pay the full balance by the due date for interest-free use.",
+    "Minimum repayments keep you in debt for years.",
+    "Interest comes out of your payment first."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u3l2-r-1",
+   "concept": "card-payoff-time",
+   "qtype": "numeric",
+   "prompt": "A $1,200 balance at 24% a year. Interest in one month?",
+   "answer": 24.0,
+   "prefix": "$",
+   "calc": "1200 * 0.24 / 12",
+   "explanation": "$1,200 × 24% = $288 a year, ÷ 12 = $24.",
+   "difficulty": 2
+  },
+  {
+   "id": "u3l2-r-2",
+   "concept": "card-minimum",
+   "qtype": "truefalse",
+   "prompt": "True or false: paying only the minimum repayment is the fastest way to clear a card.",
+   "answer": false,
+   "explanation": "The minimum is set low. It keeps the debt, and the interest, going for years.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l2-r-3",
+   "concept": "card-interest-free",
+   "qtype": "mcq",
+   "prompt": "Interest usually starts from day one on…",
+   "options": [
+    {
+     "text": "Cash advances"
+    },
+    {
+     "text": "Purchases paid in full by the due date",
+     "why": "Those stay interest-free."
+    },
+    {
+     "text": "Nothing, ever",
+     "why": "Cash advances are charged from the start."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Cash advances typically charge interest immediately.",
+   "difficulty": 1
+  },
+  {
+   "id": "u3l2-r-4",
+   "concept": "card-minimum",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Each payment first covers the ___, then reduces the balance.",
+   "options": [
+    "interest",
+    "fees only"
+   ],
+   "answer": 0,
+   "explanation": "Interest is taken first, and only the rest cuts the balance.",
+   "difficulty": 1
+  }
+ ]
+}

@@ -22,5 +22,17 @@
   "present value": "What an amount promised in the future is worth today, once you discount it for the time you have to wait.",
   "discount rate": "The yearly rate used to shrink a future amount back to today. It reflects what you could earn elsewhere, plus risk.",
   "risk": "The chance that what actually happens differs from what you expected, including the chance of losing money.",
-  "expected return": "The average return you might reasonably hope for over time. It is not a promise."
+  "expected return": "The average return you might reasonably hope for over time. It is not a promise.",
+  "interest rate": "The yearly price of borrowing, shown as a percentage of the amount you owe.",
+  "interest-free period": "The days between a purchase and the due date when no interest is charged on card purchases, usually only if you pay the whole statement balance.",
+  "minimum repayment": "The smallest amount a card issuer lets you pay each month. Paying only this keeps you in debt for years.",
+  "secured loan": "A loan backed by an asset, like a car. If you stop paying, the lender can take it. It usually costs less than an unsecured loan.",
+  "credit score": "A number from a credit reporting body that estimates how reliably you repay debts. Lenders use it with your credit report.",
+  "credit report": "A record of your credit accounts, repayments, applications and defaults, held by credit reporting bodies such as Equifax and Experian.",
+  "indexation": "A yearly adjustment that raises a HELP balance to keep pace with prices. It is not interest, but it still makes the balance grow if you do not repay.",
+  "help debt": "The study loan (HECS-HELP and similar) owed to the government. It is repaid through the tax system once your income passes a threshold.",
+  "avalanche method": "Pay minimums on every debt, then put all extra money on the debt with the highest interest rate. It saves the most interest.",
+  "snowball method": "Pay minimums on every debt, then put all extra money on the smallest balance first. It builds momentum with quick wins.",
+  "hardship arrangement": "An agreement with your lender to pause, reduce or stretch repayments for a while because you cannot meet them. Ask early.",
+  "financial counsellor": "A free, independent professional who helps you work out a plan when debts are out of control. The National Debt Helpline connects you to one."
 }

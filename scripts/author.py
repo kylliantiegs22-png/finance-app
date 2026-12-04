@@ -174,7 +174,26 @@ class Lesson:
         ordered.update({k: v for k, v in q.items() if k != 'id'})
         self.bank.append(ordered)
 
+    def _warn_long(self):
+        facts = json.loads((CONTENT / 'facts.json').read_text())['facts']
+        def plain(t):
+            t = re.sub(r'\{\{(\w+)\}\}', lambda m: facts.get(m.group(1), {}).get('display', ''), t)
+            t = re.sub(r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]', r'\1', t)
+            return t.replace('**', '')
+        for i, sc in enumerate(self.screens, 1):
+            if sc['kind'] == 'teach':
+                extra = ' '.join(sc['visual']['lines']) if sc.get('visual', {}).get('type') == 'steps' else ''
+                txt = f"{sc['title']} {sc['body']} {extra}"
+            elif sc['kind'] == 'apply':
+                txt = f"{sc['title']} {sc['body']} {sc['action']}"
+            else:
+                continue
+            n = len([w for w in plain(txt).split() if re.search(r'[A-Za-z0-9$%]', w)])
+            if n > 60:
+                print(f'  WARN screen {i} "{sc.get("title")}": {n} words')
+
     def write(self):
+        self._warn_long()
         d = {'id': self.id, 'unit': self.unit, 'title': self.title, 'objective': self.objective, 'minutes': self.minutes,
              'sources': self.sources, 'screens': self.screens, 'reviewBank': self.bank}
         out = CONTENT / f'unit{self.unit}'

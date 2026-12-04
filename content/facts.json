@@ -77,6 +77,39 @@
         "url": "https://www.rba.gov.au/monetary-policy/about.html"
       },
       "verified": "Read on rba.gov.au 2026-12-04: 'a target for consumer price inflation, of 2–3 per cent per annum'"
+    },
+    "ndhPhone": {
+      "value": "1800 007 007",
+      "display": "1800 007 007",
+      "label": "National Debt Helpline phone number (free, confidential financial counselling)",
+      "fy": "ongoing",
+      "source": {
+        "name": "National Debt Helpline",
+        "url": "https://ndh.org.au/"
+      },
+      "verified": "Read on ndh.org.au 2026-12-04: 'CALL 1800 007 007' and 'It's always free and confidential.'"
     }
+  },
+  "sourceAccess": {
+    "checked": "2026-12-04",
+    "summary": "Sources the authoring environment could and could not read. Lessons never state a yearly figure from a source that could not be read; where a lesson explains a rule from general knowledge, that is listed here as not re-checked.",
+    "readable": [
+      "www.rba.gov.au (read)",
+      "www.abs.gov.au (loads)",
+      "ndh.org.au (read: helpline 1800 007 007, \"always free and confidential\")",
+      "www.apra.gov.au (read earlier for the FCS facts)"
+    ],
+    "blocked": [
+      "moneysmart.gov.au (403 to automated requests)",
+      "www.ato.gov.au (blocks automated access)",
+      "www.studyassist.gov.au (connection reset: HELP thresholds and indexation not checked)",
+      "www.scamwatch.gov.au (403 Access Denied)",
+      "www.khanacademy.org and ocw.mit.edu (not reachable from the environment: cited as concept cross-checks only)"
+    ],
+    "notReChecked": [
+      "BNPL being regulated as credit (stated without dates or numbers)",
+      "Free credit report every three months and the main credit reporting bodies",
+      "HELP debts are indexed each 1 June and repaid through the tax system once income passes a threshold (no thresholds or rates stated)"
+    ]
   }
 }
