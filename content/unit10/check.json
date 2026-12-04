@@ -1,0 +1,202 @@
+{
+ "id": "10.check",
+ "unit": 10,
+ "title": "Unit 10 check: Accounting and financial statements",
+ "passPct": 80,
+ "questions": [
+  {
+   "id": "u10c-01",
+   "concept": "accounting-users",
+   "qtype": "mcq",
+   "prompt": "Who relies on a company's financial statements?",
+   "options": [
+    {
+     "text": "Investors, lenders and managers"
+    },
+    {
+     "text": "Nobody outside the accountant",
+     "why": "Many people rely on them."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Many decision-makers use them.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10c-02",
+   "concept": "accounting-standards",
+   "qtype": "truefalse",
+   "prompt": "True or false: accounting standards make companies' reports comparable.",
+   "answer": true,
+   "explanation": "Common rules, comparable numbers.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10c-03",
+   "concept": "acct-equation",
+   "qtype": "numeric",
+   "prompt": "Assets $180,000, liabilities $110,000. Equity?",
+   "answer": 70000,
+   "prefix": "$",
+   "calc": "180000 - 110000",
+   "explanation": "$180,000 − $110,000 = $70,000.",
+   "difficulty": 2
+  },
+  {
+   "id": "u10c-04",
+   "concept": "transactions",
+   "qtype": "mcq",
+   "prompt": "A business borrows $10,000 cash. What changes?",
+   "options": [
+    {
+     "text": "Assets and liabilities both rise by $10,000"
+    },
+    {
+     "text": "Only equity rises",
+     "why": "Equity does not change."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Cash and the loan both appear.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10c-05",
+   "concept": "ebitda",
+   "qtype": "numeric",
+   "prompt": "Revenue $700,000, other costs excluding D&A, interest and tax $480,000. EBITDA?",
+   "answer": 220000,
+   "prefix": "$",
+   "calc": "700000 - 480000",
+   "explanation": "$700,000 − $480,000 = $220,000.",
+   "difficulty": 2
+  },
+  {
+   "id": "u10c-06",
+   "concept": "net-profit",
+   "qtype": "numeric",
+   "prompt": "Profit before tax $100,000, tax rate 25%. Net profit?",
+   "answer": 75000.0,
+   "prefix": "$",
+   "calc": "100000 * (1 - 0.25)",
+   "explanation": "$100,000 × 0.75 = $75,000.",
+   "difficulty": 3
+  },
+  {
+   "id": "u10c-07",
+   "concept": "current-vs-noncurrent",
+   "qtype": "sort",
+   "prompt": "Current or non-current?",
+   "buckets": [
+    "Current",
+    "Non-current"
+   ],
+   "items": [
+    {
+     "text": "Cash",
+     "bucket": 0
+    },
+    {
+     "text": "Receivables",
+     "bucket": 0
+    },
+    {
+     "text": "Factory building",
+     "bucket": 1
+    },
+    {
+     "text": "Long-term loan",
+     "bucket": 1
+    }
+   ],
+   "explanation": "Current means within a year.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10c-08",
+   "concept": "working-position",
+   "qtype": "numeric",
+   "prompt": "Current assets $90,000, current liabilities $60,000. Current ratio?",
+   "answer": 1.5,
+   "tolerance": 0.01,
+   "calc": "90000 / 60000",
+   "explanation": "90 ÷ 60 = 1.5.",
+   "difficulty": 2
+  },
+  {
+   "id": "u10c-09",
+   "concept": "cf-categories",
+   "qtype": "numeric",
+   "prompt": "Operating +$100,000, investing −$70,000, financing +$10,000. Net change in cash?",
+   "answer": 40000,
+   "prefix": "$",
+   "calc": "100000 - 70000 + 10000",
+   "explanation": "$100,000 − $70,000 + $10,000 = $40,000.",
+   "difficulty": 2
+  },
+  {
+   "id": "u10c-10",
+   "concept": "depreciation",
+   "qtype": "numeric",
+   "prompt": "A $80,000 asset lasts 8 years. Yearly depreciation?",
+   "answer": 10000.0,
+   "prefix": "$",
+   "calc": "80000 / 8",
+   "explanation": "$80,000 ÷ 8 = $10,000.",
+   "difficulty": 2
+  },
+  {
+   "id": "u10c-11",
+   "concept": "accrual",
+   "qtype": "truefalse",
+   "prompt": "True or false: profit and cash flow are always the same.",
+   "answer": false,
+   "explanation": "Timing and non-cash items make them differ.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10c-12",
+   "concept": "margins",
+   "qtype": "numeric",
+   "prompt": "Net profit $30,000, revenue $500,000. Net margin?",
+   "answer": 6.0,
+   "suffix": "%",
+   "calc": "30000 / 500000 * 100",
+   "explanation": "$30,000 ÷ $500,000 = 6%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u10c-13",
+   "concept": "roe",
+   "qtype": "numeric",
+   "prompt": "Net profit $80,000, equity $500,000. ROE?",
+   "answer": 16.0,
+   "suffix": "%",
+   "calc": "80000 / 500000 * 100",
+   "explanation": "$80,000 ÷ $500,000 = 16%.",
+   "difficulty": 2
+  },
+  {
+   "id": "u10c-14",
+   "concept": "report-flags",
+   "qtype": "mcq",
+   "prompt": "Which is a red flag in an annual report?",
+   "options": [
+    {
+     "text": "Profit rising while operating cash flow falls"
+    },
+    {
+     "text": "A clean audit opinion",
+     "why": "That is reassuring."
+    },
+    {
+     "text": "A comparison with last year",
+     "why": "That is good practice."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Cash should broadly follow profit.",
+   "difficulty": 1
+  }
+ ]
+}

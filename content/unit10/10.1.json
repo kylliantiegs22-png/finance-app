@@ -1,0 +1,327 @@
+{
+ "id": "10.1",
+ "unit": 10,
+ "title": "Why accounting exists",
+ "objective": "Explain who uses accounts and what standards and audits do",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "AASB: Australian Accounting Standards",
+   "url": "https://www.aasb.gov.au/"
+  },
+  {
+   "name": "ASIC: Company financial reports",
+   "url": "https://asic.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u10l1-hook",
+    "concept": "accounting-users",
+    "qtype": "mcq",
+    "prompt": "Guess: who reads a company's [[financial statements]]?",
+    "options": [
+     {
+      "text": "Investors, lenders, managers and regulators"
+     },
+     {
+      "text": "Only the accountant",
+      "why": "Many people rely on them."
+     },
+     {
+      "text": "Only the tax office",
+      "why": "Plenty of others read them too."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Lots of people use the same numbers to make decisions.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u10l1-try-1",
+    "concept": "accounting-standards",
+    "qtype": "truefalse",
+    "prompt": "True or false: [[accounting standards]] make different companies' reports comparable.",
+    "answer": true,
+    "explanation": "Common rules mean the same event is reported the same way.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The scoreboard",
+   "body": "Accounts are a company's scoreboard. They record what it owns, owes, earns and spends. Managers use them to run the business, lenders to decide whether to lend, and investors to value shares. Without them everyone would be guessing.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Record transactions",
+     "Summarise in statements",
+     "Others make decisions"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Standards and audits",
+   "body": "[[Accounting standards]] set the rules for recording and reporting, so two companies are comparable. In Australia the AASB sets them. Large companies also get an [[audit]]: an independent opinion on whether the accounts give a true and fair view.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Standards",
+      "points": [
+       "Set the rules",
+       "AASB"
+      ]
+     },
+     {
+      "title": "Audit",
+      "points": [
+       "Independent check",
+       "Opinion in report"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Three statements",
+   "body": "The [[financial statements]] come in three main reports. The **income statement** shows profit over a period. The **balance sheet** shows what is owned and owed at a date. The **cash flow statement** shows real money moving. Unit 10 covers each.",
+   "visual": {
+    "type": "stat",
+    "value": "Profit, position, cash",
+    "label": "three views of one business"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Lena's cafe loan",
+   "body": "Lena asks a bank for a **$50,000** loan to grow her cafe. What will the bank ask for, and why?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Recent **financial statements**: do profits cover repayments?",
+     "The **balance sheet**: what does she already owe?",
+     "Cash flow: is there cash when the instalments fall due?"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l1-g-1",
+    "concept": "accounting-users",
+    "qtype": "numeric",
+    "prompt": "A cafe earns $180,000 and spends $150,000 over a year. Profit?",
+    "answer": 30000,
+    "prefix": "$",
+    "calc": "180000 - 150000",
+    "hint": "Earn minus spend.",
+    "explanation": "$180,000 − $150,000 = $30,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l1-g-2",
+    "concept": "accounting-users",
+    "qtype": "numeric",
+    "prompt": "Profit of $30,000 on $180,000 of revenue. Profit as a percentage of revenue?",
+    "answer": 16.666667,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "30000 / 180000 * 100",
+    "hint": "Profit ÷ revenue.",
+    "explanation": "$30,000 ÷ $180,000 ≈ 16.7%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l1-g-3",
+    "concept": "audit",
+    "qtype": "mcq",
+    "prompt": "What does an audit give readers?",
+    "options": [
+     {
+      "text": "An independent opinion that the accounts are fair"
+     },
+     {
+      "text": "A guarantee of future profit",
+      "why": "Audits do not predict."
+     }
+    ],
+    "answer": 0,
+    "hint": "What is the auditor checking?",
+    "explanation": "It is an opinion on the accounts, not a forecast.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l1-g-4",
+    "concept": "accounting-standards",
+    "qtype": "truefalse",
+    "prompt": "True or false: each company can choose its own accounting rules.",
+    "answer": false,
+    "hint": "Think comparable.",
+    "explanation": "Standards apply to all, so numbers can be compared.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l1-i-1",
+    "concept": "accounting-users",
+    "qtype": "numeric",
+    "prompt": "Revenue $520,000, costs $470,000. Profit?",
+    "answer": 50000,
+    "prefix": "$",
+    "calc": "520000 - 470000",
+    "explanation": "$520,000 − $470,000 = $50,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l1-i-2",
+    "concept": "accounting-users",
+    "qtype": "numeric",
+    "prompt": "Profit $50,000 on $520,000 revenue. Margin (1 decimal place)?",
+    "answer": 9.615385,
+    "tolerance": 0.1,
+    "suffix": "%",
+    "calc": "50000 / 520000 * 100",
+    "explanation": "$50,000 ÷ $520,000 ≈ 9.6%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l1-i-3",
+    "concept": "accounting-users",
+    "qtype": "match",
+    "prompt": "Match each user to what they want.",
+    "pairs": [
+     [
+      "Lender",
+      "Can they repay?"
+     ],
+     [
+      "Investor",
+      "Is it worth owning?"
+     ],
+     [
+      "Manager",
+      "How to run the business"
+     ],
+     [
+      "Regulator",
+      "Are the rules followed?"
+     ]
+    ],
+    "explanation": "Each reader asks a different question.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Find a report",
+   "body": "Pick an ASX company and find its latest annual report on its website.",
+   "action": "Write the auditor's conclusion in one line."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Accounts are the scoreboard many people rely on.",
+    "Standards make companies comparable.",
+    "An audit is an independent opinion."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u10l1-r-1",
+   "concept": "accounting-users",
+   "qtype": "numeric",
+   "prompt": "Revenue $90,000, costs $75,000. Profit?",
+   "answer": 15000,
+   "prefix": "$",
+   "calc": "90000 - 75000",
+   "explanation": "$90,000 − $75,000 = $15,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l1-r-2",
+   "concept": "audit",
+   "qtype": "truefalse",
+   "prompt": "True or false: an audit guarantees a company will stay profitable.",
+   "answer": false,
+   "explanation": "It only checks the accounts.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l1-r-3",
+   "concept": "accounting-standards",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Rules that make reports comparable are accounting ___.",
+   "options": [
+    "standards",
+    "dividends"
+   ],
+   "answer": 0,
+   "explanation": "Standards.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l1-r-4",
+   "concept": "accounting-users",
+   "qtype": "mcq",
+   "prompt": "The income statement shows…",
+   "options": [
+    {
+     "text": "Profit over a period"
+    },
+    {
+     "text": "Cash at a date",
+     "why": "That is the balance sheet or cash flow."
+    },
+    {
+     "text": "Share price",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Revenue less expenses.",
+   "difficulty": 1
+  }
+ ]
+}

@@ -1,0 +1,298 @@
+{
+ "id": "10.3",
+ "unit": 10,
+ "title": "The income statement",
+ "objective": "Read revenue, expenses, EBITDA, EBIT and net profit",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "AASB 101: Presentation of financial statements",
+   "url": "https://www.aasb.gov.au/"
+  },
+  {
+   "name": "ASX: Reading company reports",
+   "url": "https://www.asx.com.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u10l3-hook",
+    "concept": "income-statement",
+    "qtype": "slider",
+    "prompt": "Guess: revenue $500,000, expenses $430,000. What is the profit?",
+    "min": 0,
+    "max": 200000,
+    "step": 10000,
+    "answer": 70000,
+    "tolerance": 10000,
+    "prefix": "$",
+    "calc": "500000 - 430000",
+    "explanation": "$70,000: revenue minus expenses.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u10l3-try-1",
+    "concept": "net-profit",
+    "qtype": "truefalse",
+    "prompt": "True or false: [[net profit]] is the last line of the income statement.",
+    "answer": true,
+    "explanation": "It is the \"bottom line\" after all costs, interest and tax.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "From top to bottom",
+   "body": "The income statement starts with [[revenue]] and takes off costs in steps: cost of sales, operating costs, interest and tax. Each step gives a profit measure. It covers a period, such as a year, not a single day.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Revenue",
+     "− costs of sales and running costs",
+     "− interest",
+     "− tax = net profit"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "EBITDA and EBIT",
+   "body": "[[EBITDA]] is earnings before interest, tax, depreciation and amortisation. [[EBIT]] takes depreciation off but is still before interest and tax. Both show operating performance before financing and tax. They are not cash.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "EBITDA",
+      "points": [
+       "Before D&A, interest, tax"
+      ]
+     },
+     {
+      "title": "EBIT",
+      "points": [
+       "After D&A, before interest, tax"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Net profit",
+   "body": "[[Net profit]] is what is left after everything, and it belongs to shareholders. Divide it by shares to get earnings per share. A big profit can still come with little cash, which Unit 10.6 explains.",
+   "visual": {
+    "type": "stat",
+    "value": "Revenue − all costs",
+    "label": "= net profit"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Harbour Cafe's year",
+   "body": "Revenue **$800,000**. Cost of sales **$280,000**, running costs **$320,000** (including **$40,000** depreciation), interest **$30,000**, tax at 25% on profit after interest. Find EBITDA, EBIT and net profit.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "EBITDA: 800 − 280 − (320 − 40) = **$240,000**",
+     "EBIT: 240 − 40 = **$200,000**",
+     "Profit before tax $170,000 → tax $42,500 → net **$127,500**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l3-g-1",
+    "concept": "ebitda",
+    "qtype": "numeric",
+    "prompt": "Revenue $600,000, cost of sales $200,000, running costs $250,000 (none is depreciation). EBITDA?",
+    "answer": 150000,
+    "prefix": "$",
+    "calc": "600000 - 200000 - 250000",
+    "hint": "Subtract both costs.",
+    "explanation": "$600,000 − $200,000 − $250,000 = $150,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l3-g-2",
+    "concept": "ebitda",
+    "qtype": "numeric",
+    "prompt": "EBITDA $150,000, depreciation $30,000. EBIT?",
+    "answer": 120000,
+    "prefix": "$",
+    "calc": "150000 - 30000",
+    "hint": "Take off depreciation.",
+    "explanation": "$150,000 − $30,000 = $120,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l3-g-3",
+    "concept": "net-profit",
+    "qtype": "numeric",
+    "prompt": "EBIT $120,000, interest $20,000. Profit before tax?",
+    "answer": 100000,
+    "prefix": "$",
+    "calc": "120000 - 20000",
+    "hint": "Take off interest.",
+    "explanation": "$120,000 − $20,000 = $100,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l3-g-4",
+    "concept": "ebitda",
+    "qtype": "truefalse",
+    "prompt": "True or false: EBITDA is the same as cash in the bank.",
+    "answer": false,
+    "hint": "Think about what is left out.",
+    "explanation": "It ignores interest, tax and timing of cash.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l3-i-1",
+    "concept": "ebitda",
+    "qtype": "numeric",
+    "prompt": "Revenue $900,000, all costs except D&A, interest and tax total $640,000. EBITDA?",
+    "answer": 260000,
+    "prefix": "$",
+    "calc": "900000 - 640000",
+    "explanation": "$900,000 − $640,000 = $260,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l3-i-2",
+    "concept": "net-profit",
+    "qtype": "numeric",
+    "prompt": "Profit before tax $200,000, tax rate 30%. Net profit?",
+    "answer": 140000.0,
+    "prefix": "$",
+    "calc": "200000 * (1 - 0.3)",
+    "explanation": "$200,000 × 0.70 = $140,000.",
+    "difficulty": 3
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l3-i-3",
+    "concept": "income-statement",
+    "qtype": "order",
+    "prompt": "Order from the top of the statement.",
+    "items": [
+     "Revenue",
+     "EBITDA",
+     "EBIT",
+     "Net profit"
+    ],
+    "explanation": "Costs come off step by step.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Read a real one",
+   "body": "Open the income statement in a real annual report. Find revenue and net profit.",
+   "action": "Write the net margin: net profit ÷ revenue."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Revenue at the top, net profit at the bottom.",
+    "EBITDA and EBIT are before interest and tax.",
+    "Profit is not cash."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u10l3-r-1",
+   "concept": "income-statement",
+   "qtype": "numeric",
+   "prompt": "Revenue $300,000, expenses $250,000. Profit?",
+   "answer": 50000,
+   "prefix": "$",
+   "calc": "300000 - 250000",
+   "explanation": "$300,000 − $250,000 = $50,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l3-r-2",
+   "concept": "ebitda",
+   "qtype": "truefalse",
+   "prompt": "True or false: EBIT is before interest and tax.",
+   "answer": true,
+   "explanation": "That is what the letters say.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l3-r-3",
+   "concept": "net-profit",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The last line of the income statement is ___ profit.",
+   "options": [
+    "net",
+    "gross"
+   ],
+   "answer": 0,
+   "explanation": "Net profit is the bottom line.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l3-r-4",
+   "concept": "income-statement",
+   "qtype": "mcq",
+   "prompt": "An income statement covers…",
+   "options": [
+    {
+     "text": "A period of time"
+    },
+    {
+     "text": "One moment",
+     "why": "That is the balance sheet."
+    },
+    {
+     "text": "Only cash",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "A year or a half-year.",
+   "difficulty": 1
+  }
+ ]
+}

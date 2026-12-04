@@ -1,0 +1,324 @@
+{
+ "id": "10.7",
+ "unit": 10,
+ "title": "Financial ratios",
+ "objective": "Calculate margins, ROE, current ratio and debt-to-equity",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "CFA Institute: Financial analysis basics",
+   "url": "https://www.cfainstitute.org/"
+  },
+  {
+   "name": "ASX: Reading company reports",
+   "url": "https://www.asx.com.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u10l7-hook",
+    "concept": "margins",
+    "qtype": "slider",
+    "prompt": "Guess: a business sells **$400,000** and keeps **$40,000** as net profit. What is the [[net margin]]?",
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "answer": 10.0,
+    "tolerance": 1,
+    "suffix": "%",
+    "calc": "40000 / 400000 * 100",
+    "explanation": "10%: net profit ÷ revenue.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u10l7-try-1",
+    "concept": "roe",
+    "qtype": "truefalse",
+    "prompt": "True or false: [[ROE]] compares net profit with shareholders' equity.",
+    "answer": true,
+    "explanation": "It shows what profit the owners' money earned.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Why ratios",
+   "body": "Raw dollar amounts hide quality. A $1 million profit is great for a small cafe and weak for a giant. Ratios divide one number by another so you can compare businesses and years. The method matters more than memorising formulas.",
+   "visual": {
+    "type": "stat",
+    "value": "Ratio = one number ÷ another",
+    "label": "comparable across firms"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Profit ratios",
+   "body": "[[Gross margin]] = gross profit ÷ revenue. [[Net margin]] = net profit ÷ revenue. [[ROE]] = net profit ÷ equity. Margins show how much of each sales dollar sticks. ROE shows how hard the owners' money works.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Gross margin: gross profit ÷ revenue",
+     "Net margin: net profit ÷ revenue",
+     "ROE: net profit ÷ equity"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Safety ratios",
+   "body": "[[Current ratio]] = current assets ÷ current liabilities: below 1 can signal short-term strain. [[Debt-to-equity]] = debt ÷ equity: high figures mean more borrowing, so more risk when profits fall. Compare against similar companies.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Current ratio",
+      "points": [
+       "Short-term safety"
+      ]
+     },
+     {
+      "title": "Debt-to-equity",
+      "points": [
+       "Reliance on debt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Bell Co",
+   "body": "Bell Co has revenue **$2,000,000**, gross profit **$800,000**, net profit **$160,000**, equity **$1,000,000**, debt **$500,000**. Find the ratios.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Gross margin: 800 ÷ 2,000 = **40%**; net margin: 160 ÷ 2,000 = **8%**",
+     "ROE: 160 ÷ 1,000 = **16%**",
+     "Debt-to-equity: 500 ÷ 1,000 = **0.5**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l7-g-1",
+    "concept": "margins",
+    "qtype": "numeric",
+    "prompt": "Revenue $600,000, gross profit $240,000. Gross margin?",
+    "answer": 40.0,
+    "suffix": "%",
+    "calc": "240000 / 600000 * 100",
+    "hint": "Gross profit ÷ revenue.",
+    "explanation": "$240,000 ÷ $600,000 = 40%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l7-g-2",
+    "concept": "roe",
+    "qtype": "numeric",
+    "prompt": "Net profit $90,000, equity $600,000. ROE?",
+    "answer": 15.0,
+    "suffix": "%",
+    "calc": "90000 / 600000 * 100",
+    "hint": "Net profit ÷ equity.",
+    "explanation": "$90,000 ÷ $600,000 = 15%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l7-g-3",
+    "concept": "debt-equity",
+    "qtype": "numeric",
+    "prompt": "Debt $300,000, equity $600,000. Debt-to-equity?",
+    "answer": 0.5,
+    "calc": "300000 / 600000",
+    "hint": "Debt ÷ equity.",
+    "explanation": "$300,000 ÷ $600,000 = 0.5.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l7-g-4",
+    "concept": "current-ratio",
+    "qtype": "numeric",
+    "prompt": "Current assets $150,000, current liabilities $200,000. Current ratio?",
+    "answer": 0.75,
+    "tolerance": 0.01,
+    "calc": "150000 / 200000",
+    "hint": "Assets ÷ liabilities.",
+    "explanation": "150 ÷ 200 = 0.75: below 1, so short-term strain.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l7-i-1",
+    "concept": "margins",
+    "qtype": "numeric",
+    "prompt": "Net profit $48,000, revenue $800,000. Net margin?",
+    "answer": 6.0,
+    "suffix": "%",
+    "calc": "48000 / 800000 * 100",
+    "explanation": "$48,000 ÷ $800,000 = 6%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l7-i-2",
+    "concept": "roe",
+    "qtype": "numeric",
+    "prompt": "Net profit $120,000, equity $750,000. ROE?",
+    "answer": 16.0,
+    "suffix": "%",
+    "calc": "120000 / 750000 * 100",
+    "explanation": "$120,000 ÷ $750,000 = 16%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l7-i-3",
+    "concept": "debt-equity",
+    "qtype": "numeric",
+    "prompt": "Debt $1,200,000, equity $800,000. Debt-to-equity?",
+    "answer": 1.5,
+    "calc": "1200000 / 800000",
+    "explanation": "$1.2m ÷ $0.8m = 1.5.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l7-i-4",
+    "concept": "margins",
+    "qtype": "match",
+    "prompt": "Match each ratio to its question.",
+    "pairs": [
+     [
+      "Net margin",
+      "Profit per sales dollar"
+     ],
+     [
+      "ROE",
+      "Profit on owners' money"
+     ],
+     [
+      "Current ratio",
+      "Can it pay short-term bills?"
+     ],
+     [
+      "Debt-to-equity",
+      "How much is borrowed?"
+     ]
+    ],
+    "explanation": "Each ratio answers a different question.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Run a ratio",
+   "body": "Find a small company's statements. Work out its net margin and ROE.",
+   "action": "Write both."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Ratios let you compare size-adjusted performance.",
+    "Margins and ROE show profitability.",
+    "Current ratio and debt-to-equity show safety."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u10l7-r-1",
+   "concept": "margins",
+   "qtype": "numeric",
+   "prompt": "Net profit $20,000, revenue $250,000. Net margin?",
+   "answer": 8.0,
+   "suffix": "%",
+   "calc": "20000 / 250000 * 100",
+   "explanation": "$20,000 ÷ $250,000 = 8%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l7-r-2",
+   "concept": "debt-equity",
+   "qtype": "truefalse",
+   "prompt": "True or false: higher debt-to-equity usually means more reliance on borrowing.",
+   "answer": true,
+   "explanation": "More debt per dollar of equity.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l7-r-3",
+   "concept": "roe",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "ROE compares net profit with ___.",
+   "options": [
+    "equity",
+    "revenue"
+   ],
+   "answer": 0,
+   "explanation": "Shareholders' equity.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l7-r-4",
+   "concept": "current-ratio",
+   "qtype": "mcq",
+   "prompt": "A current ratio under 1 can signal…",
+   "options": [
+    {
+     "text": "Short-term strain"
+    },
+    {
+     "text": "Strong growth",
+     "why": "No."
+    },
+    {
+     "text": "No debt",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Fewer current assets than current liabilities.",
+   "difficulty": 1
+  }
+ ]
+}

@@ -1,0 +1,316 @@
+{
+ "id": "10.8",
+ "unit": 10,
+ "title": "Reading an annual report",
+ "objective": "Find the key numbers in a real ASX company's annual report",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "ASX: Company announcements",
+   "url": "https://www.asx.com.au/"
+  },
+  {
+   "name": "ASIC: Company financial reports",
+   "url": "https://asic.gov.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u10l8-hook",
+    "concept": "annual-report",
+    "qtype": "mcq",
+    "prompt": "Guess: where in an [[annual report]] do you find the auditor's view?",
+    "options": [
+     {
+      "text": "The auditor's report"
+     },
+     {
+      "text": "The CEO letter",
+      "why": "That is management's view."
+     },
+     {
+      "text": "The share price chart",
+      "why": "Not audited."
+     }
+    ],
+    "answer": 0,
+    "explanation": "The auditor's report gives an independent opinion.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u10l8-try-1",
+    "concept": "report-numbers",
+    "qtype": "truefalse",
+    "prompt": "True or false: the [[notes]] to the accounts are worth reading.",
+    "answer": true,
+    "explanation": "They explain the numbers and often disclose risks.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The layout",
+   "body": "An [[annual report]] has a CEO letter and review, a directors' report, the three financial statements, the [[notes]] and the auditor's report. Start with the statements and the auditor's conclusion, then use the notes to understand them.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Review of the year",
+     "Financial statements",
+     "Notes",
+     "Auditor's report"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Find five numbers",
+   "body": "Find revenue, net profit, operating cash flow, total debt and equity. Compare this year with last year. Then compute a margin and a cash conversion check: operating cash flow ÷ net profit. If cash trails profit year after year, ask why.",
+   "visual": {
+    "type": "stat",
+    "value": "Five numbers, two years",
+    "label": "then compare"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Red flags",
+   "body": "Watch for auditor doubts about [[going concern]], profits rising while operating cash flow falls, rising debt with falling profit, and big \"one-off\" items every year. Vague language and many adjustments deserve a second look.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Comfort",
+      "points": [
+       "Clean audit",
+       "Cash backs profit"
+      ]
+     },
+     {
+      "title": "Caution",
+      "points": [
+       "Going concern doubt",
+       "Profit up, cash down"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Tess checks a miner",
+   "body": "Net profit is **$300m**, operating cash flow **$180m**. Revenue is **$2,000m**. Debt rose **$150m**. What stands out?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Net margin: 300 ÷ 2,000 = **15%**",
+     "Cash conversion: 180 ÷ 300 = **60%**",
+     "Cash trails profit and debt is up: read the notes"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l8-g-1",
+    "concept": "report-numbers",
+    "qtype": "numeric",
+    "prompt": "Net profit $200m, revenue $1,600m. Net margin?",
+    "answer": 12.5,
+    "suffix": "%",
+    "calc": "200 / 1600 * 100",
+    "hint": "Net profit ÷ revenue.",
+    "explanation": "$200m ÷ $1,600m = 12.5%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l8-g-2",
+    "concept": "report-numbers",
+    "qtype": "numeric",
+    "prompt": "Operating cash flow $150m, net profit $250m. Cash conversion as a percent?",
+    "answer": 60.0,
+    "suffix": "%",
+    "calc": "150 / 250 * 100",
+    "hint": "Cash ÷ profit.",
+    "explanation": "$150m ÷ $250m = 60%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l8-g-3",
+    "concept": "report-numbers",
+    "qtype": "numeric",
+    "prompt": "Net profit rose from $80m to $100m. Percentage growth?",
+    "answer": 25.0,
+    "suffix": "%",
+    "calc": "(100 - 80) / 80 * 100",
+    "hint": "Change ÷ old.",
+    "explanation": "$20m ÷ $80m = 25%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l8-g-4",
+    "concept": "report-flags",
+    "qtype": "mcq",
+    "prompt": "Which is a red flag?",
+    "options": [
+     {
+      "text": "Profits rising while operating cash flow falls"
+     },
+     {
+      "text": "A clean audit opinion",
+      "why": "That is reassuring."
+     }
+    ],
+    "answer": 0,
+    "hint": "Which one is a warning?",
+    "explanation": "The gap needs explaining.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l8-i-1",
+    "concept": "report-numbers",
+    "qtype": "numeric",
+    "prompt": "Net profit $45m, revenue $900m. Net margin?",
+    "answer": 5.0,
+    "suffix": "%",
+    "calc": "45 / 900 * 100",
+    "explanation": "$45m ÷ $900m = 5%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l8-i-2",
+    "concept": "report-numbers",
+    "qtype": "numeric",
+    "prompt": "Operating cash flow $210m, net profit $175m. Cash conversion?",
+    "answer": 120.0,
+    "suffix": "%",
+    "calc": "210 / 175 * 100",
+    "explanation": "$210m ÷ $175m = 120%.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l8-i-3",
+    "concept": "annual-report",
+    "qtype": "order",
+    "prompt": "Sensible reading order.",
+    "items": [
+     "Check the auditor's conclusion",
+     "Read the three statements",
+     "Compare this year with last",
+     "Read the notes for detail"
+    ],
+    "explanation": "Opinion first, then numbers, then comparison and notes.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Do it for real",
+   "body": "Download a real ASX company's latest annual report. Find the five numbers for two years.",
+   "action": "Write one question the numbers raise."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Find the auditor's view and the three statements.",
+    "Compare two years and cash with profit.",
+    "Read the notes for risks."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u10l8-r-1",
+   "concept": "report-numbers",
+   "qtype": "numeric",
+   "prompt": "Net profit rose $50m to $60m. Percentage growth?",
+   "answer": 20.0,
+   "suffix": "%",
+   "calc": "(60 - 50) / 50 * 100",
+   "explanation": "$10m ÷ $50m = 20%.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l8-r-2",
+   "concept": "report-flags",
+   "qtype": "truefalse",
+   "prompt": "True or false: an auditor's doubt about going concern is a serious warning.",
+   "answer": true,
+   "explanation": "It questions whether the business will continue.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l8-r-3",
+   "concept": "annual-report",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "The auditor's ___ gives an independent opinion.",
+   "options": [
+    "report",
+    "dividend"
+   ],
+   "answer": 0,
+   "explanation": "The auditor's report.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l8-r-4",
+   "concept": "report-numbers",
+   "qtype": "mcq",
+   "prompt": "Cash conversion compares…",
+   "options": [
+    {
+     "text": "Operating cash flow with net profit"
+    },
+    {
+     "text": "Revenue with debt",
+     "why": "No."
+    },
+    {
+     "text": "Dividends with equity",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Cash against profit.",
+   "difficulty": 1
+  }
+ ]
+}

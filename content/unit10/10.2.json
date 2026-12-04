@@ -1,0 +1,324 @@
+{
+ "id": "10.2",
+ "unit": 10,
+ "title": "The accounting equation",
+ "objective": "Apply assets = liabilities + equity to simple transactions",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "AASB: Conceptual Framework",
+   "url": "https://www.aasb.gov.au/"
+  },
+  {
+   "name": "CPA Australia: Accounting basics",
+   "url": "https://www.cpaaustralia.com.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u10l2-hook",
+    "concept": "acct-equation",
+    "qtype": "slider",
+    "prompt": "Guess: a business has **$80,000** of assets and **$50,000** of liabilities. What is the owners' equity?",
+    "min": 0,
+    "max": 100000,
+    "step": 5000,
+    "answer": 30000,
+    "tolerance": 5000,
+    "prefix": "$",
+    "calc": "80000 - 50000",
+    "explanation": "$30,000: assets minus liabilities.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u10l2-try-1",
+    "concept": "acct-equation",
+    "qtype": "truefalse",
+    "prompt": "True or false: assets always equal liabilities plus equity.",
+    "answer": true,
+    "explanation": "Every dollar owned is funded by borrowing or by owners.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The equation",
+   "body": "Assets = liabilities + equity. An [[asset]] is something the business owns. A [[liability]] is something it owes. [[Equity]] is what is left for the owners. The two sides always balance, because every asset is funded by debt or by owners.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Assets: what it owns",
+     "= Liabilities: what it owes",
+     "+ Equity: what the owners hold"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Every transaction balances",
+   "body": "Each transaction changes the equation but keeps it balanced. Borrow $10,000 cash: assets up $10,000, liabilities up $10,000. Owners put in $5,000: assets up, equity up. Buy equipment with cash: one asset swaps for another.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Borrow $10,000",
+      "points": [
+       "Assets +$10,000",
+       "Liabilities +$10,000"
+      ]
+     },
+     {
+      "title": "Owner adds $5,000",
+      "points": [
+       "Assets +$5,000",
+       "Equity +$5,000"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Profit grows equity",
+   "body": "Earning a profit adds to equity, while a loss reduces it. If the business keeps $20,000 profit, equity rises by $20,000 and assets (often cash) rise too. Dividends paid out reduce equity.",
+   "visual": {
+    "type": "stat",
+    "value": "Profit ↑ equity",
+    "label": "losses and dividends reduce it"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Mo's mower business",
+   "body": "Mo starts with **$5,000** of his own cash. He borrows **$3,000**, then buys a **$4,000** mower with cash. What are his assets, liabilities and equity?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Start: assets **$5,000** = equity **$5,000**",
+     "Borrow $3,000: assets **$8,000** = liabilities $3,000 + equity $5,000",
+     "Buy mower: cash −$4,000, equipment +$4,000 → assets still **$8,000**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l2-g-1",
+    "concept": "acct-equation",
+    "qtype": "numeric",
+    "prompt": "Assets $120,000, liabilities $70,000. Equity?",
+    "answer": 50000,
+    "prefix": "$",
+    "calc": "120000 - 70000",
+    "hint": "Assets minus liabilities.",
+    "explanation": "$120,000 − $70,000 = $50,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l2-g-2",
+    "concept": "acct-equation",
+    "qtype": "numeric",
+    "prompt": "Liabilities $40,000, equity $65,000. Total assets?",
+    "answer": 105000,
+    "prefix": "$",
+    "calc": "40000 + 65000",
+    "hint": "Add them.",
+    "explanation": "$40,000 + $65,000 = $105,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l2-g-3",
+    "concept": "transactions",
+    "qtype": "numeric",
+    "prompt": "A business with $60,000 of assets borrows $15,000 cash. New total assets?",
+    "answer": 75000,
+    "prefix": "$",
+    "calc": "60000 + 15000",
+    "hint": "Cash comes in.",
+    "explanation": "$60,000 + $15,000 = $75,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l2-g-4",
+    "concept": "transactions",
+    "qtype": "mcq",
+    "prompt": "A business buys $2,000 of equipment with cash. What happens to total assets?",
+    "options": [
+     {
+      "text": "No change: one asset swaps for another"
+     },
+     {
+      "text": "They rise by $2,000",
+      "why": "Cash falls by the same amount."
+     }
+    ],
+    "answer": 0,
+    "hint": "What did it pay with?",
+    "explanation": "Equipment up, cash down.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l2-i-1",
+    "concept": "acct-equation",
+    "qtype": "numeric",
+    "prompt": "Assets $250,000, liabilities $180,000. Equity?",
+    "answer": 70000,
+    "prefix": "$",
+    "calc": "250000 - 180000",
+    "explanation": "$250,000 − $180,000 = $70,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l2-i-2",
+    "concept": "transactions",
+    "qtype": "numeric",
+    "prompt": "Equity $30,000 and a $12,000 profit is kept. New equity?",
+    "answer": 42000,
+    "prefix": "$",
+    "calc": "30000 + 12000",
+    "explanation": "$30,000 + $12,000 = $42,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l2-i-3",
+    "concept": "acct-equation",
+    "qtype": "sort",
+    "prompt": "Asset, liability or equity?",
+    "buckets": [
+     "Owned / owed",
+     "Owners' share"
+    ],
+    "items": [
+     {
+      "text": "Cash in the bank",
+      "bucket": 0
+     },
+     {
+      "text": "Bank loan",
+      "bucket": 0
+     },
+     {
+      "text": "Owner contributions",
+      "bucket": 1
+     },
+     {
+      "text": "Retained profit",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Assets and liabilities are owned/owed. Equity is owners' share.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Do your own",
+   "body": "List what you own and owe. Subtract.",
+   "action": "Write your personal equity."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Assets = liabilities + equity.",
+    "Every transaction keeps both sides in balance.",
+    "Profit raises equity; losses lower it."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u10l2-r-1",
+   "concept": "acct-equation",
+   "qtype": "numeric",
+   "prompt": "Assets $90,000, liabilities $55,000. Equity?",
+   "answer": 35000,
+   "prefix": "$",
+   "calc": "90000 - 55000",
+   "explanation": "$90,000 − $55,000 = $35,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l2-r-2",
+   "concept": "acct-equation",
+   "qtype": "truefalse",
+   "prompt": "True or false: a loan received is a liability.",
+   "answer": true,
+   "explanation": "It must be repaid.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l2-r-3",
+   "concept": "acct-equation",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "What is left for owners is called ___.",
+   "options": [
+    "equity",
+    "revenue"
+   ],
+   "answer": 0,
+   "explanation": "Equity is what is left for the owners.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l2-r-4",
+   "concept": "transactions",
+   "qtype": "mcq",
+   "prompt": "A profit kept in the business…",
+   "options": [
+    {
+     "text": "Raises equity"
+    },
+    {
+     "text": "Lowers equity",
+     "why": "It adds to it."
+    },
+    {
+     "text": "Does not change",
+     "why": "It does."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Profit adds to equity.",
+   "difficulty": 1
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "id": "10.4",
+ "unit": 10,
+ "title": "The balance sheet",
+ "objective": "Read assets, liabilities and equity and tell current from non-current",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "AASB 101: Presentation of financial statements",
+   "url": "https://www.aasb.gov.au/"
+  },
+  {
+   "name": "ASX: Reading company reports",
+   "url": "https://www.asx.com.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u10l4-hook",
+    "concept": "balance-sheet",
+    "qtype": "mcq",
+    "prompt": "Guess: the [[balance sheet]] shows the business…",
+    "options": [
+     {
+      "text": "At one date"
+     },
+     {
+      "text": "Over a year",
+      "why": "That is the income statement."
+     }
+    ],
+    "answer": 0,
+    "explanation": "It is a snapshot at a date, like 30 June.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u10l4-try-1",
+    "concept": "balance-sheet",
+    "qtype": "truefalse",
+    "prompt": "True or false: on a balance sheet, total assets equal total liabilities plus equity.",
+    "answer": true,
+    "explanation": "It is the accounting equation in report form.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "A snapshot",
+   "body": "The [[balance sheet]] lists assets, liabilities and equity at a single date. Assets are split into current and non-current, and so are liabilities. Total assets must equal total liabilities plus equity.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Left side",
+      "points": [
+       "Assets"
+      ]
+     },
+     {
+      "title": "Right side",
+      "points": [
+       "Liabilities",
+       "Equity"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Current versus non-current",
+   "body": "[[Current assets]] (cash, stock, receivables) turn into cash within a year. Non-current assets (buildings, equipment) last longer. [[Current liabilities]] are due within a year. Non-current liabilities, such as a long loan, are due later.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Current: within 12 months",
+     "Non-current: longer than 12 months"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Reading the position",
+   "body": "Compare current assets with current liabilities: can the business pay its short-term bills? Look at total debt against equity too. A balance sheet shows strength or strain at that date, not future profit.",
+   "visual": {
+    "type": "stat",
+    "value": "Current assets ÷ liabilities",
+    "label": "short-term safety"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Mia's shop balance sheet",
+   "body": "Current assets **$90,000**, non-current assets **$210,000**. Current liabilities **$60,000**, non-current liabilities **$100,000**. Find total assets, equity and the current ratio.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Total assets: 90 + 210 = **$300,000**",
+     "Equity: 300 − (60 + 100) = **$140,000**",
+     "Current ratio: 90 ÷ 60 = **1.5**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l4-g-1",
+    "concept": "balance-sheet",
+    "qtype": "numeric",
+    "prompt": "Current assets $50,000, non-current $150,000. Total assets?",
+    "answer": 200000,
+    "prefix": "$",
+    "calc": "50000 + 150000",
+    "hint": "Add both.",
+    "explanation": "$50,000 + $150,000 = $200,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l4-g-2",
+    "concept": "balance-sheet",
+    "qtype": "numeric",
+    "prompt": "Total assets $200,000, liabilities $120,000. Equity?",
+    "answer": 80000,
+    "prefix": "$",
+    "calc": "200000 - 120000",
+    "hint": "Assets minus liabilities.",
+    "explanation": "$200,000 − $120,000 = $80,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l4-g-3",
+    "concept": "working-position",
+    "qtype": "numeric",
+    "prompt": "Current assets $80,000, current liabilities $40,000. Ratio?",
+    "answer": 2.0,
+    "calc": "80000 / 40000",
+    "hint": "Divide assets by liabilities.",
+    "explanation": "$80,000 ÷ $40,000 = 2.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l4-g-4",
+    "concept": "current-vs-noncurrent",
+    "qtype": "mcq",
+    "prompt": "A building a company will keep for decades is…",
+    "options": [
+     {
+      "text": "A non-current asset"
+     },
+     {
+      "text": "A current asset",
+      "why": "Current assets turn to cash within a year."
+     }
+    ],
+    "answer": 0,
+    "hint": "Within a year?",
+    "explanation": "Long-lived assets are non-current.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l4-i-1",
+    "concept": "balance-sheet",
+    "qtype": "numeric",
+    "prompt": "Current assets $70,000, non-current $230,000, liabilities $190,000. Equity?",
+    "answer": 110000,
+    "prefix": "$",
+    "calc": "70000 + 230000 - 190000",
+    "explanation": "$300,000 − $190,000 = $110,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l4-i-2",
+    "concept": "working-position",
+    "qtype": "numeric",
+    "prompt": "Current assets $120,000, current liabilities $100,000. Ratio?",
+    "answer": 1.2,
+    "tolerance": 0.01,
+    "calc": "120000 / 100000",
+    "explanation": "120 ÷ 100 = 1.2.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l4-i-3",
+    "concept": "current-vs-noncurrent",
+    "qtype": "sort",
+    "prompt": "Current or non-current?",
+    "buckets": [
+     "Current",
+     "Non-current"
+    ],
+    "items": [
+     {
+      "text": "Cash",
+      "bucket": 0
+     },
+     {
+      "text": "Stock to sell this year",
+      "bucket": 0
+     },
+     {
+      "text": "Factory building",
+      "bucket": 1
+     },
+     {
+      "text": "Long-term loan",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Current means within a year.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Read a snapshot",
+   "body": "Find a balance sheet in a real annual report. Find total assets, liabilities and equity.",
+   "action": "Write whether current assets cover current liabilities."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "The balance sheet is a snapshot at a date.",
+    "Current means due or convertible within a year.",
+    "Assets = liabilities + equity."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u10l4-r-1",
+   "concept": "balance-sheet",
+   "qtype": "numeric",
+   "prompt": "Total assets $400,000, liabilities $250,000. Equity?",
+   "answer": 150000,
+   "prefix": "$",
+   "calc": "400000 - 250000",
+   "explanation": "$400,000 − $250,000 = $150,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l4-r-2",
+   "concept": "balance-sheet",
+   "qtype": "truefalse",
+   "prompt": "True or false: the balance sheet covers a whole year of activity.",
+   "answer": false,
+   "explanation": "It is a snapshot at a date.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l4-r-3",
+   "concept": "current-vs-noncurrent",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Assets turning into cash within a year are ___ assets.",
+   "options": [
+    "current",
+    "fixed"
+   ],
+   "answer": 0,
+   "explanation": "Current assets.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l4-r-4",
+   "concept": "working-position",
+   "qtype": "mcq",
+   "prompt": "A current ratio above 1 means…",
+   "options": [
+    {
+     "text": "Current assets exceed current liabilities"
+    },
+    {
+     "text": "The firm is profitable",
+     "why": "Not necessarily."
+    },
+    {
+     "text": "Debt is zero",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Short-term cover.",
+   "difficulty": 1
+  }
+ ]
+}

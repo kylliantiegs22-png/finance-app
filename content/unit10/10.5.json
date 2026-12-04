@@ -1,0 +1,331 @@
+{
+ "id": "10.5",
+ "unit": 10,
+ "title": "The cash flow statement",
+ "objective": "Tell operating, investing and financing cash flow apart",
+ "minutes": 6,
+ "sources": [
+  {
+   "name": "AASB 107: Statement of cash flows",
+   "url": "https://www.aasb.gov.au/"
+  },
+  {
+   "name": "ASX: Reading company reports",
+   "url": "https://www.asx.com.au/"
+  }
+ ],
+ "screens": [
+  {
+   "kind": "question",
+   "step": "hook",
+   "q": {
+    "id": "u10l5-hook",
+    "concept": "cash-flow-statement",
+    "qtype": "mcq",
+    "prompt": "Guess: a company buys a $500,000 machine for cash. Which cash flow category is that?",
+    "options": [
+     {
+      "text": "Investing"
+     },
+     {
+      "text": "Operating",
+      "why": "Day-to-day running is operating."
+     },
+     {
+      "text": "Financing",
+      "why": "That is for debt and owners."
+     }
+    ],
+    "answer": 0,
+    "explanation": "Buying long-term assets is [[investing cash flow]].",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "try",
+   "q": {
+    "id": "u10l5-try-1",
+    "concept": "cash-flow-statement",
+    "qtype": "truefalse",
+    "prompt": "True or false: the cash flow statement shows actual cash moving in and out.",
+    "answer": true,
+    "explanation": "Unlike profit, it follows cash.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Cash, not profit",
+   "body": "The cash flow statement tracks the actual cash that came in and went out over a period. It has three parts: [[operating cash flow]], [[investing cash flow]] and [[financing cash flow]]. It shows whether a business really generates cash.",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Operating: day-to-day",
+     "Investing: long-term assets",
+     "Financing: debt and owners"
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "The three sections",
+   "body": "**Operating**: cash from customers minus cash paid for costs. **Investing**: buying or selling equipment, property or businesses. **Financing**: borrowing or repaying loans, issuing shares, paying dividends. They add up to the change in cash.",
+   "visual": {
+    "type": "compare",
+    "items": [
+     {
+      "title": "Out of cash",
+      "points": [
+       "Buy equipment",
+       "Repay a loan",
+       "Pay a dividend"
+      ]
+     },
+     {
+      "title": "Into cash",
+      "points": [
+       "Customers pay",
+       "Borrow money",
+       "Sell shares"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "core",
+   "title": "Free cash flow",
+   "body": "[[Free cash flow]] is operating cash flow minus what the business must spend on assets to keep going. It shows the cash left for owners and lenders. Many investors favour it over profit because it is harder to flatter.",
+   "visual": {
+    "type": "stat",
+    "value": "Operating cash − asset spend",
+    "label": "= free cash flow"
+   }
+  },
+  {
+   "kind": "teach",
+   "step": "example",
+   "title": "Worked example: Kay's workshop",
+   "body": "Operating cash flow **+$90,000**. She buys **$60,000** of equipment and borrows **$20,000**, paying **$10,000** in dividends. What is each section, and the change in cash?",
+   "visual": {
+    "type": "steps",
+    "lines": [
+     "Operating **+$90,000**",
+     "Investing **−$60,000**",
+     "Financing +20,000 − 10,000 = **+$10,000**; net change **+$40,000**"
+    ]
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l5-g-1",
+    "concept": "cf-categories",
+    "qtype": "numeric",
+    "prompt": "Operating +$120,000, investing −$80,000, financing +$15,000. Net change in cash?",
+    "answer": 55000,
+    "prefix": "$",
+    "calc": "120000 - 80000 + 15000",
+    "hint": "Add the three sections.",
+    "explanation": "$120,000 − $80,000 + $15,000 = $55,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l5-g-2",
+    "concept": "free-cash",
+    "qtype": "numeric",
+    "prompt": "Operating cash flow $200,000, spending on assets $70,000. Free cash flow?",
+    "answer": 130000,
+    "prefix": "$",
+    "calc": "200000 - 70000",
+    "hint": "Subtract.",
+    "explanation": "$200,000 − $70,000 = $130,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l5-g-3",
+    "concept": "cf-categories",
+    "qtype": "mcq",
+    "prompt": "A company repays a bank loan. Which section?",
+    "options": [
+     {
+      "text": "Financing"
+     },
+     {
+      "text": "Operating",
+      "why": "It is about funding."
+     }
+    ],
+    "answer": 0,
+    "hint": "Lenders and owners.",
+    "explanation": "Debt repayment is financing.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "guided",
+   "q": {
+    "id": "u10l5-g-4",
+    "concept": "cf-categories",
+    "qtype": "truefalse",
+    "prompt": "True or false: paying a dividend is an operating cash flow.",
+    "answer": false,
+    "hint": "Owners or day-to-day?",
+    "explanation": "It is financing.",
+    "difficulty": 1
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l5-i-1",
+    "concept": "cf-categories",
+    "qtype": "numeric",
+    "prompt": "Operating +$75,000, investing −$100,000, financing +$40,000. Net change in cash?",
+    "answer": 15000,
+    "prefix": "$",
+    "calc": "75000 - 100000 + 40000",
+    "explanation": "$75,000 − $100,000 + $40,000 = $15,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l5-i-2",
+    "concept": "free-cash",
+    "qtype": "numeric",
+    "prompt": "Operating cash flow $310,000, spending on assets $95,000. Free cash flow?",
+    "answer": 215000,
+    "prefix": "$",
+    "calc": "310000 - 95000",
+    "explanation": "$310,000 − $95,000 = $215,000.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "question",
+   "step": "independent",
+   "q": {
+    "id": "u10l5-i-3",
+    "concept": "cf-categories",
+    "qtype": "sort",
+    "prompt": "Which section?",
+    "buckets": [
+     "Operating",
+     "Investing or financing"
+    ],
+    "items": [
+     {
+      "text": "Customers pay invoices",
+      "bucket": 0
+     },
+     {
+      "text": "Staff wages paid",
+      "bucket": 0
+     },
+     {
+      "text": "Buy a new truck",
+      "bucket": 1
+     },
+     {
+      "text": "Borrow from the bank",
+      "bucket": 1
+     }
+    ],
+    "explanation": "Day-to-day is operating. Long-term assets and funding are the others.",
+    "difficulty": 2
+   }
+  },
+  {
+   "kind": "apply",
+   "step": "apply",
+   "title": "Check the cash",
+   "body": "Open a real cash flow statement. Find operating cash flow and net profit for the same year.",
+   "action": "Write which is bigger."
+  },
+  {
+   "kind": "recap",
+   "step": "recap",
+   "bullets": [
+    "Cash flow follows cash, not profit.",
+    "Three sections: operating, investing, financing.",
+    "Free cash flow is cash left after asset spending."
+   ]
+  }
+ ],
+ "reviewBank": [
+  {
+   "id": "u10l5-r-1",
+   "concept": "cf-categories",
+   "qtype": "numeric",
+   "prompt": "Operating +$50,000, investing −$30,000, financing −$5,000. Net change?",
+   "answer": 15000,
+   "prefix": "$",
+   "calc": "50000 - 30000 - 5000",
+   "explanation": "$50,000 − $30,000 − $5,000 = $15,000.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l5-r-2",
+   "concept": "cash-flow-statement",
+   "qtype": "truefalse",
+   "prompt": "True or false: profit and operating cash flow are always equal.",
+   "answer": false,
+   "explanation": "Timing and non-cash items differ.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l5-r-3",
+   "concept": "cf-categories",
+   "qtype": "blank",
+   "prompt": "Fill the gap.",
+   "sentence": "Borrowing money is a ___ cash flow.",
+   "options": [
+    "financing",
+    "operating"
+   ],
+   "answer": 0,
+   "explanation": "Financing.",
+   "difficulty": 1
+  },
+  {
+   "id": "u10l5-r-4",
+   "concept": "free-cash",
+   "qtype": "mcq",
+   "prompt": "Free cash flow is…",
+   "options": [
+    {
+     "text": "Operating cash minus asset spending"
+    },
+    {
+     "text": "Revenue minus costs",
+     "why": "That is profit."
+    },
+    {
+     "text": "Cash at the bank",
+     "why": "No."
+    }
+   ],
+   "answer": 0,
+   "explanation": "Cash left over.",
+   "difficulty": 1
+  }
+ ]
+}
