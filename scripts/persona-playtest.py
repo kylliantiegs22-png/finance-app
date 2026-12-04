@@ -78,6 +78,7 @@ class Run:
         elif t == 'slider':
             lo, hi = q['min'], q['max']
             v = (lo if q['answer'] - lo > hi - q['answer'] else hi) if wrong else q['answer']
+            pg.fill('[data-testid="slider-input"]', str(hi if v == lo else lo))  # step off the start value first
             pg.fill('[data-testid="slider-input"]', str(v))
         elif t == 'match':
             n = len(q['pairs'])
