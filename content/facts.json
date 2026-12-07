@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "facts": {
     "fcsLimit": {
       "value": 250000,
@@ -32,7 +32,7 @@
         "name": "ATO: Super guarantee",
         "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
       },
-      "verified": "From docs/curriculum.md figures table (cites ATO). ato.gov.au blocks automated access from the build environment; re-confirm on the ATO page each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 (page last updated 17 April 2026), Table 21 'Super guarantee percentage': 12.00% for 1 July 2026 – 30 June 2027 and 12.00% from 1 July 2027 onwards. Re-confirm each 1 July."
     },
     "taxFreeThreshold": {
       "value": 18200,
@@ -43,7 +43,7 @@
         "name": "ATO: Tax rates – Australian residents",
         "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
       },
-      "verified": "From docs/curriculum.md figures table (cites ATO). Re-confirm on the ATO page each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 in the user's browser (page last updated 13 August 2026), table 'Resident tax rates 2026–27': 0 – $18,200 nil; $18,201 – $45,000 15c for each $1 over $18,200; $45,001 – $135,000 $4,020 plus 30c over $45,000; $135,001 – $190,000 $31,020 plus 37c over $135,000; $190,001 and over $51,370 plus 45c over $190,000. Re-confirm each 1 July."
     },
     "payslip60kTaxMonthly": {
       "value": 802,
@@ -54,7 +54,7 @@
         "name": "ATO: Tax rates – Australian residents",
         "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
       },
-      "verified": "Computed 2026-11-24: 15% of $26,800 + 30% of $15,000 = $8,520; LITO $100; Medicare levy $1,200; total $9,620 a year = $801.67 a month. Rates from docs/curriculum.md (cites ATO). Actual PAYG withholding tables can differ by a few dollars."
+      "verified": "Computed 2026-11-24: 15% of $26,800 + 30% of $15,000 = $8,520; LITO $100; Medicare levy $1,200; total $9,620 a year = $801.67 a month. Inputs re-read on ato.gov.au 2026-12-07: 2026–27 resident rates, LITO ($325 minus 1.5c per $1 over $45,000 = $100 at $60,000) and the 2% Medicare levy. Actual PAYG withholding tables can differ by a few dollars."
     },
     "payslip60kSuperMonthly": {
       "value": 600,
@@ -65,7 +65,7 @@
         "name": "ATO: Super guarantee",
         "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
       },
-      "verified": "12% × $5,000 = $600, using the sgRate fact."
+      "verified": "12% × $5,000 = $600, using the sgRate fact (12% re-read on ato.gov.au 2026-12-07)."
     },
     "rbaInflationTarget": {
       "value": "2–3%",
@@ -98,7 +98,7 @@
         "name": "ATO: Tax rates – Australian residents",
         "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
       },
-      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 in the user's browser (page last updated 13 August 2026), table 'Resident tax rates 2026–27': 0 – $18,200 nil; $18,201 – $45,000 15c for each $1 over $18,200; $45,001 – $135,000 $4,020 plus 30c over $45,000; $135,001 – $190,000 $31,020 plus 37c over $135,000; $190,001 and over $51,370 plus 45c over $190,000. Re-confirm each 1 July."
     },
     "taxTop2": {
       "value": 45000,
@@ -109,7 +109,7 @@
         "name": "ATO: Tax rates – Australian residents",
         "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
       },
-      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 in the user's browser (page last updated 13 August 2026), table 'Resident tax rates 2026–27': 0 – $18,200 nil; $18,201 – $45,000 15c for each $1 over $18,200; $45,001 – $135,000 $4,020 plus 30c over $45,000; $135,001 – $190,000 $31,020 plus 37c over $135,000; $190,001 and over $51,370 plus 45c over $190,000. Re-confirm each 1 July."
     },
     "taxRate3": {
       "value": 30,
@@ -120,7 +120,7 @@
         "name": "ATO: Tax rates – Australian residents",
         "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
       },
-      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 in the user's browser (page last updated 13 August 2026), table 'Resident tax rates 2026–27': 0 – $18,200 nil; $18,201 – $45,000 15c for each $1 over $18,200; $45,001 – $135,000 $4,020 plus 30c over $45,000; $135,001 – $190,000 $31,020 plus 37c over $135,000; $190,001 and over $51,370 plus 45c over $190,000. Re-confirm each 1 July."
     },
     "taxTop3": {
       "value": 135000,
@@ -131,7 +131,7 @@
         "name": "ATO: Tax rates – Australian residents",
         "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
       },
-      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 in the user's browser (page last updated 13 August 2026), table 'Resident tax rates 2026–27': 0 – $18,200 nil; $18,201 – $45,000 15c for each $1 over $18,200; $45,001 – $135,000 $4,020 plus 30c over $45,000; $135,001 – $190,000 $31,020 plus 37c over $135,000; $190,001 and over $51,370 plus 45c over $190,000. Re-confirm each 1 July."
     },
     "taxRate4": {
       "value": 37,
@@ -142,7 +142,7 @@
         "name": "ATO: Tax rates – Australian residents",
         "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
       },
-      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 in the user's browser (page last updated 13 August 2026), table 'Resident tax rates 2026–27': 0 – $18,200 nil; $18,201 – $45,000 15c for each $1 over $18,200; $45,001 – $135,000 $4,020 plus 30c over $45,000; $135,001 – $190,000 $31,020 plus 37c over $135,000; $190,001 and over $51,370 plus 45c over $190,000. Re-confirm each 1 July."
     },
     "taxTop4": {
       "value": 190000,
@@ -153,7 +153,7 @@
         "name": "ATO: Tax rates – Australian residents",
         "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
       },
-      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 in the user's browser (page last updated 13 August 2026), table 'Resident tax rates 2026–27': 0 – $18,200 nil; $18,201 – $45,000 15c for each $1 over $18,200; $45,001 – $135,000 $4,020 plus 30c over $45,000; $135,001 – $190,000 $31,020 plus 37c over $135,000; $190,001 and over $51,370 plus 45c over $190,000. Re-confirm each 1 July."
     },
     "taxRate5": {
       "value": 45,
@@ -164,7 +164,7 @@
         "name": "ATO: Tax rates – Australian residents",
         "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
       },
-      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 in the user's browser (page last updated 13 August 2026), table 'Resident tax rates 2026–27': 0 – $18,200 nil; $18,201 – $45,000 15c for each $1 over $18,200; $45,001 – $135,000 $4,020 plus 30c over $45,000; $135,001 – $190,000 $31,020 plus 37c over $135,000; $190,001 and over $51,370 plus 45c over $190,000. Re-confirm each 1 July."
     },
     "medicareLevy": {
       "value": 2,
@@ -172,10 +172,10 @@
       "label": "Medicare levy rate",
       "fy": "2026-27",
       "source": {
-        "name": "ATO: Tax rates – Australian residents",
-        "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+        "name": "ATO: What is the Medicare levy?",
+        "url": "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/what-is-the-medicare-levy"
       },
-      "verified": "From the docs/curriculum.md 'Notes for lesson writing' table (which cites the ATO page). ato.gov.au returned 'Access Denied' to automated requests on 2026-12-04, so this was not re-read on the ATO site. Re-confirm each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 (page last updated 30 April 2026): 'The Medicare levy is 2% of your taxable income.'"
     },
     "cgtDiscount": {
       "value": 50,
@@ -183,10 +183,10 @@
       "label": "CGT discount for individuals on assets held more than 12 months",
       "fy": "ongoing",
       "source": {
-        "name": "ATO: Capital gains tax discount",
-        "url": "https://www.ato.gov.au/"
+        "name": "ATO: CGT discount",
+        "url": "https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/calculating-your-cgt/cgt-discount"
       },
-      "verified": "Stated in docs/curriculum.md (lesson 4.7: 'the 50% discount for assets held over 12 months'). Not re-read on the ATO site (blocked to automated requests 2026-12-04)."
+      "verified": "Read on ato.gov.au 2026-12-07 (page last updated 29 June 2026): you can reduce a capital gain by 50% if you owned the asset for at least 12 months and are an Australian resident. The page also notes that CGT changes announced in the 2026–27 Federal Budget do not apply to Tax Time 2026: watch for changes in later years."
     },
     "taxReturnDeadline": {
       "value": "31 October",
@@ -205,10 +205,10 @@
       "label": "GST rate on most goods and services",
       "fy": "ongoing",
       "source": {
-        "name": "ATO: Goods and services tax (GST)",
-        "url": "https://www.ato.gov.au/"
+        "name": "ATO: How GST works",
+        "url": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works"
       },
-      "verified": "NOT RE-CHECKED: stated from general knowledge; ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site."
+      "verified": "Read on ato.gov.au 2026-12-07 (page last updated 14 September 2026): 'a broad-based tax of 10% on most goods, services and other items sold or consumed in Australia.'"
     },
     "gstThreshold": {
       "value": 75000,
@@ -216,21 +216,21 @@
       "label": "GST registration turnover threshold for most businesses",
       "fy": "ongoing",
       "source": {
-        "name": "ATO: GST registration",
-        "url": "https://www.ato.gov.au/"
+        "name": "ATO: Registering for GST",
+        "url": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/registering-for-gst"
       },
-      "verified": "NOT RE-CHECKED: stated from general knowledge; ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site."
+      "verified": "Read on ato.gov.au 2026-12-07 (page last updated 14 September 2026): you must register when GST turnover is '$75,000 or more (the GST threshold)'."
     },
     "litoMax": {
       "value": 700,
       "display": "$700",
       "label": "Maximum Low Income Tax Offset",
-      "fy": "ongoing",
+      "fy": "2026-27",
       "source": {
-        "name": "ATO: Tax rates – Australian residents",
-        "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
+        "name": "ATO: Low income tax offset",
+        "url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/low-income-tax-offset"
       },
-      "verified": "NOT RE-CHECKED: stated from general knowledge (and consistent with the $100 offset at $60,000 used in payslip60kTaxMonthly); ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site."
+      "verified": "Read on ato.gov.au 2026-12-07 (page last updated 8 June 2026): $37,500 or less gets the maximum offset of $700; $700 minus 5c per $1 from $37,501 to $45,000; $325 minus 1.5c per $1 from $45,001 to $66,667."
     },
     "concessionalCap": {
       "value": 32500,
@@ -238,10 +238,10 @@
       "label": "Concessional (before-tax) contributions cap per year",
       "fy": "2026-27",
       "source": {
-        "name": "Rest: Super changes from 1 July 2026",
-        "url": "https://rest.com.au/why-rest/about-rest/news/super-changes-1-july-2026"
+        "name": "ATO: Contributions caps",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps"
       },
-      "verified": "From the docs/curriculum.md figures table (cites Rest: Super changes 1 July 2026, consistent with the ATO's $270,830 maximum contribution base). ato.gov.au and rest.com.au were not re-read: the ATO returns 'Access Denied' to automated requests (2026-12-04). Re-confirm each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 (page last updated 11 September 2026): concessional contributions cap 2026–27, all ages, $32,500 (2025–26: $30,000)."
     },
     "nonConcessionalCap": {
       "value": 130000,
@@ -249,10 +249,10 @@
       "label": "Non-concessional (after-tax) contributions cap per year",
       "fy": "2026-27",
       "source": {
-        "name": "Rest: Super changes from 1 July 2026",
-        "url": "https://rest.com.au/why-rest/about-rest/news/super-changes-1-july-2026"
+        "name": "ATO: Contributions caps",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps"
       },
-      "verified": "From the docs/curriculum.md figures table (cites Rest: Super changes 1 July 2026, consistent with the ATO's $270,830 maximum contribution base). ato.gov.au and rest.com.au were not re-read: the ATO returns 'Access Denied' to automated requests (2026-12-04). Re-confirm each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 (page last updated 11 September 2026), Table 4: non-concessional contributions cap 2026–27 $130,000 (2025–26: $120,000)."
     },
     "transferBalanceCap": {
       "value": 2100000,
@@ -260,10 +260,10 @@
       "label": "General transfer balance cap: most that can move into a tax-free retirement pension",
       "fy": "2026-27",
       "source": {
-        "name": "Rest: Super changes from 1 July 2026",
-        "url": "https://rest.com.au/why-rest/about-rest/news/super-changes-1-july-2026"
+        "name": "ATO: Transfer balance cap",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/transfer-balance-cap"
       },
-      "verified": "From the docs/curriculum.md figures table (cites Rest: Super changes 1 July 2026, consistent with the ATO's $270,830 maximum contribution base). ato.gov.au and rest.com.au were not re-read: the ATO returns 'Access Denied' to automated requests (2026-12-04). Re-confirm each 1 July."
+      "verified": "Read on ato.gov.au 2026-12-07 (page last updated 27 April 2026), Table 26: general transfer balance cap 2026–27 $2.1 million (2025–26: $2 million)."
     },
     "paydaySuperStart": {
       "value": "1 July 2026",
@@ -274,7 +274,7 @@
         "name": "ATO: Key superannuation rates and thresholds",
         "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
       },
-      "verified": "From docs/curriculum.md figures table ('12%, paid each payday from 1 July 2026 (Payday Super)'), which cites the ATO. Not re-read on the ATO site (blocked 2026-12-04)."
+      "verified": "Read on ato.gov.au 2026-12-07 (Super guarantee page, last updated 17 April 2026): 'With the introduction of Payday Super, employers must pay super guarantee for each payday', with the new rules applying from 1 July 2026."
     },
     "contributionsTax": {
       "value": 15,
@@ -282,21 +282,21 @@
       "label": "Tax on concessional contributions going into a fund (for most people)",
       "fy": "ongoing",
       "source": {
-        "name": "ATO: Key superannuation rates and thresholds",
-        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+        "name": "ATO: Understanding concessional and non-concessional contributions",
+        "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions/understanding-concessional-and-non-concessional-contributions"
       },
-      "verified": "NOT RE-CHECKED: stated from general knowledge and not in docs/curriculum.md; ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site before relying on it."
+      "verified": "Read on ato.gov.au 2026-12-07 (page last updated 15 January 2026): 'Concessional contributions are taxed in your super fund at the rate of 15%.'"
     },
     "listoMax": {
       "value": 500,
       "display": "$500",
       "label": "Maximum yearly Low Income Super Tax Offset (LISTO) payment",
-      "fy": "ongoing",
+      "fy": "2026-27",
       "source": {
-        "name": "ATO: Key superannuation rates and thresholds",
-        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+        "name": "ATO: Government contributions",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/government-contributions"
       },
-      "verified": "NOT RE-CHECKED: stated from general knowledge and not in docs/curriculum.md; ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site before relying on it."
+      "verified": "Read on ato.gov.au 2026-12-07 (page last updated 27 April 2026): with adjusted taxable income up to $37,000 you may get a refund into super of the tax paid on concessional contributions, 'up to a cap of $500'."
     },
     "fhssYearCap": {
       "value": 15000,
@@ -304,10 +304,10 @@
       "label": "FHSS: most voluntary contributions per year that count towards a release",
       "fy": "ongoing",
       "source": {
-        "name": "ATO: Key superannuation rates and thresholds",
-        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+        "name": "ATO: FHSS – About your contributions",
+        "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-your-contributions"
       },
-      "verified": "NOT RE-CHECKED: stated from general knowledge and not in docs/curriculum.md; ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site before relying on it."
+      "verified": "Read on ato.gov.au 2026-12-07 (FHSS 'About your contributions'): 'you can contribute a maximum of $15,000 in any one financial year up to a total maximum of $50,000 across all years.'"
     },
     "fhssTotalCap": {
       "value": 50000,
@@ -315,10 +315,10 @@
       "label": "FHSS: most voluntary contributions in total that can be released",
       "fy": "ongoing",
       "source": {
-        "name": "ATO: Key superannuation rates and thresholds",
-        "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+        "name": "ATO: FHSS – About your contributions",
+        "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/early-access-to-super/first-home-super-saver-scheme/about-your-contributions"
       },
-      "verified": "NOT RE-CHECKED: stated from general knowledge and not in docs/curriculum.md; ato.gov.au blocks automated requests (2026-12-04). Confirm on the ATO site before relying on it."
+      "verified": "Read on ato.gov.au 2026-12-07 (FHSS 'About your contributions'): 'you can contribute a maximum of $15,000 in any one financial year up to a total maximum of $50,000 across all years.'"
     },
     "asxSettlementDays": {
       "value": 2,
@@ -326,21 +326,21 @@
       "label": "Typical ASX equity settlement time after a trade (T+2)",
       "fy": "ongoing",
       "source": {
-        "name": "ASX Settlement",
-        "url": "https://www.asx.com.au/content/asx/home/markets/clearing-and-settlement-services/asx-settlement.html"
+        "name": "ASX: T+1 Settlement Cycle",
+        "url": "https://www.asx.com.au/markets/clearing-and-settlement-services/t1-settlement-cycle"
       },
-      "verified": "NOT RE-CHECKED: stated from general knowledge; not confirmed on a source this environment could read (2026-12-04). Confirm before relying on it. The ASX Settlement page read on 2026-12-04 describes CHESS settlement but the page text read did not state the day count."
+      "verified": "Read on asx.com.au 2026-12-07: 'Currently, trades settle on a T+2 basis, with securities transactions completing two business days after the trade date.' ASX is consulting on a possible move to T+1: re-check before relying on it."
     },
     "companyTaxRate": {
       "value": 30,
       "display": "30%",
       "label": "Company tax rate used for fully franked dividends from larger companies (base rate entities pay less)",
-      "fy": "ongoing",
+      "fy": "2025-26 (latest ATO company rates table as at Dec 2026)",
       "source": {
-        "name": "ATO: Company tax rates",
-        "url": "https://www.ato.gov.au/"
+        "name": "ATO: Company tax rates 2025–26",
+        "url": "https://www.ato.gov.au/tax-rates-and-codes/company-tax-rates/tax-rates-2025-26"
       },
-      "verified": "NOT RE-CHECKED: stated from general knowledge; not confirmed on a source this environment could read (2026-12-04). Confirm before relying on it. ato.gov.au blocks automated requests."
+      "verified": "Read on ato.gov.au 2026-12-07 (page last updated 24 June 2026): companies 2025–26, base rate entities 25%, otherwise 30%. No 2026–27 table was published yet."
     },
     "qldDutyBase540": {
       "value": 17325,
@@ -509,7 +509,7 @@
     }
   },
   "sourceAccess": {
-    "checked": "2026-12-04",
+    "checked": "2026-12-07",
     "summary": "Sources the authoring environment could and could not read. Lessons never state a yearly figure from a source that could not be read; where a lesson explains a rule from general knowledge, that is listed here as not re-checked.",
     "readable": [
       "www.rba.gov.au (read)",
@@ -519,33 +519,25 @@
       "www.asx.com.au (read 2026-12-04: CHESS is the system settlement runs on and records ownership; broker-sponsored holdings give a HIN and legal title in the investor's own name, issuer-sponsored holdings are the alternative)",
       "qro.qld.gov.au (read 2026-12-04: transfer duty rates, home concession rates, first home concession and grant eligibility)",
       "www.housingaustralia.gov.au (loads; confirms the 5% Deposit Scheme and Help to Buy exist; scheme caps and eligibility pages not reached)",
-      "www.rba.gov.au statistical tables A2, G1, H1, H5 (CSV, read 2026-12-04: cash rate target, CPI, GDP growth, unemployment). The RBA web pages need JavaScript for figures, so the CSV tables are the source. Table F2 (10-year bond yield) also read."
+      "www.rba.gov.au statistical tables A2, G1, H1, H5 (CSV, read 2026-12-04: cash rate target, CPI, GDP growth, unemployment). The RBA web pages need JavaScript for figures, so the CSV tables are the source. Table F2 (10-year bond yield) also read.",
+      "www.ato.gov.au (read 2026-12-07 in the user's Chrome: resident rates, Medicare levy and surcharge, LITO, super guarantee, contributions caps, transfer balance cap, LISTO, FHSS, contributions tax, GST, company tax, CGT discount)",
+      "moneysmart.gov.au (read 2026-12-07: free credit report every 3 months from Experian and Equifax; investment scam warning signs; Financial Advisers Register)",
+      "www.studyassist.gov.au (read 2026-12-07: HELP indexation applied on 1 June each year; HELP repaid through the tax system above the minimum repayment income)",
+      "asic.gov.au (read 2026-12-07: INFO 285, BNPL contracts brought under the National Credit Code by the Responsible Buy Now Pay Later Act 2024)",
+      "www.scamwatch.gov.au (read 2026-12-07: Stop. Check. Protect. – urgency and pressure, impersonation of real organisations)",
+      "www.spglobal.com (read 2026-12-07: SPIVA Australia Mid-Year 2026 – most funds underperformed in every Australian equity category; underperformance elevated over longer horizons)",
+      "www.housingaustralia.gov.au (read 2026-12-07: media release 2 Dec 2026 – 5% Deposit Scheme lets eligible first home buyers buy with as little as 5% deposit without LMI)"
     ],
     "blocked": [
-      "moneysmart.gov.au (403 to automated requests)",
-      "www.ato.gov.au (blocks automated access)",
-      "www.studyassist.gov.au (connection reset: HELP thresholds and indexation not checked)",
-      "www.scamwatch.gov.au (403 Access Denied)",
       "www.khanacademy.org and ocw.mit.edu (not reachable from the environment: cited as concept cross-checks only)",
-      "asic.gov.au (no response: Financial Advisers Register not checked)",
       "firsthomebuyers.gov.au (no response: scheme price caps not checked)"
     ],
     "notReChecked": [
-      "BNPL being regulated as credit (stated without dates or numbers)",
-      "Free credit report every three months and the main credit reporting bodies",
-      "HELP debts are indexed each 1 June and repaid through the tax system once income passes a threshold (no thresholds or rates stated)",
-      "GST rate (10%) and registration threshold ($75,000)",
-      "Low Income Tax Offset maximum ($700)",
-      "Medicare levy surcharge: described in words, no income thresholds stated",
-      "Contributions tax (15%), LISTO maximum ($500), FHSS caps ($15,000 a year, $50,000 total)",
-      "Concessional and non-concessional caps and transfer balance cap come from the docs/curriculum.md table only",
-      "ASX equity settlement at two business days (T+2)",
-      "Company tax rate of 30% behind franking credits",
-      "Unit 7: general claim that most active managers lag their index after fees (SPIVA scorecard not reachable; lesson tells learners to check the latest scorecard)",
       "Unit 7: bond, REIT and rental-yield mechanics are conceptual, no yearly figures",
-      "Unit 8: 5% Deposit Scheme described in principle only (no price caps), LMI, mortgage types, insurance types and wills are concepts; Scamwatch red flags are general knowledge (scamwatch.gov.au returns 403)",
+      "Unit 8: LMI (about 80% LVR), mortgage types, insurance types and wills are concept lessons with no official page read. The 5% Deposit Scheme (Housing Australia) and the scam red flags (Scamwatch, Moneysmart) were read 2026-12-07.",
       "Units 9 to 12 are concept lessons: supply and demand, the business cycle, budgets, the AUD, accounting and corporate finance carry no yearly figures. Figures from the ABS website itself were not read; the RBA tables carry the ABS series.",
-      "Unit 11-12 equity risk premium, beta and growth examples are labelled as assumptions inside the lessons, not as facts"
+      "Unit 11-12 equity risk premium, beta and growth examples are labelled as assumptions inside the lessons, not as facts",
+      "Individual tax return lodgement deadline (31 October): the ATO lodgement page was not found at the URL tried on 2026-12-07, so not re-read"
     ]
   }
 }

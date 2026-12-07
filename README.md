@@ -52,7 +52,7 @@ Text markup: `**bold**`, `[[glossary term]]` (tap to define), `{{fact}}`. Visual
 
 ## Facts and sources
 
-`content/facts.json` records each figure's financial year, source and how it was checked. The Financial Claims Scheme figures were read on apra.gov.au. ATO figures come from the ATO-cited table in `docs/curriculum.md`, because ato.gov.au and moneysmart.gov.au block automated access from the build environment. Re-confirm them on the ATO site each 1 July.
+`content/facts.json` records each figure's financial year, source and how it was checked. The Financial Claims Scheme figures were read on apra.gov.au. ATO figures were read on ato.gov.au on 2026-12-07 in a regular browser, because ato.gov.au and moneysmart.gov.au block automated requests. `sourceAccess.notReChecked` lists what is still unchecked. Re-confirm ATO figures each 1 July.
 
 ## Layout
 
