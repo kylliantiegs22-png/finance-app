@@ -10,6 +10,9 @@ import '../styles/calculator.css';
 type Key = { k: string; label: string; aria: string; kind?: 'op' | 'fn' | 'eq'; wide?: boolean };
 
 const KEYS: Key[] = [
+  { k: '(', label: '(', aria: 'Open bracket', kind: 'fn' },
+  { k: ')', label: ')', aria: 'Close bracket', kind: 'fn' },
+  { k: '^', label: 'xʸ', aria: 'To the power of', kind: 'op', wide: true },
   { k: 'C', label: 'C', aria: 'Clear', kind: 'fn' },
   { k: 'back', label: '⌫', aria: 'Delete', kind: 'fn' },
   { k: '%', label: '%', aria: 'Percent', kind: 'fn' },
@@ -31,8 +34,8 @@ const KEYS: Key[] = [
   { k: '=', label: '=', aria: 'Equals', kind: 'eq' },
 ];
 
-const OPS = ['+', '−', '×', '÷'];
-const KEYBOARD: Record<string, string> = { '*': '×', x: '×', '/': '÷', '-': '−', '+': '+', '%': '%', '.': '.', ',': '.', Enter: '=', '=': '=', Backspace: 'back', Delete: 'C', c: 'C', C: 'C' };
+const OPS = ['+', '−', '×', '÷', '^'];
+const KEYBOARD: Record<string, string> = { '*': '×', x: '×', '/': '÷', '-': '−', '+': '+', '%': '%', '^': '^', '(': '(', ')': ')', '.': '.', ',': '.', Enter: '=', '=': '=', Backspace: 'back', Delete: 'C', c: 'C', C: 'C' };
 
 /**
  * Pop-up calculator for maths questions. Stays mounted for the whole session so a
@@ -58,14 +61,24 @@ export function Calculator({ open, onClose, onUse }: { open: boolean; onClose: (
           const v = evaluate(e);
           return v === null ? e : String(v);
         }
+        if (k === '(') {
+          if (done) return '(';
+          if (e.length >= 40) return e;
+          return /[0-9.%)]/.test(last) ? e + '×(' : e + '('; // 2(3+4) means 2 × (3+4)
+        }
+        if (k === ')') {
+          const open = (e.match(/\(/g) ?? []).length - (e.match(/\)/g) ?? []).length;
+          return open > 0 && /[0-9%)]/.test(last) ? e + k : e;
+        }
         if (OPS.includes(k)) {
           if (e === '' && k !== '−') return e;
+          if (last === '(' && k !== '−') return e;
           if (OPS.includes(last)) return e.slice(0, -1) + k; // swap the operator instead of stacking two
           return e + k;
         }
         if (k === '%') return e === '' || OPS.includes(last) || last === '%' ? e : e + k;
         if (k === '.') {
-          const seg = e.split(/[+−×÷]/).pop() ?? '';
+          const seg = e.split(/[+−×÷^()]/).pop() ?? '';
           if (done) return '0.';
           if (seg.includes('.')) return e;
           return e + (seg === '' ? '0.' : '.');
@@ -73,6 +86,7 @@ export function Calculator({ open, onClose, onUse }: { open: boolean; onClose: (
         // digit
         if (done) return k;
         if (last === '%') return e;
+        if (last === ')') return e.length >= 40 ? e : e + '×' + k;
         return e.length >= 40 ? e : e + k;
       });
       setDone(k === '=');

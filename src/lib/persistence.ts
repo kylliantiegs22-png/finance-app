@@ -13,6 +13,7 @@
 import { initialState, SCHEMA_VERSION, type AppState, type DayLog, type NodeRecord } from './state';
 import type { Card, Cards } from '../logic/leitner';
 import type { StreakState } from '../logic/streak';
+import { MAX_IDEA_CHARS, type Idea } from '../logic/feedback';
 
 export const KEY = 'tally.v1';
 export const BACKUP_PREFIX = 'tally.backup.';
@@ -192,6 +193,15 @@ export function sanitize(raw: unknown): { state: AppState; repaired: string[] } 
   st.missions = missions.out;
 
   if (Array.isArray(raw.celebrated)) st.celebrated = raw.celebrated.filter((x): x is string => typeof x === 'string');
+
+  if (Array.isArray(raw.ideas)) {
+    st.ideas = raw.ideas.flatMap((x): Idea[] =>
+      isObj(x) && typeof x.id === 'string' && x.id && typeof x.text === 'string' && x.text.trim() && isDay(x.date)
+        ? [{ id: x.id, text: x.text.slice(0, MAX_IDEA_CHARS), date: x.date, ctx: typeof x.ctx === 'string' ? x.ctx.slice(0, 120) : '', sent: x.sent === true }]
+        : [],
+    ).slice(0, 200);
+    if (st.ideas.length !== raw.ideas.length && raw.ideas.length <= 200) bad('ideas');
+  } else if (raw.ideas !== undefined) bad('ideas');
 
   // Anyone with progress has finished onboarding, even if the flag was lost.
   const hasProgress = Object.keys(st.completed).length > 0 || st.xp > 0;

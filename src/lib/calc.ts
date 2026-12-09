@@ -1,12 +1,12 @@
 /**
  * Tiny, safe evaluator for the in-lesson calculator (no eval()).
- * Supports + - × ÷ (or * /), brackets, decimals and a postfix %.
+ * Supports + - × ÷ (or * /), ^ (to the power of, so 1000 × (1 + 5%)^10 works), brackets, decimals and a postfix %.
  * Percent works like a phone calculator: "200 + 10%" is 220, "200 × 10%" is 20.
  */
 
-export type Token = { t: 'num'; v: number; pct: boolean } | { t: 'op'; v: '+' | '-' | '*' | '/' } | { t: '('; } | { t: ')' };
+export type Token = { t: 'num'; v: number; pct: boolean } | { t: 'op'; v: '+' | '-' | '*' | '/' | '^' } | { t: '('; } | { t: ')' };
 
-const OPS: Record<string, '+' | '-' | '*' | '/'> = { '+': '+', '-': '-', '−': '-', '*': '*', '×': '*', '/': '/', '÷': '/' };
+const OPS: Record<string, '+' | '-' | '*' | '/' | '^'> = { '+': '+', '-': '-', '−': '-', '*': '*', '×': '*', '/': '/', '÷': '/', '^': '^' };
 
 function tokenize(expr: string): Token[] | null {
   const out: Token[] = [];
@@ -44,14 +44,9 @@ export function evaluate(expr: string): number | null {
   };
 
   // A factor reports whether it was a bare percentage, so + and − can apply it to the left side.
-  function factor(): { v: number; pct: boolean } {
+  function primary(): { v: number; pct: boolean } {
     const k = toks![i];
     if (!k) fail();
-    if (k.t === 'op' && k.v === '-') {
-      i++;
-      const f = factor();
-      return { v: -f.v, pct: f.pct };
-    }
     if (k.t === '(') {
       i++;
       const v = sum();
@@ -64,6 +59,23 @@ export function evaluate(expr: string): number | null {
       return { v: k.pct ? k.v / 100 : k.v, pct: k.pct };
     }
     return fail();
+  }
+  // Powers bind tighter than × and ÷ and group to the right: 2^3^2 is 2^(3^2); -2^2 is -(2^2).
+  function factor(): { v: number; pct: boolean } {
+    const k = toks![i];
+    if (k?.t === 'op' && k.v === '-') {
+      i++;
+      const f = factor();
+      return { v: -f.v, pct: f.pct };
+    }
+    const base = primary();
+    const n = toks![i];
+    if (n?.t === 'op' && n.v === '^') {
+      i++;
+      const e = factor();
+      return { v: Math.pow(base.v, e.v), pct: false };
+    }
+    return base;
   }
   function term(): { v: number; pct: boolean } {
     let left = factor();

@@ -50,6 +50,9 @@ All 12 units (96 lessons, 12 reviews and 12 unit checks) are written. Units, les
 
 Text markup: `**bold**`, `[[glossary term]]` (tap to define), `{{fact}}`. Visual kit: `ledger`, `payslip`, `statement`, `split`, `steps`, `stat`, `compare`, `icon`. Question types: `mcq`, `truefalse`, `numeric`, `slider`, `blank`, `match`, `order`, `sort`, `tap`.
 
+## Ideas from the app
+The lightbulb (top of every screen, and in lessons) saves a note on the phone with where you were. **Profile → Ideas for Claude → Send to Claude** opens a ready-written GitHub issue; creating it there is the only time anything leaves the device. Read them back with `node scripts/feedback.mjs` (only notes from the owner or collaborators are shown). Logic: `src/logic/feedback.ts`; tests: `tests/unit/feedback.test.ts`, `tests/e2e/ideas.spec.ts`.
+
 ## Facts and sources
 
 `content/facts.json` records each figure's financial year, source and how it was checked. The Financial Claims Scheme figures were read on apra.gov.au. ATO figures were read on ato.gov.au on 2026-12-07 in a regular browser, because ato.gov.au and moneysmart.gov.au block automated requests. `sourceAccess.notReChecked` lists what is still unchecked. Re-confirm ATO figures each 1 July.

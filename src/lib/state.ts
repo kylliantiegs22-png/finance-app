@@ -2,6 +2,9 @@
 import type { Day } from '../logic/dates';
 import { newStreak, type StreakState } from '../logic/streak';
 import type { Cards } from '../logic/leitner';
+import type { Idea } from '../logic/feedback';
+
+export type { Idea };
 
 export const SCHEMA_VERSION = 1;
 
@@ -44,6 +47,8 @@ export interface AppState {
   cards: Cards;
   missions: Record<string, 'planned' | 'done'>;
   celebrated: string[];
+  /** Improvement ideas noted in the app, waiting to be sent to Claude. */
+  ideas: Idea[];
 }
 
 export function initialState(): AppState {
@@ -60,6 +65,7 @@ export function initialState(): AppState {
     cards: {},
     missions: {},
     celebrated: [],
+    ideas: [],
   };
 }
 

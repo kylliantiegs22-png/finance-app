@@ -1,3 +1,4 @@
+import { IdeasCard } from '../ui/Ideas';
 import { useRef, useState } from 'react';
 import { conceptBank, conceptLabels, course, lessons, conceptsOfLesson } from '../lib/content';
 import { addDays, diffDays, lastNDays, weekStart } from '../logic/dates';
@@ -311,6 +312,8 @@ export function ProfileTab() {
         <Toggle label="Haptics (Android)" icon="Bell" checked={s.settings.haptics} onChange={(v) => set({ haptics: v })} />
         <Toggle label="Reduce motion" icon="Sparkle" checked={s.settings.motion === 'reduced'} onChange={(v) => set({ motion: v ? 'reduced' : 'system' })} />
       </section>
+
+      <IdeasCard />
 
       {missions.length > 0 && (
         <section className="card">

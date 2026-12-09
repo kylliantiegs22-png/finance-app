@@ -9,6 +9,8 @@ import { QuestionView } from '../ui/QuestionView';
 import { RichText } from '../ui/RichText';
 import { Visual } from '../ui/Visual';
 import { Calculator } from '../ui/Calculator';
+import { IdeaButton } from '../ui/Ideas';
+import { setIdeaHint } from '../lib/ideaUi';
 import { isMathsQuestion } from '../lib/calc';
 import { useModal } from '../ui/useModal';
 import { retryPosition } from '../logic/session';
@@ -101,6 +103,15 @@ export function Session({ mode, items, onExit, onDone, lessonId, title }: { mode
     return () => ro.disconnect();
   }, [fb]);
 
+  // Tell the idea note where the learner is, so "this wording is confusing" says which screen.
+  const hintQ = item?.screen.kind === 'question' ? item.screen.q.id : null;
+  useEffect(() => {
+    if (!item) return;
+    const where = lessonId ? `Lesson ${lessonId} · ${title}` : title;
+    setIdeaHint(`${where} · screen ${pos + 1} of ${queue.length}${hintQ ? ` · ${hintQ}` : ''}`);
+  }, [item, lessonId, title, pos, queue.length, hintQ]);
+  useEffect(() => () => setIdeaHint(null), []);
+
   if (!item) return null;
   const s = item.screen;
   const q = s.kind === 'question' ? s.q : null;
@@ -164,6 +175,7 @@ export function Session({ mode, items, onExit, onDone, lessonId, title }: { mode
             <span className="calc-open-label">Calculator</span>
           </button>
         )}
+        <IdeaButton className="idea-btn-session" />
         {roll > 0 && (
           <span key={roll} className="roll-chip" aria-live="polite">
             <Icon name="Lightning" weight="fill" size={14} /> On a roll

@@ -18,6 +18,17 @@ describe('lesson calculator', () => {
     expect(evaluate('-5 + 2')).toBe(-3);
   });
 
+  it('does powers for compound interest, binding tighter than × and grouping to the right', () => {
+    expect(evaluate('2 ^ 10')).toBe(1024);
+    expect(evaluate('1000 × (1 + 0.05) ^ 10')).toBeCloseTo(1628.894627, 5);
+    expect(evaluate('1000 × (1 + 5%) ^ 10')).toBeCloseTo(1628.894627, 5);
+    expect(evaluate('2 × 3 ^ 2')).toBe(18);
+    expect(evaluate('2 ^ 3 ^ 2')).toBe(512);
+    expect(evaluate('-2 ^ 2')).toBe(-4);
+    expect(evaluate('4 ^ -1')).toBe(0.25);
+    expect(evaluate('(1 + 0.06 ÷ 12) ^ 120')).toBeCloseTo(1.819397, 5);
+  });
+
   it('treats % like a phone calculator', () => {
     expect(evaluate('4200 × 20%')).toBe(840);
     expect(evaluate('1000 + 5%')).toBe(1050);
@@ -31,6 +42,9 @@ describe('lesson calculator', () => {
     expect(evaluate('(3 + 4')).toBeNull();
     expect(evaluate('5 ÷ 0')).toBeNull();
     expect(evaluate('abc')).toBeNull();
+    expect(evaluate('2 ^')).toBeNull();
+    expect(evaluate('(-8) ^ 0.5')).toBeNull();
+    expect(evaluate('0 ^ -1')).toBeNull();
   });
 
   it('formats results for display and for the answer box', () => {

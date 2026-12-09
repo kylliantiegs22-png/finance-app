@@ -109,6 +109,7 @@ p {
   margin: 0 auto;
   padding: calc(var(--s4) + env(safe-area-inset-top)) var(--pad) var(--s6);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s4);
   align-content: start;
 }
@@ -139,6 +140,7 @@ p {
   box-shadow: var(--shadow-card);
   padding: var(--s4);
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* an auto column grows to its widest unbreakable text and pushes the card off a small screen */
   gap: var(--s3);
 }
 .card-head {
@@ -2521,6 +2523,7 @@ i.hg {
 .field {
   display: grid;
   gap: 6px;
+  min-width: 0; /* a grid item can't shrink below its content unless told: a time field on iOS ran off the card */
 }
 .field-label {
   font-size: 0.8125rem;
@@ -2535,6 +2538,20 @@ i.hg {
   background: var(--surface);
   font-size: 1rem;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+/* Date and time fields have a built-in width on iOS and Android; pin them to the card and left-align the value. */
+.input[type='time'] {
+  display: block;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+}
+.input[type='time']::-webkit-date-and-time-value {
+  text-align: left;
+  min-height: 1.5em;
 }
 .input:focus {
   border-color: var(--indigo);
@@ -2776,4 +2793,125 @@ i.hg {
 [data-motion='reduced'] .node-pulse,
 [data-motion='reduced'] .pbar-shine {
   display: none;
+}
+
+/* ---- Ideas for Claude: the lightbulb, the note sheet and the Profile list ---- */
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.page-head .status-row {
+  align-self: flex-end;
+}
+.idea-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  color: var(--gold-text, var(--text));
+  transition: transform var(--t-fast) var(--ease-out);
+}
+.idea-btn:active {
+  transform: scale(0.92);
+}
+.idea-btn-session {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+.idea-scrim {
+  z-index: 60;
+}
+.idea-sheet {
+  z-index: 61;
+  gap: var(--s3);
+}
+.idea-text {
+  display: block;
+  padding: var(--s3);
+  resize: vertical;
+  min-height: 112px;
+  line-height: 1.45;
+  font: inherit;
+}
+.idea-actions {
+  display: flex;
+  gap: var(--s2);
+  justify-content: flex-end;
+}
+.idea-err {
+  color: var(--error-text);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.idea-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s3);
+}
+.idea-row {
+  border-top: 1px solid var(--border);
+  padding-top: var(--s3);
+  display: grid;
+  gap: 2px;
+}
+.idea-row-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.idea-row-actions {
+  display: flex;
+  gap: var(--s4);
+}
+.idea-send {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s2);
+}
+.idea-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s4);
+  font-size: 0.875rem;
+}
+.idea-done summary {
+  cursor: pointer;
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+@media (max-width: 379px) {
+  .home-head .brand-name {
+    display: none; /* room for the lightbulb on small phones */
+  }
+}
+
+/* Small phones: segmented buttons wrap their labels instead of running off the card. */
+@media (max-width: 400px) {
+  .seg-wide .seg-btn {
+    white-space: normal;
+    line-height: 1.2;
+    padding: 6px 4px;
+  }
+}
+@media (max-width: 359px) {
+  .home-head {
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+  .home-head .status-row {
+    margin-left: auto;
+  }
 }

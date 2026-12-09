@@ -4,6 +4,7 @@ import { go, useRoute } from './router';
 import { Home } from './screens/Home';
 import { Onboarding } from './screens/Onboarding';
 import { Play } from './screens/Play';
+import { IdeaSheet } from './ui/Ideas';
 import { ProfileTab, ProgressTab, ReviewTab } from './screens/Tabs';
 import { Icon } from './ui/Icon';
 import { StorageBanner } from './ui/StorageBanner';
@@ -82,6 +83,7 @@ export function App() {
       <>
         <StorageBanner inSession />
         <Play key={route} path={route} />
+        <IdeaSheet />
       </>
     );
 
@@ -109,6 +111,7 @@ export function App() {
           );
         })}
       </nav>
+      <IdeaSheet />
     </div>
   );
 }

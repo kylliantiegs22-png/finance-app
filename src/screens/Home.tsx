@@ -1,3 +1,4 @@
+import { IdeaButton } from '../ui/Ideas';
 import { useEffect, useMemo, useState } from 'react';
 import { course, lessons } from '../lib/content';
 import { nodeStates, unitNodes, unitUnlocked, type NodeState, type PathNode } from '../logic/path';
@@ -71,7 +72,9 @@ export function StatusChips() {
     };
   }, [open]);
   return (
-    <div className="chips-wrap">
+    <div className="status-row">
+      <IdeaButton />
+      <div className="chips-wrap">
       <div className="chips" data-testid="chips">
         <Chip icon="Flame" tone={st === 'repair' ? 'frozen' : 'streak'} value={<span data-testid="streak">{s.streak.current}</span>} label={`Day streak ${s.streak.current}`} expanded={open === 'streak'} onClick={() => toggle('streak')} />
         <Chip icon="Snowflake" tone="freeze" value={<span data-testid="freezes">{s.streak.freezes}</span>} label={`Streak freezes ${s.streak.freezes}`} expanded={open === 'freeze'} onClick={() => toggle('freeze')} />
@@ -87,6 +90,7 @@ export function StatusChips() {
           )}
         </div>
       )}
+      </div>
     </div>
   );
 }

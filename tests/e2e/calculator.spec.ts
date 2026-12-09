@@ -83,6 +83,27 @@ test('calculator: open from a maths question, work out a sum, use it as the answ
   ok();
 });
 
+test('calculator: brackets and a power key for compound interest ($1,000 at 5% for 10 years)', async ({ page }) => {
+  const ok = failOnErrors(page);
+  await seedAndGo(page, '#/play/lesson/1.1');
+  await toFirstNumeric(page);
+  await page.getByTestId('calc-open').click();
+  const calc = page.getByTestId('calculator');
+  for (const k of ['1', '0', '0', '0', '×', '(', '1', '+', '0', '.', '0', '5', ')', '^', '1', '0']) await calc.locator(`[data-key="${k}"]`).click();
+  await expect(calc.getByTestId('calc-display')).toContainText('1000×(1+0.05)^10');
+  await expect(page.getByTestId('calc-result')).toHaveText('= 1,628.8946');
+  // the keys fit inside the phone-sized sheet and are real touch targets
+  const box = await calc.locator('[data-key="^"]').boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(44);
+  const sheet = await calc.boundingBox();
+  expect(sheet!.y + sheet!.height).toBeLessThanOrEqual(844);
+  await page.waitForTimeout(450);
+  await page.screenshot({ path: 'screenshots/calc-power.png' });
+  await page.getByTestId('calc-use').click();
+  await expect(page.locator('.numin input, input[inputmode]').first()).toHaveValue('1628.89');
+  ok();
+});
+
 test('calculator looks right in dark mode', async ({ page }) => {
   await seedAndGo(page, '#/play/lesson/1.1', { settings: { theme: 'dark' } });
   await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
